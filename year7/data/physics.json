@@ -1,0 +1,483 @@
+{
+  "sources": {
+    "sci": {
+      "label": "Cambridge International • Lower Secondary Science 0893, strands and assessment",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/science/"
+    },
+    "cup7": {
+      "label": "Cambridge University Press • Lower Secondary Science Learner’s Book 7, sample contents (PDF pp. 2–3)",
+      "url": "https://assets.cambridge.org/97811087/42788/excerpt/9781108742788_excerpt.pdf#page=2"
+    },
+    "dfe": {
+      "label": "Department for Education • Science programmes of study, England, KS3",
+      "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study#key-stage-3"
+    }
+  },
+  "scope": "Cambridge 0893 combines physics with Earth and Space, scientific enquiry and science in context. Its public Stage 7 textbook sample illustrates early topics such as tides, energy and circuits. England’s KS3 programme adds breadth, including pressure, optics and magnetism. The order is a study suggestion.",
+  "topics": [
+    [
+      "Motion and forces",
+      "Speed and journey graphs",
+      "start",
+      "D",
+      "dfe",
+      "Average speed equals total distance divided by total time. A flat section of a distance–time graph shows a pause when the graph records total distance travelled.",
+      "A cyclist rides at constant speed for 120 m in 30 s, then waits 10 s. Find the average speed including the wait and sketch a distance–time graph.",
+      "120 ÷ 40 = 3 m/s. The graph rises to 120 m by 30 s, then stays at 120 m for 10 s."
+    ],
+    [
+      "Motion and forces",
+      "Relative motion",
+      "build",
+      "D",
+      "dfe",
+      "Motion depends on the observer. If two runners travel in the same direction, their speed difference tells us how quickly the gap changes.",
+      "Two runners start side by side at 5 m/s and 3 m/s in the same direction. How far apart are they after 4 s?",
+      "Their gap grows by 2 m each second. After 4 s they are 8 m apart."
+    ],
+    [
+      "Motion and forces",
+      "Resultant force",
+      "start",
+      "D",
+      "dfe",
+      "Forces have size and direction. A zero resultant force means an object stays still or continues at constant speed in a straight line.",
+      "A moving buggy has a 24 N push to the right and 24 N of resistance to the left. Predict its motion if the other forces balance.",
+      "The resultant is 0 N. It continues at the same speed in the same direction."
+    ],
+    [
+      "Motion and forces",
+      "Mass, gravity and weight",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Mass measures the amount of matter in kilograms. Gravity pulls on that mass. Weight in newtons equals mass multiplied by local gravitational field strength.",
+      "A 4 kg bag travels from Earth to the Moon. Use 10 N/kg on Earth and 1.6 N/kg on the Moon. What changes?",
+      "Its weight changes from 40 N to 6.4 N because the gravitational field is weaker. Its mass stays 4 kg."
+    ],
+    [
+      "Motion and forces",
+      "Friction and drag",
+      "start",
+      "D",
+      "dfe",
+      "Friction opposes sliding between surfaces. Air or water resistance opposes motion through a fluid. These forces can slow an object and warm its surroundings.",
+      "Two otherwise identical toy cars coast from the same speed. One carries an open paper fan facing the airflow. Which slows more quickly? Explain.",
+      "The car with the fan experiences greater air resistance. Its speed falls more quickly if the other forces match."
+    ],
+    [
+      "Motion and forces",
+      "Springs and Hooke’s law",
+      "build",
+      "D",
+      "dfe",
+      "Extension is the extra length of a stretched spring. Within the proportional range, twice the force gives twice the extension. Stretching stores energy.",
+      "A spring is 10 cm long. A 2 N force makes it 13 cm long. How long is it at 4 N within the proportional range?",
+      "The original extension was 3 cm. At 4 N it doubles to 6 cm. The new length is 16 cm."
+    ],
+    [
+      "Motion and forces",
+      "Moments and simple machines",
+      "build",
+      "D",
+      "dfe",
+      "A moment is a turning effect. Multiply a force by the perpendicular distance from the pivot to its line of action. An ideal lever trades a longer movement for a smaller force.",
+      "A 6 N load acts 0.4 m from a pivot. What downward force 0.8 m away on the opposite side balances it? Ignore the lever’s weight.",
+      "The first moment is 2.4 N m. A 3 N force gives the same moment on the other side because 3 × 0.8 = 2.4."
+    ],
+    [
+      "Pressure and matter",
+      "Pressure and contact area",
+      "build",
+      "D",
+      "dfe",
+      "Pressure equals the force acting at right angles to a surface divided by the contact area. One pascal is one newton per square metre.",
+      "A 300 N load rests evenly on a flat base of 0.5 m². Find the pressure. What if the base area doubles?",
+      "300 ÷ 0.5 = 600 Pa. Doubling the area halves the pressure to 300 Pa."
+    ],
+    [
+      "Pressure and matter",
+      "Water and air pressure",
+      "build",
+      "D",
+      "dfe",
+      "Pressure in still water increases with depth because more water lies above. Atmospheric pressure usually falls as you climb because less air lies above.",
+      "Which experiences greater surrounding pressure in each pair, a fish at 2 m or 8 m in the same sea, and a walker at sea level or high on a mountain?",
+      "The fish at 8 m and the walker at sea level. Both have a greater weight of fluid above each unit of area."
+    ],
+    [
+      "Pressure and matter",
+      "Density and floating",
+      "build",
+      "D",
+      "dfe",
+      "Density equals mass divided by volume. A floating object at rest displaces water whose weight balances its own. Ice floats because its open structure makes it less dense than liquid water.",
+      "A sealed model boat has a mass of 300 g and an external volume of 500 cm³. Fresh water has density 1 g/cm³. Will it float?",
+      "Yes. Its average density is 300 ÷ 500 = 0.6 g/cm³. It can displace 300 g of water before it is fully submerged."
+    ],
+    [
+      "Pressure and matter",
+      "Brownian motion",
+      "build",
+      "D",
+      "dfe",
+      "Tiny visible particles suspended in a fluid can jitter because much smaller, unseen molecules hit them unevenly from different directions.",
+      "A magnified dust speck darts in irregular directions in still air. How does this support the particle model?",
+      "Random impacts from moving air molecules can explain its changes in direction. The visible speck is much larger than a single air molecule."
+    ],
+    [
+      "Energy and heat",
+      "Energy stores and transfers",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Energy can move between stores. The total remains constant when we include the surroundings. A higher object has more gravitational potential energy than the same object lower down.",
+      "A model cart loses 50 J from its gravitational store. Its movement gains 42 J. Account for the other 8 J.",
+      "50 − 42 = 8 J. Friction and drag can warm the track, wheels and air. Some energy may also travel away as sound."
+    ],
+    [
+      "Energy and heat",
+      "Thermal transfer and insulation",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "A temperature difference drives energy transfer from hotter to cooler regions. Conduction transfers energy through materials. Radiation can travel through empty space. Insulation slows energy transfer.",
+      "A cool drink is outdoors on a hot day. Why can both shade and an insulated sleeve help?",
+      "Shade reduces incoming sunlight. The sleeve slows heat transfer from warmer surroundings through the container."
+    ],
+    [
+      "Energy and heat",
+      "Heating and thermal equilibrium",
+      "build",
+      "D",
+      "dfe",
+      "Temperature tells us how hot something is. Internal energy also depends on how much material there is. At thermal equilibrium, two objects in contact have the same temperature and no net heat transfer.",
+      "A metal spoon at 20 °C sits in water at 40 °C in an insulated container. Which way does energy move and when does the net transfer stop?",
+      "Energy moves from water to spoon until they reach the same temperature. The final temperature depends on the amounts and materials involved."
+    ],
+    [
+      "Energy and heat",
+      "Power, units and electricity bills",
+      "build",
+      "D",
+      "dfe",
+      "Power is the rate of energy transfer. A watt means one joule per second. Electricity bills often use kilowatt-hours, calculated by multiplying kilowatts by hours.",
+      "A 500 W device runs for 4 hours. A fictional tariff charges 20 baisa per kWh. What is the cost?",
+      "500 W is 0.5 kW. The energy is 0.5 × 4 = 2 kWh. The cost is 40 baisa."
+    ],
+    [
+      "Energy and heat",
+      "Reading food energy labels",
+      "start",
+      "D",
+      "dfe",
+      "Food contains energy in chemical stores. Labels often show kilojoules per 100 g. Compare the same mass or calculate the amount in each portion.",
+      "A snack contains 900 kJ per 100 g. A second contains 600 kJ per 100 g. Compare 40 g of the first with 70 g of the second.",
+      "The portions contain 360 kJ and 420 kJ respectively. The second portion contains 60 kJ more."
+    ],
+    [
+      "Energy and heat",
+      "Choosing energy resources",
+      "build",
+      "C,D",
+      "sci,dfe",
+      "A renewable resource is replenished naturally. Choosing an electricity supply also involves reliability, environmental effects and demand at different times.",
+      "A solar array produces 20 kWh by day. A centre uses 15 kWh by day and 5 kWh after sunset. Why might the centre still draw power from the grid?",
+      "The sunlight and evening demand occur at different times. The centre would need storage or another supply after sunset, even though daily totals match."
+    ],
+    [
+      "Waves, sound and light",
+      "Sound vibrations and pitch",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Vibrations create travelling pressure changes in air. Sound needs a medium. Higher frequency means higher pitch, while larger vibrations usually make a sound louder at a given frequency.",
+      "A speaker changes from 300 Hz to 600 Hz while keeping the same vibration amplitude. What change can you predict?",
+      "The pitch rises. The speaker now vibrates 600 times each second. Frequency alone does not tell us that the sound gets louder."
+    ],
+    [
+      "Waves, sound and light",
+      "Echoes and absorption",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "An echo is reflected sound. Soft materials can absorb sound. To find a distance using an echo, allow for the journey to the surface and back.",
+      "An echo comes back from a cliff after 2 seconds. Sound travels at 340 m/s. How far away is the cliff?",
+      "The sound travels 680 m in total. The outward trip is half that distance, so the cliff is 340 m away."
+    ],
+    [
+      "Waves, sound and light",
+      "Hearing, ultrasound and signals",
+      "build",
+      "D",
+      "dfe",
+      "Sound makes an eardrum or microphone diaphragm vibrate. A microphone converts these vibrations into electrical signals. Ultrasound is above the usual upper limit of human hearing, about 20,000 Hz.",
+      "A bat call has a frequency of 40 kHz. A suitable detector records it, but a pupil cannot hear it. Why?",
+      "40 kHz equals 40,000 Hz. This is ultrasound, above the usual human hearing range. The detector can respond to these faster vibrations."
+    ],
+    [
+      "Waves, sound and light",
+      "Water waves and superposition",
+      "build",
+      "D",
+      "dfe",
+      "Waves transfer energy. In a simple ripple model, water moves up and down as a wave passes. When waves meet, their displacements add.",
+      "A crest raises the surface by 3 cm. At that instant another wave would lower it by 2 cm at the same point. What is the combined displacement?",
+      "The surface is 1 cm above its usual level. The upward and downward displacements partly cancel."
+    ],
+    [
+      "Waves, sound and light",
+      "Reflection and shadows",
+      "build",
+      "D",
+      "dfe",
+      "In a uniform medium, a ray diagram shows light travelling in straight lines. A smooth mirror reflects rays at the same angle to the normal, the line perpendicular to its surface.",
+      "A ray hits a mirror at 30° to the normal. What angle does the reflected ray make with the mirror surface?",
+      "The reflected ray is 30° from the normal. The surface is 90° from the normal, so the answer is 60°."
+    ],
+    [
+      "Waves, sound and light",
+      "Refraction, lenses and eyes",
+      "build",
+      "D",
+      "dfe",
+      "Light can change direction at a boundary where its speed changes. A convex lens can bring parallel rays together. The eye focuses light on the retina, which responds to light.",
+      "In a ray diagram, parallel rays enter a convex lens and meet 8 cm beyond it. Where should a screen sit to show a sharp image of a distant lamp?",
+      "About 8 cm beyond the lens, where the rays converge. A screen much nearer would intercept rays before they meet."
+    ],
+    [
+      "Waves, sound and light",
+      "Colours and the spectrum",
+      "build",
+      "D",
+      "dfe",
+      "White light contains a range of frequencies. A prism can separate these colours. An object’s appearance depends on which incoming colours it reflects towards us.",
+      "An ideal blue card reflects only blue light. How will it look under pure red light? Explain.",
+      "It looks dark. The red light is absorbed and there is no blue light to reflect."
+    ],
+    [
+      "Electricity and magnetism",
+      "Circuit loops and current",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Electric current is a flow of charge measured in amperes. It needs a complete conducting path. In a single loop the current is the same before and after a lamp.",
+      "A diagram shows an ammeter reading 0.3 A before a lamp in a single loop. What should an identical ammeter read just after the lamp?",
+      "0.3 A. The lamp transfers energy while charge continues around the loop."
+    ],
+    [
+      "Electricity and magnetism",
+      "Conductors and insulators",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Conductors allow charge to move easily. Insulators resist its movement. A circuit diagram shows connections between components, regardless of how they are arranged on the page.",
+      "A model circuit has one gap. Its suggested bridge is either a copper strip or a dry plastic strip. Which completes the conducting path?",
+      "Copper is a conductor. Dry plastic is an insulator, so it would leave the model lamp off."
+    ],
+    [
+      "Electricity and magnetism",
+      "Series and parallel circuits",
+      "build",
+      "D",
+      "dfe",
+      "Components in series share one path. Parallel branches give separate paths. The total current arriving at a junction equals the current leaving it.",
+      "Two parallel branches draw 0.9 A in total. One takes 0.4 A. Find the other current. If the first branch disconnects, what happens to the other current at unchanged voltage and resistance?",
+      "The other branch takes 0.5 A. Its own complete path remains, so with the same ideal supply and unchanged resistance it still carries 0.5 A."
+    ],
+    [
+      "Electricity and magnetism",
+      "Potential difference and resistance",
+      "build",
+      "D",
+      "dfe",
+      "Potential difference is measured in volts. Resistance in ohms equals potential difference across a component divided by current through it.",
+      "Two model lamps each have 6 V across them. A takes 0.5 A and B takes 0.25 A. Which has greater resistance?",
+      "A has 12 ohms and B has 24 ohms. B has greater resistance because the same voltage produces less current."
+    ],
+    [
+      "Electricity and magnetism",
+      "Static charge and electric fields",
+      "build",
+      "D",
+      "dfe",
+      "Rubbing surfaces can transfer electrons. Losing electrons leaves an object positively charged. Like charges repel and opposite charges attract through electric fields.",
+      "In a model, two balloons each gain electrons. Predict the force between them.",
+      "Both become negatively charged. They repel, even when their surfaces are apart."
+    ],
+    [
+      "Electricity and magnetism",
+      "Magnets, fields and motors",
+      "build",
+      "D",
+      "dfe",
+      "A compass aligns with a magnetic field. Like poles repel. A current can create a magnetic field, and forces on a current-carrying coil in a magnetic field can turn a motor.",
+      "A compass near a model electromagnet changes direction when the current reverses. What has changed about the magnet?",
+      "Its poles swap. Reversing the current reverses the magnetic field it creates."
+    ],
+    [
+      "Earth and space",
+      "Solar System formation and orbits",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Gravity drew material together in a spinning cloud of gas and dust. The Sun formed near the centre. Smaller clumps in the surrounding disc grew into planets. Gravity keeps bending each planet’s path.",
+      "Why does Earth keep changing direction around the Sun even if its speed changes very little?",
+      "The Sun’s gravity pulls Earth inwards while Earth moves forwards. The combination produces a curved orbit."
+    ],
+    [
+      "Earth and space",
+      "Tides and eclipses",
+      "start",
+      "C",
+      "sci,cup7",
+      "The Moon’s gravity pulls differently on different parts of Earth. The Sun also affects tides. Around new and full moon these effects combine to give larger tidal ranges. Eclipses need closer alignment.",
+      "A new moon brings a large tidal range but no solar eclipse. Why is that possible?",
+      "The Moon’s orbit is tilted. The Sun and Moon can combine their tidal effects even when the Moon’s shadow passes above or below Earth."
+    ],
+    [
+      "Earth and space",
+      "Rotation, seasons and day length",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Earth spins once per day and orbits the Sun in a year. The tilt of its axis changes sunlight angle and day length through the year.",
+      "When the northern hemisphere tilts towards the Sun, which has longer daylight, a city at 30° north or a city at 30° south?",
+      "The city at 30° north. The tilt keeps that latitude in sunlight for a larger part of the daily rotation."
+    ],
+    [
+      "Earth and space",
+      "Stars, galaxies and light-years",
+      "build",
+      "C,D",
+      "sci,dfe",
+      "The Sun is one star in the Milky Way galaxy. Other galaxies contain their own stars. A light-year measures the distance light travels through a vacuum in one year.",
+      "A star in our galaxy is 60 light-years away. What does a telescope show us today?",
+      "It shows the star as it was about 60 years ago because its light has taken that long to arrive."
+    ],
+    [
+      "Scientific enquiry",
+      "Planning a fair comparison",
+      "start",
+      "C,D",
+      "sci,dfe",
+      "Change one independent variable, measure a dependent variable and keep other relevant factors the same. A prediction gives a reason for the expected result.",
+      "A class compares two model car shapes. They also change the mass and ramp height. Can they blame a time difference on shape alone? Improve the plan.",
+      "No. Keep mass, ramp height and distance fixed, change only shape and compare repeated travel times."
+    ],
+    [
+      "Scientific enquiry",
+      "Precision and measurement errors",
+      "build",
+      "C,D",
+      "sci,dfe",
+      "Repeated measurements can reveal random scatter. A measuring device that always reads too high gives a systematic error that repetition alone cannot remove.",
+      "Three readings are 12, 13 and 11 cm. The instrument always reads 2 cm too high. Find the mean and the corrected mean.",
+      "The mean is 12 cm. Subtract the 2 cm offset to obtain 10 cm. Repeating the readings could reduce random variation but would leave the offset."
+    ]
+  ],
+  "firstMoves": {
+    "Speed and journey graphs": [
+      "How much time passed, including the wait?",
+      "40 s",
+      "30 s",
+      "Use the full trip time for the average. The cyclist stays at the same distance while waiting."
+    ],
+    "Relative motion": [
+      "The runners travel in the same direction. How do you find the rate at which the gap grows?",
+      "Subtract their speeds",
+      "Add their speeds",
+      "The slower runner also moves forward. Compare the distances travelled each second."
+    ],
+    "Resultant force": [
+      "What is left when two opposite forces of 5 N act on the same object?",
+      "0 N",
+      "10 N",
+      "Equal and opposite forces on one object cancel. Think about whether its velocity changes."
+    ],
+    "Mass, gravity and weight": [
+      "Which unit is used for mass?",
+      "kg",
+      "N",
+      "Kilograms measure mass. Newtons measure force, including weight."
+    ],
+    "Friction and drag": [
+      "Which factor does the paper fan increase?",
+      "Air resistance",
+      "The pull of gravity",
+      "A wider area facing the airflow changes the drag on a moving object."
+    ],
+    "Energy stores and transfers": [
+      "May some energy be transferred to the surroundings?",
+      "Yes",
+      "No",
+      "Account for all the energy, including energy transferred by friction."
+    ],
+    "Thermal transfer and insulation": [
+      "Which type of energy transfer does shade chiefly reduce?",
+      "Radiation from the Sun",
+      "Conduction through the cup",
+      "Consider light reaching the drink separately from heat moving through the cup."
+    ],
+    "Sound vibrations and pitch": [
+      "Frequency is measured in which units?",
+      "Hertz",
+      "Metres",
+      "Frequency counts vibrations per second. Amplitude describes the size of each vibration."
+    ],
+    "Echoes and absorption": [
+      "Does the echo time include the journey back?",
+      "Yes",
+      "No",
+      "Calculate the whole distance travelled by the sound before finding the one-way distance."
+    ],
+    "Circuit loops and current": [
+      "How many paths does a single loop offer?",
+      "One",
+      "Two",
+      "In a steady single loop there is no branch to split the current."
+    ],
+    "Conductors and insulators": [
+      "Which material is a metal?",
+      "Copper",
+      "Plastic",
+      "Look for a conducting material that can close the gap."
+    ],
+    "Solar System formation and orbits": [
+      "At constant speed, can changing direction still mean acceleration?",
+      "Yes",
+      "No",
+      "Velocity has both a size and a direction."
+    ],
+    "Tides and eclipses": [
+      "Does every new moon give a solar eclipse?",
+      "No",
+      "Yes",
+      "The Moon’s orbit is tilted, so its shadow often misses Earth."
+    ],
+    "Planning a fair comparison": [
+      "How many possible causes should a simple fair test change at once?",
+      "One",
+      "Three",
+      "Keep other factors fixed so you can tell which change made a difference."
+    ],
+    "Precision and measurement errors": [
+      "What happens to a reading that is 2 cm too high?",
+      "Subtract 2 cm",
+      "Add 2 cm",
+      "A repeated measurement error can shift every value in the same direction."
+    ],
+    "Reading food energy labels": [
+      "What fraction of 100 g is 40 g?",
+      "0.4",
+      "0.04",
+      "Multiply the stated energy per 100 g by the fraction you actually have."
+    ],
+    "Rotation, seasons and day length": [
+      "When one hemisphere tilts towards the Sun, which gets longer daylight away from the equator?",
+      "The one tilting towards it",
+      "The one tilting away",
+      "Use the direction of tilt to compare the two cities at equal distances from the equator."
+    ]
+  }
+}

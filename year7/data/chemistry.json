@@ -1,0 +1,503 @@
+{
+  "sources": {
+    "sci": {
+      "label": "Cambridge International • Lower Secondary Science 0893, strands and assessment",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/science/"
+    },
+    "cup7": {
+      "label": "Cambridge University Press • Lower Secondary Science Learner’s Book 7, sample contents (PDF pp. 2–3)",
+      "url": "https://assets.cambridge.org/97811087/42788/excerpt/9781108742788_excerpt.pdf#page=2"
+    },
+    "dfe": {
+      "label": "Department for Education • Science programmes of study, England, KS3",
+      "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study#key-stage-3"
+    }
+  },
+  "scope": "The Cambridge 0893 overview and Stage 7 textbook sample guide work on matter, materials, chemical changes and enquiry. The wider English KS3 programme supplies further topics including extraction, rocks and atmospheric change. These are conceptual review tasks, with practical assessment left to the school.",
+  "topics": [
+    [
+      "Particles and states",
+      "Solids, liquids and gases",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Particles vibrate about fixed positions in a solid. Liquid particles stay close but move past one another. Gas particles are much further apart and move freely between collisions.",
+      "A model substance flows to fill the bottom of a new container but keeps nearly the same volume. What state is it in? Explain.",
+      "A liquid. The particles move past one another to change shape, yet their close spacing keeps the volume nearly constant."
+    ],
+    [
+      "Particles and states",
+      "Heating, cooling and changes of state",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Melting changes solid to liquid. Freezing reverses this. Evaporation can happen at a liquid surface below boiling point. During boiling, vapour forms throughout the liquid.",
+      "A puddle disappears on a cool day. Someone says the water must have boiled. How could you correct this?",
+      "Surface particles can escape into the air as water vapour at temperatures below boiling. This is evaporation."
+    ],
+    [
+      "Particles and states",
+      "Energy during a change of state",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "As a pure solid melts at fixed pressure, energy can increase particle separation against attractions while the temperature stays constant. Some solids, such as ice, become denser on melting.",
+      "A graph for pure ice at sea level rises from −5 °C to 0 °C, stays level during heating, then rises. What is happening in the flat section?",
+      "Ice is melting. Energy helps change the arrangement of water molecules as liquid forms. Ice and liquid water are present together."
+    ],
+    [
+      "Particles and states",
+      "The water cycle",
+      "start",
+      "C",
+      "sci,cup7",
+      "Sunlight provides energy for evaporation. As moist air cools, water vapour can condense into droplets. Water returns as precipitation and can flow over land or soak into the ground.",
+      "A cloud forms high above a coastal plain. Describe two changes of state that could bring seawater into its droplets.",
+      "Liquid seawater loses water molecules by evaporation, leaving salts behind. The water vapour then condenses into liquid droplets in cooler air."
+    ],
+    [
+      "Particles and states",
+      "Gas pressure",
+      "build",
+      "D",
+      "dfe",
+      "Gas particles collide with container walls, producing pressure. At a higher temperature, particles move faster on average. In a fixed volume they strike the walls more frequently and harder.",
+      "Two sealed rigid containers hold the same number of gas particles in the same volume. Which model has greater pressure, 20 °C or 35 °C? Why?",
+      "The 35 °C gas. Its particles have more kinetic energy on average and transfer more momentum to the walls each second."
+    ],
+    [
+      "Particles and states",
+      "Diffusion",
+      "build",
+      "D",
+      "dfe",
+      "Random particle movement produces a net spread from regions of higher concentration to regions of lower concentration. The particles keep moving even when the mixture looks uniform.",
+      "A drop of blue food colouring spreads through still water in a model. Once the colour looks even, have the particles stopped?",
+      "No. Particles still move in all directions. On average there is no longer a net movement from one region to another."
+    ],
+    [
+      "Atoms and substances",
+      "Atoms, elements and symbols",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "An element contains a single type of atom. Its chemical symbol starts with a capital letter and may have a lower-case second letter. Some elements exist as molecules of identical atoms.",
+      "Which sample is an element, O₂ only or CO₂ only? Count the types of atom in each.",
+      "O₂ is oxygen, an element with one type of atom. CO₂ contains carbon and oxygen, so it is a compound."
+    ],
+    [
+      "Atoms and substances",
+      "Compounds and chemical formulae",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "A compound contains atoms of different elements chemically joined in fixed proportions. A small lower number after a symbol counts those atoms. A missing number means one.",
+      "A molecule of glucose has formula C₆H₁₂O₆. How many atoms and how many different elements does it contain?",
+      "There are 24 atoms because 6 + 12 + 6 = 24. Three different elements are present, carbon, hydrogen and oxygen."
+    ],
+    [
+      "Atoms and substances",
+      "Pure substances and mixtures",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "A chemically pure sample contains one element or one compound. A mixture contains different substances together. A clear liquid may still be a mixture.",
+      "A particle diagram contains six identical H₂O molecules. Another contains H₂O and dissolved oxygen molecules. Which represents a pure substance?",
+      "The first. Every molecule is water. The second has two different substances and is a mixture."
+    ],
+    [
+      "Atoms and substances",
+      "Identifying a substance",
+      "build",
+      "D",
+      "dfe",
+      "At the same pressure, a pure substance has a characteristic melting point. A mixture may melt over a range. Several measurements are more convincing than a single matching value.",
+      "A reference solid melts at 52 °C. A mystery sample melts gradually between 45 and 50 °C under the same conditions. What can you conclude?",
+      "The result does not match the pure reference. The sample may be a mixture or another substance. More evidence is needed to identify it."
+    ],
+    [
+      "Solutions and separation",
+      "Dissolving and mass",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "A solute dissolves in a solvent to form a solution. Its particles spread among the solvent particles. Their mass still counts even when they are too small to see.",
+      "A closed model contains 80 g of water and 15 g of sugar. All the sugar dissolves. Name the solvent and find the mass of the solution.",
+      "Water is the solvent. The solution has a mass of 95 g because 80 + 15 = 95 and no material left."
+    ],
+    [
+      "Solutions and separation",
+      "Solubility and saturation",
+      "build",
+      "D",
+      "dfe",
+      "Solubility describes how much solute can dissolve in a given amount of solvent at a given temperature. A saturated solution has reached this limit.",
+      "In a model, up to 30 g of a salt dissolves in 100 g of water at 20 °C. If 38 g is present, how much stays solid after mixing fully?",
+      "8 g stays solid because only 30 g can dissolve under these conditions."
+    ],
+    [
+      "Solutions and separation",
+      "Filtration and evaporation",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "A filter can trap insoluble solid particles while dissolved substances travel through with the liquid. Evaporation removes solvent and can leave dissolved solids behind.",
+      "A virtual sample contains sand, dissolved salt and water. After filtering, where is the salt? Which change could recover it as a solid?",
+      "The salt is in the filtered water. As water evaporates, the salt can form solid crystals. The sand stays on the filter."
+    ],
+    [
+      "Solutions and separation",
+      "Distillation and fresh water",
+      "build",
+      "D",
+      "dfe",
+      "Distillation uses a change to vapour and then condensation. In a model of salty water, the water molecules enter the vapour while dissolved salt stays behind.",
+      "A coastal plant wants to collect liquid fresh water. A design lets all the vapour escape. What essential stage is missing?",
+      "Cooling and collecting the vapour as liquid water. Evaporation alone lets the water escape instead of recovering it."
+    ],
+    [
+      "Solutions and separation",
+      "Chromatography",
+      "build",
+      "D",
+      "dfe",
+      "Different dissolved colours travel different distances through paper because they interact differently with the moving solvent and the paper. A mixture may separate into several spots.",
+      "On one chromatogram, ink A gives spots 2 cm and 5 cm from the start. Ink B gives one spot at 5 cm. What does this suggest?",
+      "A contains at least two colours. A and B may share the colour at 5 cm, although matching positions alone cannot prove identity."
+    ],
+    [
+      "Patterns and materials",
+      "Metals and non-metals",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Metals generally conduct electricity and can be shaped without breaking. Many non-metals are poor conductors. Exceptions such as graphite mean one property rarely settles classification.",
+      "A sample conducts electricity but crumbles under pressure. Is conductivity alone enough to identify it as a metal? Give a reason.",
+      "No. Graphite is a form of carbon, a non-metal that conducts electricity. More properties would help classify the sample."
+    ],
+    [
+      "Patterns and materials",
+      "Alloys",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "An alloy is a mixture containing a metal and one or more other elements. Different-sized atoms can make it harder for layers of metal atoms to slide.",
+      "A model of brass contains copper atoms with zinc atoms mixed among them. Why might brass be harder than pure copper?",
+      "Zinc atoms disrupt the regular layers of copper atoms. The layers slide less easily, which can increase hardness."
+    ],
+    [
+      "Patterns and materials",
+      "Groups, periods and predictions",
+      "build",
+      "D",
+      "dfe",
+      "Modern periodic tables arrange elements by atomic number. Rows are periods. Columns are groups. Members of a group often show similar chemical behaviour.",
+      "Elements A and B are in the same group. C is next to A in its period but in another group. Which is the better first comparison for predicting A’s reactions?",
+      "B. Members of one group often show related patterns of chemical behaviour. A test or further evidence would still be needed."
+    ],
+    [
+      "Patterns and materials",
+      "Mendeleev and scientific predictions",
+      "build",
+      "D",
+      "dfe",
+      "Mendeleev arranged elements using mass and repeating patterns in properties. He left gaps and predicted properties of elements that scientists had yet to find.",
+      "Which is a stronger test of a periodic pattern, fitting known elements or successfully predicting the properties of a new one? Explain.",
+      "A successful prediction about new evidence is a strong test because the new result was unavailable when the pattern was proposed."
+    ],
+    [
+      "Patterns and materials",
+      "Choosing materials",
+      "build",
+      "D",
+      "dfe",
+      "Ceramics can resist heat but may be brittle. Many polymers are light and flexible. Composites combine materials to obtain a useful combination of properties.",
+      "A designer needs a light, stiff frame for a sports racquet. Suggest why a fibre-reinforced polymer might work.",
+      "Strong fibres provide stiffness while a lightweight polymer holds them together. The composite combines useful properties of both materials."
+    ],
+    [
+      "Chemical change",
+      "Evidence of a reaction",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "A physical change keeps the same substances. A chemical reaction forms new substances by rearranging atoms. Bubbles, colour changes or temperature changes can suggest a reaction but need interpretation.",
+      "A video shows bubbles as pure water boils. Does the bubbling prove that new substances formed? Explain.",
+      "No. The bubbles contain water vapour. The substance is still water, so boiling alone is a physical change."
+    ],
+    [
+      "Chemical change",
+      "Conservation of mass",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Atoms are rearranged in a chemical reaction. In a closed system the total mass is unchanged. Measurements in an open system can miss material that enters or escapes.",
+      "Two substances have a combined mass of 90 g. A reaction leaves 86 g on the balance and only a gas escapes. What was the mass of the escaping gas?",
+      "4 g. The remaining material and the gas together account for the starting 90 g."
+    ],
+    [
+      "Chemical change",
+      "Word and symbol equations",
+      "build",
+      "D",
+      "dfe",
+      "Reactants appear on the left of a reaction arrow and products on the right. A balanced equation has equal numbers of each kind of atom on both sides. Front numbers multiply whole formulae.",
+      "A model reads 2CO + O₂ → 2CO₂. Count the carbon and oxygen atoms on both sides. Is it balanced?",
+      "The left has 2 carbon atoms and 4 oxygen atoms. The right also has 2 carbon and 4 oxygen atoms. The equation balances."
+    ],
+    [
+      "Chemical change",
+      "Oxidation, combustion and decomposition",
+      "build",
+      "D",
+      "dfe",
+      "In many reactions, oxidation means gaining oxygen. Combustion involves rapid reaction with oxygen and energy release. Thermal decomposition splits a compound into simpler substances when heated.",
+      "A model shows calcium carbonate becoming calcium oxide and carbon dioxide when heated. Which type of change is this? Explain.",
+      "Thermal decomposition. One starting compound splits into two substances as energy is supplied by heating."
+    ],
+    [
+      "Chemical change",
+      "Exothermic and endothermic changes",
+      "build",
+      "D",
+      "dfe",
+      "An exothermic reaction transfers energy to the surroundings. An endothermic reaction takes energy in. A temperature change can provide evidence if other sources of heating or cooling are controlled.",
+      "A virtual reaction warms the surrounding water from 21 °C to 27 °C. No other heat source is present. Classify the reaction and give the temperature change.",
+      "It is exothermic. The water gains energy and warms by 6 °C."
+    ],
+    [
+      "Chemical change",
+      "Catalysts",
+      "build",
+      "D",
+      "dfe",
+      "A catalyst speeds up a reaction and is regenerated in the process. A faster reaction can reach the same final amount of product in less time.",
+      "Two models start with the same reactants. Each forms 20 g of product. One takes 60 s and the other 15 s. How do the average rates compare?",
+      "The second produces the same mass in one quarter of the time. Its average rate is four times as great. This is consistent with a catalyst but does not prove one was used."
+    ],
+    [
+      "Acids, alkalis and reactivity",
+      "Indicators and pH",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "At room temperature an acidic solution has pH below 7, a neutral solution has pH 7 and an alkaline solution has pH above 7. An indicator changes colour over a particular pH range.",
+      "A digital model gives readings of pH 4, 7 and 10. Classify each solution.",
+      "pH 4 is acidic, pH 7 is neutral and pH 10 is alkaline. The number gives a more precise comparison than a broad colour category."
+    ],
+    [
+      "Acids, alkalis and reactivity",
+      "Neutralisation",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "An acid and an alkali can react to form a salt and water. For a strong acid and strong alkali, a neutral mixture forms in the right proportions.",
+      "In a strong acid and strong alkali model, pH rises from 3 to 5 to 7 to 9. Which reading represents neutrality, and what does the last reading show?",
+      "At room temperature pH 7 is neutral. The final pH of 9 shows an excess of alkali."
+    ],
+    [
+      "Acids, alkalis and reactivity",
+      "Acids and metals",
+      "build",
+      "D",
+      "dfe",
+      "In a simplified reaction model, a suitable metal and a dilute acid can form a salt and hydrogen. Neutralising that acid with an alkali forms a salt and water.",
+      "A virtual reaction with an acid produces a salt and hydrogen. Which reactant fits this model, a reactive metal or an alkali? Why?",
+      "The metal fits. Hydrogen is the other product in the metal model, whereas an alkali would form water with the salt."
+    ],
+    [
+      "Acids, alkalis and reactivity",
+      "Acidic and basic oxides",
+      "build",
+      "D",
+      "dfe",
+      "Many metal oxides are basic and can neutralise acids. Many non-metal oxides are acidic and can neutralise alkalis. Some oxides are exceptions.",
+      "A model oxide neutralises an acid. Is it showing acidic or basic behaviour? Would you first compare it with common metal or non-metal oxides?",
+      "It is acting as a base. Many metal oxides show this behaviour, though this alone cannot identify the element."
+    ],
+    [
+      "Acids, alkalis and reactivity",
+      "Displacement and metal extraction",
+      "build",
+      "D",
+      "dfe",
+      "A more reactive metal can displace a less reactive one from its compound. Carbon can remove oxygen from some metal oxides when the metal is below carbon in the reactivity series.",
+      "A model ranks zinc above iron and iron above copper. Could iron displace copper from a compound? Could copper displace zinc?",
+      "Iron is more reactive than copper, so the first change is possible in this model. Copper is less reactive than zinc, so the second is not."
+    ],
+    [
+      "Earth, resources and atmosphere",
+      "Inside Earth and moving plates",
+      "start",
+      "C,D",
+      "sci,cup7,dfe",
+      "Earth has a thin rocky crust, a thick mantle and a mostly metallic core. Rigid plates include crust and uppermost mantle. Plate movement can cause earthquakes.",
+      "Two points on opposite plates move apart by 3 cm each year in a model. How much farther apart are they after 100 years if the rate stays steady?",
+      "300 cm, or 3 m. Small yearly movements can add up to large changes over long periods."
+    ],
+    [
+      "Earth, resources and atmosphere",
+      "The rock cycle",
+      "build",
+      "D",
+      "dfe",
+      "Igneous rocks form when molten rock cools. Sediments can compact and cement into sedimentary rocks. Heat and pressure can change a solid rock into a metamorphic rock without melting it.",
+      "Limestone is changed by heat and pressure underground into marble without melting. Classify marble and explain.",
+      "Marble is metamorphic rock. Its minerals have changed or recrystallised while the rock stayed solid."
+    ],
+    [
+      "Earth, resources and atmosphere",
+      "Air and the carbon cycle",
+      "build",
+      "D",
+      "dfe",
+      "Dry air is roughly 78% nitrogen and 21% oxygen. Carbon dioxide forms a small fraction. Carbon moves between the air, living things, oceans and rocks.",
+      "Dry air is about 78% nitrogen and 21% oxygen. In 200 litres, estimate the volumes of nitrogen, oxygen and all other gases combined.",
+      "About 156 litres of nitrogen, 42 litres of oxygen and 2 litres of other gases. The last 2 litres include argon and carbon dioxide."
+    ],
+    [
+      "Earth, resources and atmosphere",
+      "Climate and human activity",
+      "build",
+      "C,D",
+      "sci,dfe",
+      "Burning fossil fuels transfers carbon into the atmosphere as carbon dioxide. More carbon dioxide increases the absorption of outgoing infrared radiation and contributes to long-term warming.",
+      "A pupil says one cool week disproves a warming climate. What evidence would be more suitable to test a global trend?",
+      "Compare average temperatures from many places over several decades. One week of local weather cannot show a global climate trend."
+    ],
+    [
+      "Earth, resources and atmosphere",
+      "Recycling and limited resources",
+      "choice",
+      "C,D",
+      "sci,dfe",
+      "Metal ores are finite. Recycling can reduce demand for freshly mined material. A fair comparison also considers energy, collection and material losses.",
+      "A fictional workshop needs 500 kg of aluminium. It can use 320 kg of recovered aluminium. What percentage of its demand can recycling meet?",
+      "320 ÷ 500 × 100 = 64%. It still needs 180 kg from another source, assuming no material is lost."
+    ],
+    [
+      "Scientific enquiry",
+      "Testing a model with observations",
+      "start",
+      "C,D",
+      "sci,dfe",
+      "A scientific model represents selected features. It can help us explain and predict patterns while leaving out detail. Good models can be revised if they conflict with evidence.",
+      "A pupil draws larger particles when a gas expands but keeps all the gaps the same. How could the drawing better explain the expansion of the same gas?",
+      "Keep the number and size of particles fixed and increase the spaces between them. That changes the overall volume without creating matter."
+    ],
+    [
+      "Scientific enquiry",
+      "Evidence, graphs and unusual results",
+      "build",
+      "C,D",
+      "sci,dfe",
+      "A graph helps reveal trends. A result that is far from the pattern calls for a check of the method and measurements. Record any reason for setting a reading aside.",
+      "At 10, 20, 30 and 40 °C, a model gives solubilities of 12, 16, 41 and 24 g per 100 g of water. Which point deserves checking first? Why?",
+      "Check 30 °C. The 41 g value is much higher than its neighbours. Repeat or verify that reading before deciding whether the pattern is real."
+    ]
+  ],
+  "firstMoves": {
+    "Solids, liquids and gases": [
+      "Which state fills all the available space in a closed container?",
+      "Gas",
+      "Liquid",
+      "A gas spreads throughout the container. Now check what happens to the volume in the question."
+    ],
+    "Heating, cooling and changes of state": [
+      "Can water leave the surface of a puddle below its boiling point?",
+      "Yes",
+      "No",
+      "Evaporation can occur at the liquid’s surface at many temperatures."
+    ],
+    "Energy during a change of state": [
+      "On a horizontal part of a temperature graph, what happens to temperature?",
+      "It stays constant",
+      "It rises",
+      "Energy can go into a change of state while the thermometer stays at one reading."
+    ],
+    "The water cycle": [
+      "What change forms a liquid droplet from water vapour?",
+      "Condensation",
+      "Evaporation",
+      "Think about how water first leaves the sea, then returns to liquid form."
+    ],
+    "Atoms, elements and symbols": [
+      "How many types of atom are in N₂?",
+      "One",
+      "Two",
+      "A small number after a symbol gives a count of those atoms. Count the different symbols."
+    ],
+    "Compounds and chemical formulae": [
+      "What does the 2 in H₂O count?",
+      "Hydrogen atoms",
+      "Oxygen atoms",
+      "A subscript belongs to the symbol just before it. Add the counts for all symbols."
+    ],
+    "Pure substances and mixtures": [
+      "Could a pure substance contain two elements chemically joined together?",
+      "Yes",
+      "No",
+      "Identical molecules of a compound can form a pure substance."
+    ],
+    "Dissolving and mass": [
+      "Does the mass of a closed system change when sugar dissolves?",
+      "No",
+      "Yes",
+      "The sugar is still present even when it cannot be seen."
+    ],
+    "Filtration and evaporation": [
+      "Does a filter catch the dissolved salt?",
+      "No",
+      "Yes",
+      "The salt travels through the filter with the water."
+    ],
+    "Metals and non-metals": [
+      "Can graphite conduct electricity?",
+      "Yes",
+      "No",
+      "Graphite is a non-metal that conducts electricity. One property alone may be misleading."
+    ],
+    "Alloys": [
+      "In an alloy, do the atoms always have the same size?",
+      "No",
+      "Yes",
+      "Different sizes can make it harder for layers to slide past one another."
+    ],
+    "Evidence of a reaction": [
+      "Is steam still made of water molecules?",
+      "Yes",
+      "No",
+      "A change of state keeps the same substance."
+    ],
+    "Conservation of mass": [
+      "If gas escapes, where does some of the original mass go?",
+      "Into the surroundings",
+      "It disappears",
+      "Compare the starting mass with the mass left on the balance."
+    ],
+    "Indicators and pH": [
+      "At room temperature, which pH is neutral for pure water?",
+      "7",
+      "4",
+      "Values below the neutral point are acidic. Values above it are alkaline."
+    ],
+    "Inside Earth and moving plates": [
+      "Which unit does the rate give for each year of movement?",
+      "Centimetres",
+      "Metres",
+      "Multiply the yearly movement by the years and then convert units if useful."
+    ],
+    "Testing a model with observations": [
+      "When a gas in the model expands, what should increase?",
+      "Particle spacing",
+      "Particle size",
+      "Keep the number and size of particles the same in both drawings."
+    ],
+    "Neutralisation": [
+      "At room temperature, is a solution with pH 3 acidic or alkaline?",
+      "Acidic",
+      "Alkaline",
+      "Track the readings towards pH 7, then see where the next reading falls."
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+.fw-page,.fw-graph{padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#fbf6e9}
+.fw-kicker,.fw-graph figcaption,.fw-small{font-size:.88rem;line-height:1.35;color:var(--muted)}
+.fw-kicker,.fw-graph figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fw-kicker b{color:var(--rust);letter-spacing:.04em}
+.fw-opening,.fw-quote{font-family:var(--serif);font-size:1.08rem;line-height:1.4;font-weight:400}
+.fw-kicker+.fw-opening,.fw-small{margin-top:6px}
+.fw-opening+.fw-lines{margin-top:7px}
+.fw-lines,.fw-sort{display:grid;gap:5px}
+.fw-quote{display:flex;text-align:left;gap:9px;align-items:center;min-height:44px;padding:7px 10px;background:var(--paper);border:1px solid #c8c0aa;border-radius:8px;width:100%}
+.fw-quote span:first-child{width:23px;height:23px;flex:none;text-align:center;line-height:23px;color:#7a421f;background:#f9ecd9;border-radius:5px;font-family:'DM Sans',Arial,sans-serif;font-size:.85rem;font-weight:700}
+.fw-quote[aria-pressed=true],.fw-endings button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--tint)}
+.fw-quote[aria-pressed=true] span:first-child{color:white;background:var(--accent)}
+.fw-quote:enabled:hover,.fw-date button:enabled:hover{border-color:var(--accent)}
+.fw-sort{margin-top:10px}
+.fw-sort label{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0 9px}
+.fw-sort label:last-child{border:0}
+.fw-sort select,.fw-date select,.fw-rain-label input[type=text],.fw-date button{border:1px solid #869c99;border-radius:9px;background:var(--paper);min-height:46px;padding:8px;min-width:0;font-size:1rem;opacity:1}
+.fw-sort select,.fw-rain-label input{width:100%}
+.fw-endings{display:flex;gap:10px;margin-bottom:12px}
+.fw-endings .btn{flex:1;padding-inline:6px}
+.fw-finale,.fw-weather,.fw-balance{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:18px}
+.fw-finale .choices{margin-top:0}
+.fw-finale .fw-page{padding:10px}
+.fw-graph{padding:11px;background:var(--mist)}
+.fw-graph figcaption{font-weight:700;font-size:.84rem}
+.fw-graph figcaption span:first-child,.fw-stats span:first-child b{color:#145687}
+.fw-graph figcaption span:last-child,.fw-stats span:last-child b{color:#943c17;text-align:right}
+.fw-graph svg{display:block;width:100%}
+.fw-graph .fw-small{font-size:.81rem;text-align:center}
+.fw-date,.fw-stats{display:grid;gap:8px;grid-template-columns:46px 1fr 46px}
+.fw-date select{font-weight:700;text-align:center}
+.fw-date button{font-size:1.2rem;padding:0}
+.fw-stats{grid-template-columns:1fr 1fr;margin-top:8px;text-align:center}
+.fw-stats span{background:var(--mist);border-radius:9px;padding:6px 3px}
+.fw-stats small,.fw-stats b{display:block}
+.fw-stats b{font-size:1.22rem;line-height:1.3}
+.fw-stats span:last-child b{text-align:center}
+.fw-rain-label{display:block;margin-top:13px;font-weight:700}
+.fw-rain-label input{display:block;min-height:44px;margin:4px 0 0;font-weight:400}
+.fw-sample{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin:16px 0 12px;font-size:.9rem}
+.fw-sample span{display:flex;margin:4px auto;height:94px;max-width:48px;align-items:end;background:#e1e8ec;border-bottom:2px solid #557d8d}
+.fw-sample i{width:100%;background:#33789d}
+.fw-sample div:last-child i{background:var(--accent)}
+.fw-mean{border-top:1px solid var(--line);padding:11px 0 0;font-size:.95rem}
+:root[data-contrast] .fw-quote{border-color:var(--ink)}
+:root[data-contrast] .fw-page{background:white}
+@media(max-width:730px){
+ .fw-weather,.fw-finale,.fw-balance{grid-template-columns:1fr;gap:11px}
+ .fw-sort label{grid-template-columns:1fr;gap:6px}
+ .fw-graph{padding:8px}
+ .fw-graph svg{max-width:410px;margin:auto}
+ .fw-graph figcaption,.fw-small,.fw-graph .fw-small{font-size:.79rem}
+ .fw-page{padding:10px}
+ .fw-opening,.fw-quote{font-size:1rem}
+ .fw-rain-label{margin-top:7px}
+ .fw-finale .choice,.fw-reader .choice,.fw-balance .choice{font-size:.95rem;line-height:1.28;padding:9px}
+ .fw-sample span{height:64px}
+ .fw-sample{margin-top:8px}
+}

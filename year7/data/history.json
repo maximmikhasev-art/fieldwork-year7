@@ -1,0 +1,580 @@
+{
+  "sources": {
+    "cam": {
+      "label": "Cambridge Lower Secondary Humanities 0839",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/humanities/"
+    },
+    "camguide": {
+      "label": "Cambridge Lower Secondary brochure • Humanities, pp. 34–35",
+      "url": "https://www.cambridgeinternational.org/Images/607719-cambridge-lower-secondary-brochure.pdf#page=19"
+    },
+    "hist": {
+      "label": "DfE • KS3 History programme of study",
+      "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-history-programmes-of-study/national-curriculum-in-england-history-programmes-of-study"
+    },
+    "pre": {
+      "label": "English Heritage • Anglo-Saxon England",
+      "url": "https://www.english-heritage.org.uk/learn/teaching-resources/story-of-1066/collectible-6/"
+    },
+    "nrm": {
+      "label": "English Heritage • Hastings and the succession",
+      "url": "https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history"
+    },
+    "dooms": {
+      "label": "UK National Archives • Domesday Book",
+      "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/domesday/"
+    },
+    "black": {
+      "label": "UK National Archives • Plague and labour",
+      "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/early-modern/plague/"
+    },
+    "crusades": {
+      "label": "The Metropolitan Museum of Art • The Crusades",
+      "url": "https://www.metmuseum.org/essays/the-crusades-1095-1291"
+    },
+    "magma": {
+      "label": "UK Parliament • Magna Carta",
+      "url": "https://www.parliament.uk/magnacarta/"
+    },
+    "tud": {
+      "label": "UK Parliament • Supremacy Act of 1534",
+      "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/private-lives/religion/collections/common-prayer/act-of-supremacy/"
+    },
+    "civ": {
+      "label": "UK Parliament • Timeline 1640–1660",
+      "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/key-dates/1640-1660/"
+    },
+    "crown": {
+      "label": "UK Parliament • Bill of Rights 1689",
+      "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/collections1/collections-glorious-revolution/billofrights/"
+    },
+    "wars": {
+      "label": "UK Parliament • Union and trade, 1707",
+      "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/overview/the-articles-constitution-and-trade/"
+    },
+    "science": {
+      "label": "Royal Society • Early scientific publishing",
+      "url": "https://royalsociety.org/blog/2015/03/philosophical-transactions-the-early-years/"
+    },
+    "rail": {
+      "label": "Science Museum • Steam and industry",
+      "url": "https://blog.sciencemuseum.org.uk/steaming-through-the-centuries/"
+    },
+    "fact": {
+      "label": "UK Parliament • Factory Act 1833",
+      "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/factoryact/"
+    },
+    "slave": {
+      "label": "UK Parliament • Transatlantic slave trade",
+      "url": "https://heritagecollections.parliament.uk/stories/the-transatlantic-slave-trade/"
+    },
+    "india": {
+      "label": "UK Parliament • British rule in India",
+      "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/parliament-and-the-american-colonies-before-1765/government-of-the-raj-1858-1914/"
+    },
+    "suf": {
+      "label": "UK Parliament • Voting rights",
+      "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/womenvote/case-studies-women-parliament/what-difference/the-vote-for-some/"
+    },
+    "ww1": {
+      "label": "National WWI Museum • Peace treaties",
+      "url": "https://www.theworldwar.org/learn/educator-resource/peace-treaties-ended-first-world-war"
+    },
+    "war2": {
+      "label": "Imperial War Museums • Wartime Britain",
+      "url": "https://www.iwm.org.uk/sites/default/files/fies/2021-07/connecting_sharing_learning_second_world_war.pdf#page=9"
+    },
+    "hol": {
+      "label": "US Holocaust Memorial Museum • Holocaust timeline",
+      "url": "https://encyclopedia.ushmm.org/content/en/timeline/holocaust"
+    },
+    "indep": {
+      "label": "UK Parliament • Independence in 1947",
+      "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/collections1/collections2/1947-indian-independence-act/"
+    },
+    "health": {
+      "label": "UK Parliament • Creation of the NHS",
+      "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/coll-9-health1/health-01/nhs-act-page-2/"
+    },
+    "land": {
+      "label": "UNESCO • Land of Frankincense",
+      "url": "https://whc.unesco.org/en/list/1010"
+    },
+    "qal": {
+      "label": "UNESCO • Ancient City of Qalhat",
+      "url": "https://whc.unesco.org/en/list/1537"
+    },
+    "history": {
+      "label": "Oman Foreign Ministry • Omani history",
+      "url": "https://www.fm.gov.om/en/about-oman/state/history/"
+    },
+    "slaveoman": {
+      "label": "UNESCO • Stone Town of Zanzibar",
+      "url": "https://whc.unesco.org/en/list/173"
+    },
+    "asia": {
+      "label": "The Metropolitan Museum of Art • Textiles and trade",
+      "url": "https://www.metmuseum.org/essays/textile-production-in-europe-printed-1600-1800"
+    }
+  },
+  "scope": "Cambridge Humanities 0839 groups its objectives across Stages 7–9. Past and People themes are paired with the English KS3 historical periods and enquiry skills. The specific case studies are sample choices, including Oman, and the Holocaust is explicitly required in England’s programme.",
+  "topics": [
+    [
+      "Historical enquiry",
+      "Dates, centuries and timelines",
+      "start",
+      "C,D",
+      "cam,camguide,hist",
+      "A century is a hundred years. In the Common Era, years 1 to 100 form the first century. A new century begins in a year ending in 01.",
+      "Put 1215, 1066 and 1200 in order. Which belongs to the 13th century?",
+      "1066, 1200, 1215. The 13th century runs from 1201 to 1300, so only 1215 belongs."
+    ],
+    [
+      "Historical enquiry",
+      "BCE and CE",
+      "start",
+      "C,D",
+      "cam,camguide,hist",
+      "BCE dates count down towards 1 BCE. The following year is 1 CE. There is no year zero in this system.",
+      "A town was founded in 4 BCE. How many years had passed by the same date in 3 CE?",
+      "Six years. It takes three years to reach 1 BCE, one more to reach 1 CE and another two to reach 3 CE."
+    ],
+    [
+      "Historical enquiry",
+      "Primary sources and later accounts",
+      "start",
+      "C,D",
+      "cam,camguide,hist",
+      "A source made at the time can tell us what someone recorded then. A later historian can use many such sources to build an account. Each answers different questions.",
+      "For a flood in 1920, you have a diary written that day and a 2020 book using 40 diaries. Which might reveal the wider picture? Why?",
+      "The book can compare many experiences. The diary is stronger for the immediate experience of that one writer."
+    ],
+    [
+      "Historical enquiry",
+      "Purpose, audience and trust",
+      "start",
+      "C,D",
+      "cam,camguide,hist",
+      "Ask who made a source, for whom and why. A source can be useful even if the writer hoped to persuade the reader.",
+      "An old holiday advert calls a town “always sunny”. What could you learn from it? What other record could help?",
+      "It shows how the town was marketed. Check dated rainfall or sunshine records to judge the claim about weather."
+    ],
+    [
+      "Historical enquiry",
+      "Evidence and interpretation",
+      "start",
+      "C,D",
+      "cam,camguide,hist",
+      "Evidence can support more than one interpretation. Look for another source that would help distinguish the explanations.",
+      "An old market doubled its number of stalls. One writer says the town grew. Another says traders moved from a nearby market. Suggest a way to check.",
+      "Compare population counts and records from the other market. Either or both explanations might account for the extra stalls."
+    ],
+    [
+      "Historical enquiry",
+      "Causes, consequences and significance",
+      "start",
+      "C,D",
+      "cam,camguide,hist",
+      "An event can have several causes. Its significance depends on who was affected, how deeply and for how long.",
+      "In a fictional port, a storm closed a pier for a week. A new road then shifted trade inland for decades. Which change mattered more to long-term trade?",
+      "The road probably had the wider lasting effect. A fisher who lost a week of earnings might still remember the storm more vividly."
+    ],
+    [
+      "Historical enquiry",
+      "Local history through time",
+      "start",
+      "C,D",
+      "cam,camguide,hist",
+      "An enquiry starts with a question that evidence can answer. Comparing the same site at two dates reveals both change and continuity.",
+      "An old map and a new one both show a well. Only the new one shows houses around it. Write a claim and one question for further research.",
+      "Housing appeared near the well between the map dates. Did water access influence where homes were built? Interviews and building records could help."
+    ],
+    [
+      "Medieval Britain",
+      "Rulers before and after 1066",
+      "start",
+      "C,D",
+      "cam,camguide,hist,pre,nrm",
+      "Cnut and his family ruled England from 1016 until Edward the Confessor restored the earlier royal line in 1042. William of Normandy became king in 1066.",
+      "What evidence challenges the claim that England had the same ruling family for the whole 11th century?",
+      "The changes in 1042 and 1066 put kings from different families on the throne. The monarchy continued through those changes."
+    ],
+    [
+      "Medieval Britain",
+      "The Norman Conquest",
+      "start",
+      "C,D",
+      "cam,camguide,hist,nrm",
+      "Edward died in January 1066. Harold became king, but William of Normandy also claimed the throne and defeated Harold at Hastings in October.",
+      "A museum label about 1066 says “William succeeded Edward immediately”. Why is this misleading? Rewrite it.",
+      "Harold ruled between them. One accurate version is “Harold succeeded Edward in January 1066. William became king later that year.”"
+    ],
+    [
+      "Medieval Britain",
+      "Domesday and landholding",
+      "start",
+      "C,D",
+      "cam,camguide,hist,dooms",
+      "The Domesday survey of 1086 recorded landholding and resources for much of England. Comparing entries for before and after the conquest can reveal shifts in power.",
+      "A record shows the same fields and mill before and after 1066, but under a different lord. Name one change and one continuity.",
+      "Control of the estate changed, while the fields and mill remained. The record alone cannot tell us whether villagers welcomed the change."
+    ],
+    [
+      "Medieval Britain",
+      "Daily life, farming and trade",
+      "start",
+      "C,D",
+      "cam,camguide,hist,black",
+      "In medieval Britain, most people lived in the countryside. Farmers, craft workers and town merchants depended on one another for supplies and income.",
+      "A village sells wool to a town weaver. A poor season halves the supply. How might this affect someone outside the village?",
+      "A weaver may have to pay more for wool or make less cloth. A cloth seller may then receive fewer goods."
+    ],
+    [
+      "Medieval Britain",
+      "Belief, pilgrimage and the Crusades",
+      "start",
+      "C,D",
+      "cam,camguide,hist,crusades",
+      "Medieval Christians travelled to sacred places. The Crusades involved religion, political power and control of territory, affecting different communities in and around the eastern Mediterranean.",
+      "A pilgrim describes a shrine. A merchant describes a disrupted trading route. Why might their accounts of the same region differ?",
+      "The pilgrim focuses on worship and the merchant on earning a living. Both perspectives can help us understand the region."
+    ],
+    [
+      "Medieval Britain",
+      "Magna Carta and royal power",
+      "start",
+      "C,D",
+      "cam,camguide,hist,magma",
+      "In 1215 King John accepted Magna Carta under pressure from his barons. It placed written limits on royal power. Its protections at the time mainly served particular groups.",
+      "A display says Magna Carta gave everybody equal political rights. What should change?",
+      "A better caption is “Magna Carta limited the king’s power in law.” It did not give everyone a vote or equal rights."
+    ],
+    [
+      "Medieval Britain",
+      "The Black Death and work",
+      "start",
+      "C,D",
+      "cam,camguide,hist,black",
+      "Plague reached England in 1348. Population loss left fewer workers available. New rules tried to limit wages as landowners competed for labour.",
+      "Two landowners need the same farm workers after a population fall. Why might the workers ask for higher pay?",
+      "Fewer workers can choose between employers, who still need crops harvested. Scarcity can strengthen workers’ bargaining power."
+    ],
+    [
+      "Church, state and society",
+      "The English Reformation",
+      "build",
+      "C,D",
+      "cam,camguide,hist,tud",
+      "The Act of Supremacy in 1534 recognised Henry VIII as the head of the Church of England. Parliament helped give this religious change legal force.",
+      "The 1534 Act of Supremacy made Henry VIII head of the Church of England. Why might this belong in both a religious and a political timeline?",
+      "It changed who led the Church and expanded royal authority through an Act of Parliament. Both belief and government are relevant."
+    ],
+    [
+      "Church, state and society",
+      "Civil wars and the Restoration",
+      "build",
+      "C,D",
+      "cam,camguide,hist,civ",
+      "Conflict over power and religion divided the kingdoms ruled by Charles I. Parliament abolished the monarchy in England in 1649. Charles II returned as king in 1660.",
+      "Parliament abolished the monarchy in England in 1649. Charles II returned as king in 1660. Correct a timeline that labels England a monarchy throughout the 1650s.",
+      "England had no reigning monarch during the 1650s. The monarchy was restored in 1660 after an eleven-year gap."
+    ],
+    [
+      "Church, state and society",
+      "Parliament and the Bill of Rights",
+      "build",
+      "C,D",
+      "cam,camguide,hist,crown",
+      "England’s Bill of Rights of 1689 limited the monarch’s powers and protected parliamentary debate. It helped define the relationship between Crown and Parliament.",
+      "Would a king unilaterally suspending laws fit the principle of parliamentary consent? Explain.",
+      "No. Suspending laws by royal authority without parliamentary consent was one of the practices the Bill challenged."
+    ],
+    [
+      "Church, state and society",
+      "Union and identity in 1707",
+      "build",
+      "C,D",
+      "cam,camguide,hist,wars",
+      "The Acts of Union joined Scotland and England in the Kingdom of Great Britain, with a single Parliament. People could still identify with their own communities and traditions.",
+      "Could a person living in Edinburgh after 1707 describe themselves as both Scottish and British? Explain.",
+      "Yes. Membership of the new kingdom could coexist with a Scottish identity. A change of government need not erase local identities."
+    ],
+    [
+      "Church, state and society",
+      "Science, print and new ideas",
+      "build",
+      "C,D",
+      "cam,camguide,hist,science",
+      "The scientific journal Philosophical Transactions began in 1665. Printing reports helped readers in different places compare observations and question explanations.",
+      "Two observers disagree. How could publishing both accounts help other researchers?",
+      "Readers could compare their evidence and judge how they reached their conclusions. Publishing an observation also makes its date clear."
+    ],
+    [
+      "Industry, reform and empire",
+      "Industrial change and steam",
+      "build",
+      "C,D",
+      "cam,camguide,hist,rail",
+      "During Britain’s Industrial Revolution, steam engines powered machinery and later helped move goods by rail. Faster transport connected factories to more distant markets.",
+      "A mill’s fictional delivery time falls from four days to one. Give a likely benefit and one limit of that evidence.",
+      "Customers could receive orders three days sooner. Delivery time alone cannot tell us whether more people bought the cloth or workers earned more."
+    ],
+    [
+      "Industry, reform and empire",
+      "Child labour and factory reform",
+      "build",
+      "C,D",
+      "cam,camguide,hist,fact",
+      "The 1833 Factory Act restricted children’s work in many British textile factories and introduced inspectors. A law records what employers were required to do.",
+      "The 1833 Factory Act restricted children’s working hours. Which would better show whether a mill followed the law, the Act or an inspector’s visit report? Explain.",
+      "The report records observations at that mill. Compare its details with the Act and check other dates before judging long-term compliance."
+    ],
+    [
+      "Industry, reform and empire",
+      "Transatlantic slavery and abolition",
+      "build",
+      "C,D",
+      "cam,camguide,hist,slave",
+      "British merchants profited from the forced transport of enslaved Africans. Enslaved people resisted. Parliament banned British participation in the trade in 1807 and passed an Act in 1833 to abolish slavery in most British colonies.",
+      "Why would a timeline ending the whole story of slavery in 1807 be misleading?",
+      "The 1807 ban concerned trading in people. Enslavement continued. The 1833 Act came later and did not bring immediate freedom to everyone."
+    ],
+    [
+      "Industry, reform and empire",
+      "Britain and India under imperial rule",
+      "build",
+      "C,D",
+      "cam,camguide,hist,india",
+      "In 1858 the British Crown took over government of British India from the East India Company. Imperial power affected whose interests shaped decisions.",
+      "Would a British official’s report alone show how a tax affected an Indian farming family? Suggest another source.",
+      "The report may explain official aims. Farmers’ petitions or family accounts could show what the tax meant for household income."
+    ],
+    [
+      "Industry, reform and empire",
+      "Political reform and the vote",
+      "build",
+      "C,D",
+      "cam,camguide,hist,suf",
+      "The franchise means the legal right to vote. Britain expanded it in stages. In 1918 some women aged 30 or over gained the parliamentary vote. Equal voting terms for women and men followed in 1928.",
+      "In 1918, some British women aged at least 30 gained the parliamentary vote. Would a woman aged 25 have met the age rule in 1919? What changed in 1928?",
+      "No. In 1919 she was under 30. From 1928 women could qualify from 21, on the same terms as men."
+    ],
+    [
+      "The world since 1901",
+      "The First World War and peace",
+      "build",
+      "C,D",
+      "cam,camguide,hist,ww1",
+      "The First World War began in 1914. An armistice halted fighting on the Western Front in November 1918. The Treaty of Versailles followed in 1919.",
+      "Why might a timeline show both 1918 and 1919 when explaining the end of the First World War?",
+      "The armistice stopped fighting on that front. The later treaty set peace terms with Germany. Different events can mark different parts of an ending."
+    ],
+    [
+      "The world since 1901",
+      "The Great Depression and political change",
+      "build",
+      "C,D",
+      "cam,camguide,hist",
+      "During the economic crisis of the 1930s, many people lost jobs. Some political movements promised strong leadership. Political outcomes differed between countries.",
+      "In a classroom example, two countries have rising unemployment. Only one loses its free elections. What does that suggest about causes?",
+      "Unemployment alone cannot explain the difference. We could compare laws, political institutions and how leaders responded to the crisis."
+    ],
+    [
+      "The world since 1901",
+      "The Second World War at home",
+      "build",
+      "C,D",
+      "cam,camguide,hist,war2",
+      "The Second World War affected daily life far from fighting. Britain introduced food rationing in January 1940 to share limited supplies.",
+      "In Britain during the Second World War, how could a ration book and a family diary tell different parts of the same story?",
+      "The book could show the allowance for particular foods. A diary could show shortages, substitutions or what the family actually ate."
+    ],
+    [
+      "The world since 1901",
+      "The Holocaust and individual lives",
+      "build",
+      "D",
+      "hist,hol",
+      "The Holocaust was the systematic persecution and murder of six million Jews by Nazi Germany and its allies and collaborators. Jewish communities had rich and varied lives before the persecution.",
+      "With a teacher, consider a family photograph taken before persecution and a dated anti-Jewish law. What different questions could they help answer?",
+      "A photograph can show a moment in family life. The law reveals how authorities removed rights. A single photograph cannot represent every Jewish family."
+    ],
+    [
+      "The world since 1901",
+      "Partition and independence",
+      "build",
+      "C,D",
+      "cam,camguide,hist,indep",
+      "In 1947 British rule in India ended. Partition created two independent dominions, India and Pakistan. Many people had to leave their homes.",
+      "In 1947, India and Pakistan gained independence and many families were displaced by partition. Why might people remember this as both a celebration and a painful loss?",
+      "Independence brought self-government. At the same time, partition separated families and forced many people to move. Experiences differed."
+    ],
+    [
+      "The world since 1901",
+      "Post-war Britain and public services",
+      "build",
+      "C,D",
+      "cam,camguide,hist,health",
+      "The National Health Service began in 1948. Its founding aim was to make healthcare available according to need, with services free at the point of use.",
+      "The NHS in Britain aimed to offer care free at the point of use. What is the difference between a service being free when used and having no cost to provide?",
+      "Patients could receive care without paying at the visit. Public funds still paid staff and supplied hospitals."
+    ],
+    [
+      "Oman and connected histories",
+      "The Land of Frankincense",
+      "choice",
+      "C,X",
+      "cam,camguide,land",
+      "In southern Oman, frankincense trees at Wadi Dawkah, the caravan oasis at Shisr and ports such as Khor Rori reveal different parts of an ancient trade network.",
+      "In Oman’s frankincense trade, what role did each of these play? Trees at Wadi Dawkah, the oasis at Shisr and the port of Khor Rori.",
+      "Trees produced resin. The oasis supported people and animals travelling overland. The port linked the trade to sea routes."
+    ],
+    [
+      "Oman and connected histories",
+      "Medieval Qalhat",
+      "choice",
+      "C,X",
+      "cam,camguide,qal",
+      "Qalhat on Oman’s eastern coast was a trading port. Archaeologists have found evidence connecting it to East Africa, India, China and South-East Asia.",
+      "If a Chinese bowl reached Qalhat, does that prove its owner sailed straight from China? Explain.",
+      "It shows that an object travelled. Several traders could have passed it between ports. More evidence is needed to establish the route."
+    ],
+    [
+      "Oman and connected histories",
+      "Oman and Zanzibar",
+      "choice",
+      "C,O,X",
+      "cam,camguide,history,slaveoman",
+      "Omani rulers developed close links with Zanzibar in East Africa. Stone Town connected African and Asian merchants. Its history also includes the trade in enslaved people.",
+      "What would a port display showing only wealthy merchants’ homes leave out?",
+      "It could leave out forced migration, the lives of enslaved people and the labour that created wealth. A fuller display would include their experiences."
+    ],
+    [
+      "Oman and connected histories",
+      "Mughal India and textile exchanges",
+      "choice",
+      "C,D,X",
+      "cam,camguide,hist,asia",
+      "During the Mughal period, Indian producers exported decorated cotton fabrics. The popularity of imported cloth encouraged European manufacturers to develop their own printed textiles.",
+      "A European workshop begins printing fabrics similar to imported Indian cottons. Explain one way trade spread ideas.",
+      "Buyers encountered designs through imported cloth. Local makers then tried to meet the demand by adapting techniques or patterns."
+    ],
+    [
+      "Oman and connected histories",
+      "Oral histories and community identities",
+      "choice",
+      "C,X",
+      "cam,camguide",
+      "An oral history records someone’s memories. People can belong to more than one community. The same neighbourhood may matter to different residents for different reasons.",
+      "Two fictional residents remember a street as a workplace and a playground. Suggest a fair interview question to ask both.",
+      "“What did you usually do on this street, and when?” This lets each person describe their experience without suggesting the answer."
+    ]
+  ],
+  "withTeacher": [
+    "The Holocaust and individual lives"
+  ],
+  "firstMoves": {
+    "Dates, centuries and timelines": [
+      "Which century includes the year 1101?",
+      "12th",
+      "11th",
+      "A century begins in a year ending in 01. Try that rule on 1200 and 1215."
+    ],
+    "BCE and CE": [
+      "Which year immediately followed 1 BCE?",
+      "1 CE",
+      "Year zero",
+      "Count the steps across the boundary using a timeline."
+    ],
+    "Primary sources and later accounts": [
+      "Which account is closest in time to the flood?",
+      "The diary",
+      "The later book",
+      "Compare the value of a single first-hand view with evidence from many writers."
+    ],
+    "Purpose, audience and trust": [
+      "What did the advert aim to do?",
+      "Attract visitors",
+      "Record daily measurements",
+      "Separate the message used to attract visitors from evidence of the weather."
+    ],
+    "Evidence and interpretation": [
+      "Could a busy market grow without a town gaining residents?",
+      "Yes",
+      "No",
+      "Think about the traders’ earlier locations. What record would reveal those?"
+    ],
+    "Causes, consequences and significance": [
+      "Which timescale is longer?",
+      "Decades",
+      "A week",
+      "Look for a lasting change in where people travelled and bought goods."
+    ],
+    "Local history through time": [
+      "Which source shows the houses?",
+      "The newer map",
+      "The older map",
+      "Compare what appears on both maps with what appears on only one."
+    ],
+    "Rulers before and after 1066": [
+      "Which date is earlier?",
+      "1042",
+      "1066",
+      "Map each change in the royal line onto a timeline."
+    ],
+    "The Norman Conquest": [
+      "Did a king rule between Edward and William?",
+      "Yes",
+      "No",
+      "Put Harold’s reign on the timeline before describing the succession."
+    ],
+    "Domesday and landholding": [
+      "Which feature stayed in place?",
+      "The mill",
+      "The landowner",
+      "Compare ownership with the physical features of the estate."
+    ],
+    "Magna Carta and royal power": [
+      "Does limiting a ruler’s power automatically give everyone equal rights?",
+      "No",
+      "Yes",
+      "Look at whose interests the charter protected at the time."
+    ],
+    "The English Reformation": [
+      "Which institution passed the law?",
+      "Parliament",
+      "A town council",
+      "Consider both the body making the law and the religious office it affected."
+    ],
+    "The Land of Frankincense": [
+      "Which location connected land and sea routes?",
+      "The port",
+      "The grove",
+      "Trace the resin from the trees to the trading ships."
+    ],
+    "Medieval Qalhat": [
+      "Could a bowl pass through several traders?",
+      "Yes",
+      "No",
+      "The place an object was made may differ from the last port it visited."
+    ],
+    "Daily life, farming and trade": [
+      "Which person uses wool to make cloth?",
+      "A weaver",
+      "A potter",
+      "Follow the raw material from the village to the next person who depends on it."
+    ],
+    "Belief, pilgrimage and the Crusades": [
+      "Are the two people travelling for the same purpose?",
+      "No",
+      "Yes",
+      "Consider what each person hopes to do and what they will notice on the way."
+    ],
+    "The Black Death and work": [
+      "If fewer workers are available, will employers face more competition to hire them?",
+      "More",
+      "Less",
+      "Consider what an employer might offer to attract the people they need."
+    ]
+  }
+}

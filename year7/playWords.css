@@ -1,0 +1,50 @@
+/* The same controls work with touch or keys. Each preview is also the earned record. */
+.pw{display:grid;gap:14px;max-width:100%;min-width:0;color:var(--ink)}
+.pw *{min-width:0}
+.pw [lang=ar]{font:400 1.34rem/1.65 "Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif;letter-spacing:normal}
+.pw-row,.pw-choices{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.pw-row>*{flex:1 1 165px}
+.pw .pw-btn{display:flex;align-items:center;justify-content:center;gap:5px;flex:1 1 89px;min-height:46px;min-width:44px;padding:8px;border:1.4px solid #839a97;color:var(--ink);background:var(--paper);border-radius:11px;font-size:1rem;line-height:1.32}
+.pw .pw-btn[aria-pressed=true]{background:var(--tint);border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent)}
+.pw .pw-btn:enabled:hover{text-decoration:underline}
+.pw .pw-btn.pw-go{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.pw .pw-btn.pw-full{justify-content:flex-start;text-align:start;flex-basis:100%}
+.pw-header{display:block;color:var(--accent);font-weight:700;margin-bottom:6px}
+.pw-note{font-size:.93rem;color:var(--muted)}
+.pw-status,.pw-slip,.pw-call{padding:11px 13px;border-radius:11px;background:var(--mist)}
+.pw-slip{background:#fff2d9;color:var(--ink);border:1px solid #dbc8a9}
+.pw-slip strong,.pw-status strong,.pw-call strong{font-size:.93rem;letter-spacing:.012em;display:block;margin-bottom:4px}
+.pw-call{background:var(--tint);display:flex;gap:11px;align-items:center}
+.pw .pw-call>svg.pw-visual{width:95px;max-width:28%;flex:none}
+.pw .pw-visual{display:block;width:100%;height:auto;max-width:100%;border-radius:9px}
+.pw-quote{font:400 1.2rem/1.42 var(--serif);padding-block:8px}
+.pw-card{border-radius:11px;padding:10px;background:var(--mist);display:grid;gap:7px;align-content:start}
+.pw .pw-card .pw-btn{font-size:.97rem;padding-inline:6px}
+.pw .pw-card .pw-choices>.pw-btn{flex-basis:106px}
+.pw-mark{border-radius:50%;background:#e4ebe7;display:inline-grid;place-items:center;font-weight:700;font-size:.92rem;width:1.65rem;height:1.65rem;flex:none;color:var(--ink)}
+.pw .pw-btn[aria-pressed=true] .pw-mark{background:var(--accent);color:white}
+.pw-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.pw .pw-tile{flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:center;padding:5px;gap:3px;border-radius:9px;font-size:.92rem}
+.pw-tile>svg,.pw-tile>span{margin:auto}
+.pw .pw-tile .pw-mark{margin:4px auto}
+.pw-caption{text-align:center;color:var(--accent);background:var(--mist);border-radius:10px;padding:9px}
+.pw-caption [lang=ar]{font-size:1.5rem}
+.pw .pw-line{padding:5px 0;min-height:44px;display:flex;align-items:center;gap:8px}
+.pw .pw-line+.pw-line{border-top:1px solid var(--line)}
+.pw strong,.pw span,.pw button{overflow-wrap:anywhere}
+.pw-help>summary{padding:11px 0;min-height:45px;cursor:pointer;color:var(--accent);font-weight:700}
+.pw .pw-tray{background:#fff4dd;padding:7px;text-align:center;border-radius:10px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.pw .pw-tray svg{max-width:142px}
+.pw .pw-tray [lang=ar],.pw .pw-tile [lang=ar]{font-size:1.13rem;line-height:1.49}
+.pw .pw-tray small,.pw .pw-tile small{font-size:.85rem}
+.pw .pw-pin{display:block;height:26px;width:26px;color:var(--accent)}
+.pw .pw-reveal{display:grid;gap:10px}
+@media(max-width:460px){
+ .pw .pw-tile,.pw .pw-tray{padding:4px 2px}
+ .pw .pw-tile [lang=ar],.pw .pw-tray [lang=ar]{font-size:1.06rem}
+ .pw-strip{gap:4px}
+ .pw .pw-btn{padding-inline:5px}
+ .pw .pw-call{padding:9px;gap:8px}
+}
+@media print{.pw .pw-card,.pw .pw-call,.pw .pw-slip{break-inside:avoid}}
+@media(max-width:360px){.pw .pw-tray small,.pw .pw-tile small{font-size:.76rem}}

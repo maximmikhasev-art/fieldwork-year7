@@ -1,0 +1,13 @@
+#hc-panel{overflow-wrap:anywhere}
+#hc-panel summary{cursor:pointer;min-height:44px;padding-block:10px;color:var(--accent);font-weight:700}
+#hc-panel summary+*,#hc-panel input.line-input,#hc-panel form,#hc-panel button,#hc-panel p{margin-top:10px}
+#hc-panel .button-line{margin-top:5px}
+#hc-panel .hc-consent{display:flex;gap:10px;align-items:flex-start;min-height:44px;margin-block:12px}
+#hc-panel .hc-consent input{min-width:22px;min-height:22px;margin:1px 0 0}
+#hc-panel #hc-pass{font-family:monospace;max-width:100%;width:100%}
+#hc-secret,#hc-compare{margin-top:12px;border-radius:10px;background:var(--mist);padding:12px}
+#hc-status{color:var(--accent);font-weight:bold}
+#hc-alert{color:var(--rust)}
+#hc-panel details{margin-top:12px}
+#hc-panel #hc-link{border-top:1px solid var(--line);padding-top:14px}
+@media print{#hc-panel{display:none!important}}

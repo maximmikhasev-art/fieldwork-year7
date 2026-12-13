@@ -1,0 +1,87 @@
+.reef-lab {
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(255px,1fr);
+  align-items: center;
+  gap: clamp(15px,3vw,32px);
+  max-width: 755px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.reef-chart {min-width: 0}
+.reef-map {display: block; width: 100%; max-width: 390px; margin: auto}
+.reef-map text {font: 700 13px 'DM Sans',sans-serif; text-anchor: middle; fill: var(--ink)}
+.reef-status {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-size: .94rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+}
+.reef-controls {min-width: 0; display: grid; gap: 10px}
+.reef-caption {font-size: .98rem; line-height: 1.3}
+.reef-slots,.reef-directions,.reef-tools,.reef-count {display: flex; align-items: center; gap: 6px}
+.reef-controls button, .reef-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: .89rem;
+  font-weight: 700;
+  padding: 3px;
+  line-height: 1.2;
+  background: var(--paper);
+}
+.reef-controls button {cursor: pointer; touch-action: manipulation}
+.reef-controls .reef-slot {
+  gap: 2px;
+  width: 20%;
+  max-width: 60px;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: .8rem;
+}
+.reef-controls button.reef-slot {border-color: var(--accent)}
+.reef-controls .reef-blocked {border: 2px dashed var(--rust); color: var(--rust)}
+.reef-controls button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--accent);
+  border: 2px solid var(--accent);
+}
+.reef-empty {font-size: 1.25rem; width: 21px; text-align: center}
+.reef-directions button {flex-direction: column; gap: 3px; min-height: 58px; flex: 1; border-color: var(--muted)}
+.reef-count strong {margin-right: auto; font-size: .94rem}
+.reef-count button {border-color: var(--muted)}
+.reef-tools button {padding: 5px 13px}
+.reef-controls button:disabled {
+  border-color: var(--line);
+  background: var(--paper);
+  cursor: default;
+  color: var(--muted);
+  opacity: .65;
+}
+.reef-controls button:enabled:hover {box-shadow: inset 0 0 0 2px var(--accent)}
+.reef-controls button:focus-visible {outline: 3px solid var(--rust); outline-offset: 2px}
+@container (max-width: 540px) {
+  .reef-chart,.reef-controls {grid-column: 1 / -1; width: 100%; max-width: 340px; justify-self: center}
+  .reef-map {max-width: 284px}
+  .reef-controls {gap: 6px}
+  .reef-status {font-size: .88rem; margin-top: 2px}
+  .reef-caption {font-size: .92rem}
+}
+@media(max-width: 620px) {
+  .reef-lab {grid-template-columns: 1fr; gap: 11px}
+  .reef-controls {gap: 6px}
+  .reef-map {max-width: 284px}
+}
+@media(forced-colors: active) {
+  .reef-controls button[aria-pressed="true"] {outline: 3px solid Highlight}
+  .reef-map {forced-color-adjust: none; background: white}
+  .reef-map text {fill: #132732}
+}

@@ -1,0 +1,74 @@
+{
+ "eng1": [
+  {
+   "input": 15,
+   "guess": 10,
+   "comparison": 5
+  },
+  {
+   "input": 20,
+   "guess": 20,
+   "comparison": 15
+  }
+ ],
+ "eng2": [
+  {
+   "input": 3,
+   "guess": 4,
+   "comparison": 5
+  },
+  {
+   "input": 5,
+   "guess": 5,
+   "comparison": 7
+  }
+ ],
+ "eng3": [
+  {
+   "input": 5,
+   "guess": 6,
+   "comparison": 8
+  },
+  {
+   "input": 7,
+   "guess": 7,
+   "comparison": 10
+  }
+ ],
+ "eng4": [
+  {
+   "input": 100,
+   "guess": 125,
+   "comparison": 50
+  },
+  {
+   "input": 150,
+   "guess": 150,
+   "comparison": 75
+  }
+ ],
+ "eng5": [
+  {
+   "input": 8,
+   "guess": 10,
+   "comparison": 14
+  },
+  {
+   "input": 12,
+   "guess": 12,
+   "comparison": 18
+  }
+ ],
+ "eng6": [
+  {
+   "input": 3,
+   "guess": 4,
+   "comparison": 6
+  },
+  {
+   "input": 4,
+   "guess": 4,
+   "comparison": 6
+  }
+ ]
+}

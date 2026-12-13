@@ -1,0 +1,26 @@
+.eng-model .math-lab{
+  --ml-paper:var(--paper);--ml-board:var(--mist);--ml-ink:var(--ink);
+  --ml-green:var(--accent);--ml-soft:var(--tint);--ml-gold:var(--rust);
+  --ml-sand:var(--yellow);--ml-line:var(--line);
+}
+.eng-model .ml-heading{display:none}
+.eng-model .ml-instruction{color:var(--muted);font-size:.94rem}
+.eng-model .ml-reading,.eng-reading{
+  padding:.8rem 1rem;background:var(--tint);color:var(--ink);
+  border:none;border-radius:12px;overflow-wrap:anywhere
+}
+.eng-reading{margin-bottom:1rem;font-size:1.15rem;font-weight:700;text-align:center}
+.eng-model .ml-board{margin:.75rem 0}
+.eng-model .ml-action,.eng-model .ml-stepper button,.eng-model select{min-height:44px}
+.eng-model .ml-stepper button{min-width:44px}
+.eng-model .ml-stepper{justify-content:space-between}
+.eng-model select{width:100%;min-width:0;text-overflow:ellipsis}
+.eng-model .ml-controls{gap:.75rem}
+.eng-model .ml-label{font-size:17px}
+.eng-model .ml-board svg{max-height:none;max-width:32rem}
+.eng-model .ml-result:last-child{margin:0}
+@media(max-width:35rem){
+  .eng-model .ml-control{flex:1 1 8.8rem;max-width:100%}
+  .eng-model .ml-control:has(select){flex-basis:100%}
+  .eng-model .ml-board{margin-inline:-.45rem}
+}

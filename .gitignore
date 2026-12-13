@@ -1,0 +1,8 @@
+.openai/
+release/
+node_modules/
+dist/
+/year7/Fieldwork_Year_7_Expanded.html
+**/reports/
+**/__pycache__/
+/year7/tests/runs/

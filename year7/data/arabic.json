@@ -1,0 +1,611 @@
+{
+ "sources": {
+  "mfl": {
+   "label": "Cambridge Lower Secondary Modern Foreign Language 0771 · adaptable framework",
+   "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/modern-foreign-language/"
+  },
+  "ks": {
+   "label": "DfE · KS3 modern foreign languages as a skills reference",
+   "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-languages-progammes-of-study/national-curriculum-in-england-languages-progammes-of-study"
+  },
+  "om": {
+   "label": "Oman Ministry of Education · Arabic language curriculum standards, Grades 1–9",
+   "url": "https://ict.moe.gov.om/omcust/PDF/Arabic1_9_Oman.pdf"
+  },
+  "text": {
+   "label": "Oman Ministry of Education · Lughatī al-Jamīlah, Grade 7 textbook catalogue",
+   "url": "https://home.moe.gov.om/ar/manaheg/131"
+  },
+  "assess": {
+   "label": "Oman Ministry of Education · Arabic assessment guidance, Grades 5–12, July 2026",
+   "url": "https://home.moe.gov.om/ar/library/171/show/1788/"
+  }
+ },
+ "scope": "Foundation uses Cambridge Modern Foreign Language 0771 and English KS3 languages as adaptable references for learning Standard Arabic. Fluent draws on Oman’s Arabic standards across grades, with original examples for confident readers. Confirm the MIS language route, local grade, assigned texts and school assessment with the teacher before selecting a set.",
+ "topics": [
+  [
+   "Foundation · Sounds and script",
+   "Letter shapes and dots",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "Read Arabic from right to left. The letters ب and ت share a basic shape. One dot below gives the sound b. Two dots above give t.",
+   "Which word starts with the sound t, باب (door) or تُوت (berries)?",
+   "تُوت starts with ت. Look for the two dots above the first letter on the right."
+  ],
+  [
+   "Foundation · Sounds and script",
+   "Joining letters into words",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "Letters change shape when joined. A letter such as ا can join the preceding letter on its right but leaves a break before the next letter.",
+   "Copy the letters ب then ا then ب as one word. Where is the break in the pen stroke?",
+   "باب means door. The first ب joins ا. The last ب sits separately on the left. Keep all three letters within a single word."
+  ],
+  [
+   "Foundation · Sounds and script",
+   "Short and long vowels",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "A short vowel mark can change a sound. In بَاب (door) the small stroke above ب is followed by ا, making a long aa sound.",
+   "Say بَ then بَا. Which sound begins the word بَاب?",
+   "The longer بَا sound begins بَاب. Hold the vowel for longer when you say it."
+  ],
+  [
+   "Foundation · Sounds and script",
+   "Sun and moon letters",
+   "build",
+   "C,D",
+   "mfl,ks",
+   "The definite article ال means “the”. Before a sun letter such as ش the l sound gives way to a doubled following sound. Before a moon letter such as ق you hear the l.",
+   "Read الشَّمْس (sun) and الْقَمَر (moon) aloud. In which word do you hear the l?",
+   "الْقَمَر begins al-qamar. الشَّمْس begins ash-shams. Both keep the spelling ال."
+  ],
+  [
+   "Foundation · Conversation",
+   "Greeting a visitor",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "A greeting opens a conversation. A polite reply to السَّلامُ عَلَيْكُم is وَعَلَيْكُمُ السَّلام. In a second greeting, صَباح means morning and مَساء means evening.",
+   "A visitor arrives at 8 in the morning. Choose صَباحُ الخَيْر or مَساءُ الخَيْر and give its meaning.",
+   "صَباحُ الخَيْر means good morning. مَساءُ الخَيْر is an evening greeting."
+  ],
+  [
+   "Foundation · Conversation",
+   "Introducing someone",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "اسمي means “my name is”. The ending ي in اسمي shows possession. أنا من means “I am from”. Use made-up details for practice.",
+   "Imagine you are Amal, أمل, visiting from Muscat, مسقط. Introduce yourself in Arabic in two short sentences.",
+   "اسمي أمل. أنا من مسقط. The first sentence gives the name and the second gives the place."
+  ],
+  [
+   "Foundation · Conversation",
+   "Questions and clarification",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "أين asks where, متى asks when and ماذا asks what. If you miss a word, try من فضلك، هل يمكنك أن تكرّر؟ This means “Please, could you repeat?”",
+   "A friend says the bus leaves at noon but you need the departure place. Ask where the bus stop is. Use موقف الحافلة.",
+   "أين موقف الحافلة؟ asks about a location. A question starting with متى would ask about the time."
+  ],
+  [
+   "Foundation · Conversation",
+   "Listening for a changed plan",
+   "build",
+   "C,D",
+   "mfl,ks",
+   "Speakers sometimes correct themselves. The word بل can replace a first detail with another. Listen for the information straight after it.",
+   "Ask someone to read this while you look away, or read it once yourself. نلتقي يوم الأحد، بل يوم الاثنين. Which day is the final choice? الأحد means Sunday and الاثنين means Monday.",
+   "Monday. The speaker changes Sunday to Monday after بل."
+  ],
+  [
+   "Foundation · Conversation",
+   "Polite shopping dialogue",
+   "build",
+   "C,D",
+   "mfl,ks",
+   "بكم asks a price. أريد means “I would like”. شكراً thanks someone. A noun ending can change with its role in the sentence.",
+   "In the souq, ask the price of هذا القلم (this pen). Then ask politely for one pen, قلماً واحداً.",
+   "One possible exchange is بكم هذا القلم؟ followed by أريد قلماً واحداً، من فضلك. Other polite wording is fine."
+  ],
+  [
+   "Foundation · Everyday vocabulary",
+   "Family and possession",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "The ending ي can show something belongs to me. أخت means sister, أختي means my sister and كتابي means my book.",
+   "Translate هذا كتابي وهذه أختي. Which ending tells you who is speaking about their own things or family?",
+   "“This is my book and this is my sister.” The final ي in both كتابي and أختي means “my”."
+  ],
+  [
+   "Foundation · Everyday vocabulary",
+   "School and timetables",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "الدرس means the lesson. يبدأ means starts. في الساعة الثامنة means at eight o’clock. The order of words gives clues to what happens and when.",
+   "Read يبدأ درس الرياضيات في الساعة الثامنة. Which subject starts at what time? الرياضيات means mathematics.",
+   "The mathematics lesson starts at eight o’clock. The sentence does not specify morning or evening."
+  ],
+  [
+   "Foundation · Everyday vocabulary",
+   "Food and quantities",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "In the ordinary counting pattern for three to ten, the counted noun is plural. With a masculine singular noun such as كتاب we say ثلاثة كتب. With feminine تفاحة we say ثلاث تفاحات.",
+   "Which label should go on a bag of three apples, ثلاث تفاحات or ثلاثة كتب? Read the other label too.",
+   "ثلاث تفاحات means three apples. ثلاثة كتب is three books."
+  ],
+  [
+   "Foundation · Everyday vocabulary",
+   "Directions in town",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "على يمين means to the right of. على يسار means to the left of. On a fixed map, swap both the places and the direction to keep the same relationship.",
+   "Read المتحف على يسار المدرسة. The museum is left of the school. Describe the school’s position using المدرسة first.",
+   "المدرسة على يمين المتحف. The school is to the right of the museum."
+  ],
+  [
+   "Foundation · Everyday vocabulary",
+   "Weather and clothing",
+   "build",
+   "C,D",
+   "mfl,ks",
+   "حارّ means hot and بارد means cold. لأنّ introduces a reason. أرتدي means “I wear” and معطف means coat.",
+   "Say “I wear a coat because the weather is cold.” Use الجوّ for the weather.",
+   "أرتدي معطفاً لأنّ الجوَّ باردٌ. The description after لأنّ explains the choice of clothing."
+  ],
+  [
+   "Foundation · Building sentences",
+   "Gender and adjectives",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "In these descriptions, the adjective follows the noun and agrees with it. ولد طويل means a tall boy and بنت طويلة means a tall girl.",
+   "Choose جديد or جديدة to finish هذه سيارة. The sentence should mean “This is a new car.”",
+   "هذه سيارة جديدة. The noun سيارة is feminine, so its adjective is جديدة."
+  ],
+  [
+   "Foundation · Building sentences",
+   "Two and more than two",
+   "build",
+   "C,D",
+   "mfl,ks",
+   "At the start of a simple sentence, كتابان means two books. Several books are كتب. For a plural referring to things, a nearby pointing word is often feminine singular هذه.",
+   "Label two books and then a larger group. Use هذان for these two and هذه for these.",
+   "هذان كتابان. هذه كتب. The first expression marks a pair. The second refers to several objects."
+  ],
+  [
+   "Foundation · Building sentences",
+   "Who does the action?",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "The start of a present-tense verb can tell you who acts. أكتب means “I write”, يكتب means “he writes” and نكتب means “we write”.",
+   "Change أنا أكتب رسالة (I write a letter) to “We write a letter.” Use نحن for we.",
+   "نحن نكتب رسالة. Both the pronoun and the verb now point to a group that includes the speaker."
+  ],
+  [
+   "Foundation · Building sentences",
+   "Yesterday, today and tomorrow",
+   "build",
+   "C,D",
+   "mfl,ks",
+   "For “I studied”, use دَرَسْتُ. For “I study”, use أَدْرُسُ. Add سَ to that present form for “I will study”.",
+   "Change درستُ أمس (I studied yesterday) to “I will study tomorrow.” Use غداً.",
+   "سأدرس غداً. The prefix سـ and the word غداً both show future time."
+  ],
+  [
+   "Foundation · Building sentences",
+   "Negatives and everyday routines",
+   "build",
+   "C,D",
+   "mfl,ks",
+   "لا before a present-tense verb often makes an everyday statement negative. لكن introduces a contrast.",
+   "Say “I do not play football, but I swim.” Use ألعب كرة القدم and أسبح.",
+   "A possible answer is لا ألعب كرة القدم، لكنني أسبح. The first activity is negative. The second is positive."
+  ],
+  [
+   "Foundation · Reading and writing",
+   "Signs and short notices",
+   "start",
+   "C,D",
+   "mfl,ks",
+   "A sign can give an instruction in very few words. ممنوع means forbidden, دخول means entry and خروج means exit.",
+   "Translate ممنوع الدخول into natural English. Which single word on another sign could direct you out?",
+   "“No entry” is a natural translation. خروج marks an exit."
+  ],
+  [
+   "Foundation · Reading and writing",
+   "Reading for a reason",
+   "build",
+   "C,D",
+   "mfl,ks",
+   "Look for a link between an action and its cause. In a short story, فَ before a verb can connect an event to what happens next.",
+   "Read نزل المطر ففتح سامي المظلّة. المطر is rain and المظلّة is an umbrella. What did Sami do and why?",
+   "He opened the umbrella because it started raining. The first part gives the cause and the second gives the response."
+  ],
+  [
+   "Foundation · Reading and writing",
+   "A message with an opinion",
+   "build",
+   "C,D",
+   "mfl,ks",
+   "أحبّ means “I like”. A reason gives the reader more than a list of interests. ممتعة means enjoyable when describing a feminine activity such as السباحة, swimming.",
+   "Write a message in Arabic saying you like swimming because it is enjoyable. Add a greeting.",
+   "One model is مرحباً! أحبّ السباحة لأنّها ممتعة. The pronoun ها points back to swimming. Other suitable greetings work."
+  ],
+  [
+   "Fluent · Listening and speaking",
+   "Extract a change from speech",
+   "start",
+   "O",
+   "om",
+   "An announcement can change a time while keeping the place. Separate the original arrangement from the new one and note what stayed the same.",
+   "Ask a partner to read this once, or read it then look away. تأجّلت زيارة المتحف من الثلاثاء إلى الخميس، وبقي موعد الانطلاق في الثامنة. Tell a friend the final plan in Arabic.",
+   "سنزور المتحف يوم الخميس، وسننطلق في الثامنة. Thursday replaces Tuesday. The departure time stays at eight."
+  ],
+  [
+   "Fluent · Listening and speaking",
+   "Listen for a speaker’s view",
+   "build",
+   "O",
+   "om",
+   "A speaker may accept one point while questioning another. Words such as لكنّ help you locate the shift.",
+   "Listen to a partner or read the line. أعجبتني الرحلة، لكنّ وقت الزيارة كان قصيراً. What would the speaker most likely change? Give evidence in Arabic.",
+   "قد يطلب وقتاً أطول لأنّه قال إنّ وقت الزيارة كان قصيراً. A longer visit is a reasonable inference. The speaker did enjoy the trip."
+  ],
+  [
+   "Fluent · Listening and speaking",
+   "Present and defend an idea",
+   "choice",
+   "O",
+   "om",
+   "A short spoken argument is easier to follow when you make a point, give a reason and respond to a possible objection.",
+   "A class has five minutes left. In Arabic, argue for a short review instead of starting another lesson. Respond to a pupil who wants something new.",
+   "One model is أقترح مراجعة الدرس لأنّ الوقت قصير. يمكننا أن نختم بسؤال جديد. This gives a reason and makes room for the other view."
+  ],
+  [
+   "Fluent · Reading and literature",
+   "Main idea and supporting detail",
+   "start",
+   "O",
+   "om",
+   "A main idea covers the whole passage. A supporting detail shows how, when or why it happened.",
+   "Read زرع التلاميذ أشجاراً حول المدرسة. ثمّ نظّموا جدولاً لسقيها في الصيف. Give an Arabic title covering both actions. Which detail shows long-term care?",
+   "One title is زراعة الأشجار والعناية بها. The summer watering timetable shows that the pupils planned to look after the trees."
+  ],
+  [
+   "Fluent · Reading and literature",
+   "Meaning from context",
+   "start",
+   "O",
+   "om",
+   "One word can have different meanings. Look for the nearby action that fits one meaning and rules out another.",
+   "Compare شرب المسافر من عينٍ باردةٍ and أغمض الطفلُ عينَهُ. What does عين mean in each sentence? Give a clue.",
+   "The traveller drank from a spring, عين ماء. The child closed his eye, عينه. Drinking and closing point to different meanings."
+  ],
+  [
+   "Fluent · Reading and literature",
+   "Inference and character",
+   "start",
+   "O",
+   "om",
+   "A writer can show feelings through actions. Quote one clue and explain how it supports a possible feeling.",
+   "Read طوى سالم الورقة ثلاث مرّات قبل أن يجرؤ على قراءة النتيجة. How might Salim feel? Answer in Arabic with evidence.",
+   "ربّما كان قلقاً لأنّه طوى الورقة ثلاث مرّات قبل أن يقرأ النتيجة. Repeated folding and hesitation suggest anxiety. Accept another reading supported by the words."
+  ],
+  [
+   "Fluent · Reading and literature",
+   "Image, comparison and effect",
+   "build",
+   "O",
+   "om",
+   "A simile compares two things. The particle كَ can introduce the comparison. To explain its effect, name a quality that links both images.",
+   "In تناثرت أضواء الميناء كالنجوم, what is compared with what? Describe a possible effect on the reader.",
+   "The harbour lights are compared with stars. The reader might picture many separate points of light against darkness. Other supported effects are possible."
+  ],
+  [
+   "Fluent · Reading and literature",
+   "Poetic sound and repetition",
+   "build",
+   "O",
+   "om",
+   "Repeating a word or a sound can emphasise an image or suggest a rhythm. Listen for the repeated part before interpreting it.",
+   "Read the original line موجٌ وراءَ موجٍ، وصوتٌ وراءَ صوتٍ. Which pattern repeats? What movement could it suggest?",
+   "Both phrases repeat a noun on either side of وراء. The pattern could suggest wave after wave reaching the shore. Another reasoned interpretation works."
+  ],
+  [
+   "Fluent · Reading and literature",
+   "Compare accounts and evidence",
+   "build",
+   "O",
+   "om",
+   "A count can be checked against a record. An opinion tells you what a writer thinks. One does not automatically establish the other.",
+   "A log reads زار المتحف اليوم مئة شخص. A pupil writes كان هذا أجمل يوم في المتحف. Which source helps estimate attendance? Can it prove the pupil’s claim?",
+   "The log records 100 visitors. The pupil says it was the loveliest day, a personal judgement. The count alone cannot establish that judgement."
+  ],
+  [
+   "Fluent · Word patterns and spelling",
+   "Roots and dictionary searches",
+   "start",
+   "O",
+   "om",
+   "In a dictionary indexed by roots, remove added letters and identify the shared consonants. A family of words may share a general meaning.",
+   "Which root connects كاتِب (writer), مَكْتَبَة (library) and مَكْتُوب (written)? Give another member of the family.",
+   "The root is ك ت ب. A further example is كِتاب, a book. A dictionary ordered by written forms may list each word separately."
+  ],
+  [
+   "Fluent · Word patterns and spelling",
+   "The morphological scale",
+   "build",
+   "O",
+   "om",
+   "Arabic uses ف ع ل to show the positions of three root letters. On this scale, any extra letters stay in their matching positions.",
+   "Give the patterns of كَتَبَ and كَاتَبَ. What changed in the second pattern?",
+   "كَتَبَ follows فَعَلَ. كَاتَبَ follows فَاعَلَ. An extra alif follows the first root letter."
+  ],
+  [
+   "Fluent · Word patterns and spelling",
+   "Hamza at the end of a word",
+   "build",
+   "O",
+   "om",
+   "For final hamza in these words, examine the preceding vowel. A preceding kasra gives ئ, a preceding damma gives ؤ and a preceding fatha gives أ.",
+   "Choose the correct spelling for “shore”, شاطِئ or شاطِؤ. Explain which vowel guided you.",
+   "شاطِئ is correct. The kasra on ط is the clue. It gives the final hamza its seat on the undotted ya shape."
+  ],
+  [
+   "Fluent · Word patterns and spelling",
+   "Feminine ending and pronoun",
+   "start",
+   "O",
+   "om",
+   "The ending ة often marks a feminine noun. The attached pronoun ه can mean “his”. Hearing the words in connected speech can help tell them apart.",
+   "Choose مدرسة or مدرسه to mean “a school”. Then choose كتابه or كتابة to mean “his book”.",
+   "مدرسة means school. كتابه means his book. The ending in كتابة belongs to the noun meaning writing."
+  ],
+  [
+   "Fluent · Sentence grammar",
+   "Topic and comment",
+   "start",
+   "O",
+   "om",
+   "In a simple nominal sentence, the مبتدأ names the topic and the خبر tells us something about it. Both usually take the nominative case.",
+   "Find the مبتدأ and خبر in البحرُ هادئٌ. Then say that the sea was calm, using كان.",
+   "البحرُ is the topic and هادئٌ is the comment. With كان the sentence becomes كان البحرُ هادئاً. The predicate now has an accusative ending."
+  ],
+  [
+   "Fluent · Sentence grammar",
+   "Subject, object and passive",
+   "start",
+   "O",
+   "om",
+   "The فاعل performs an action. The مفعول به receives it. In a passive sentence the object can become the نائب الفاعل, and the original doer is left out.",
+   "In فَتَحَ الحارسُ البابَ, who opened what? Rewrite it in the passive without naming the guard.",
+   "The guard opened the door. فُتِحَ البابُ means the door was opened. البابُ now carries the nominative ending."
+  ],
+  [
+   "Fluent · Sentence grammar",
+   "The five nouns in context",
+   "build",
+   "O",
+   "om",
+   "In the traditional group الأسماء الخمسة, a singular noun such as أب in a phrase like أبوك shows its case with a letter. Compare أبوك، أباك، أبيك.",
+   "Complete مررتُ with “by your father” using the preposition بِ and the correct form of أب.",
+   "مررتُ بأبيك. The preposition requires the genitive. Here the letter ي marks that case."
+  ],
+  [
+   "Fluent · Sentence grammar",
+   "Present verb endings",
+   "build",
+   "O",
+   "om",
+   "Compare يَكْتُبُ with لَنْ يَكْتُبَ and لَمْ يَكْتُبْ. In this regular verb, لن gives a final fatha for future negation. لم gives a final sukun for past negation.",
+   "Write “He did not write” and “He will not write”. Include the final vowel or sukun on each verb.",
+   "لَمْ يَكْتُبْ refers to the past. لَنْ يَكْتُبَ refers to the future. The particles change both the meaning and the verb ending."
+  ],
+  [
+   "Fluent · Sentence grammar",
+   "Time, place and purpose",
+   "build",
+   "O",
+   "om",
+   "An expression can name the time, place or purpose of an action. Ask متى, أين and لماذا to tell their jobs apart.",
+   "Read وقفَ التلاميذُ صباحاً أمامَ المتحفِ انتظاراً للدليلِ. Which words tell us when, where and why they stood there?",
+   "صباحاً gives the time. أمام المتحف gives the place. انتظاراً للدليل gives the purpose, waiting for the guide."
+  ],
+  [
+   "Fluent · Sentence grammar",
+   "Emphasising an action",
+   "build",
+   "O",
+   "om",
+   "A مفعول مطلق uses a verbal noun from the verb’s own root. It can emphasise an action or describe its kind or number.",
+   "Compare قفزَ اللاعبُ قفزاً and قفزَ اللاعبُ قفزتينِ. Which phrase tells the exact number of jumps?",
+   "قفزتينِ means two jumps. The dual ending gives the count. قفزاً alone emphasises the action."
+  ],
+  [
+   "Fluent · Composition",
+   "Summarise without adding facts",
+   "start",
+   "O",
+   "om",
+   "Keep the central action, purpose and result. Remove repeated details. Use your own words without adding an unsupported cause.",
+   "Summarise in one Arabic sentence. جمع الطلاب الكتب الزائدة من بيوتهم. رتّبوها بحسب الموضوع. ثمّ قدّموها لمكتبة المدرسة.",
+   "A possible summary is جمع الطلاب كتباً من بيوتهم ورتّبوها ليقدّموها لمكتبة المدرسة. It keeps the main actions and the destination."
+  ],
+  [
+   "Fluent · Composition",
+   "Formal request and audience",
+   "choice",
+   "O",
+   "om",
+   "A request to an adult should identify the recipient, make a clear request, give a reason and end politely.",
+   "Write two short sentences to the librarian asking to borrow an atlas for a geography project. Include a greeting and thanks.",
+   "One model is السلام عليكم، هل يمكنني استعارة أطلس لمشروع الجغرافيا؟ شكراً لمساعدتكم. Accept other courteous wording with the same purpose."
+  ],
+  [
+   "Fluent · Composition",
+   "Narrative with dialogue",
+   "build",
+   "O",
+   "om",
+   "Dialogue can move a story forward. Give the reader a setting and let one line of speech change what a character does next.",
+   "Continue وصلنا إلى الميناء قبل الغروب. Add one line of Arabic dialogue and an action that follows it.",
+   "One possibility is سألتْ هند صديقتَها عن القارب. «انظري إلى الشراع الأحمر!» فالتفتتْ هند نحو البحر. The call directs Hind’s attention to a specific detail."
+  ],
+  [
+   "Fluent · Composition",
+   "Edit a recommendation",
+   "build",
+   "O",
+   "om",
+   "A persuasive paragraph makes a claim, supports it and acknowledges a limitation. Check agreement and punctuation as you revise.",
+   "Edit هذه كتب مفيد. Then use the corrected sentence in a short recommendation for a reading club and give a reason.",
+   "هذه كتب مفيدة. أقترح قراءتها لأنّها تشرح العلوم بالصور، لكنّ بعضها طويل. The non-human plural كتب takes the feminine singular adjective مفيدة. Other justified recommendations work."
+  ]
+ ],
+ "firstMoves": {
+  "Letter shapes and dots": [
+   "Which letter has two dots above it?",
+   "ت",
+   "ب",
+   "Look at the dots on the first letter at the right of each word."
+  ],
+  "Joining letters into words": [
+   "Can ا join to the letter that follows it on the left?",
+   "No",
+   "Yes",
+   "Follow the writing from right to left. Notice where the next letter must start again."
+  ],
+  "Short and long vowels": [
+   "Which is a long vowel sound?",
+   "بَا",
+   "بَ",
+   "An alif after a fatḥa lengthens the sound. Look at the word for “door”."
+  ],
+  "Greeting a visitor": [
+   "Is 8 am in the morning or the evening?",
+   "Morning",
+   "Evening",
+   "Choose the greeting that begins with the Arabic word for morning."
+  ],
+  "Introducing someone": [
+   "Which phrase means “my name is”?",
+   "اسمي",
+   "أنا من",
+   "Use the first phrase with the person’s name and the second with the place."
+  ],
+  "Questions and clarification": [
+   "Which question word asks where?",
+   "أين",
+   "متى",
+   "Use the word for location before the phrase for the bus stop."
+  ],
+  "Family and possession": [
+   "Which ending can show that something belongs to me?",
+   "ـي",
+   "ـه",
+   "Look at the last letter on the left of each noun."
+  ],
+  "School and timetables": [
+   "Which word means “hour” or “o’clock”?",
+   "الساعة",
+   "درس",
+   "The word immediately after الساعة gives the hour here."
+  ],
+  "Directions in town": [
+   "Which word means left?",
+   "يسار",
+   "يمين",
+   "Swapping the reference point changes the direction. Picture the buildings side by side."
+  ],
+  "Gender and adjectives": [
+   "Which ending agrees with the feminine noun سيارة?",
+   "ـة",
+   "No extra ending",
+   "Look at the end of the adjective as well as the noun."
+  ],
+  "Who does the action?": [
+   "Who does نحن describe?",
+   "We",
+   "I",
+   "Choose a present-tense verb that agrees with the new speaker group."
+  ],
+  "Signs and short notices": [
+   "What does الدخول refer to?",
+   "Entering",
+   "Leaving",
+   "The sign says what is forbidden. Think about the word for the opposite direction."
+  ],
+  "Extract a change from speech": [
+   "Which word introduces a correction?",
+   "بل",
+   "في",
+   "Listen for the replacement information after the correction word."
+  ],
+  "Main idea and supporting detail": [
+   "Which action happened after planting?",
+   "Organising watering",
+   "Buying books",
+   "Include the later action when choosing a title."
+  ],
+  "Meaning from context": [
+   "Which word in the first sentence gives a clue about water?",
+   "شرب",
+   "أغمض",
+   "Check what each person is doing to work out the meaning of عين."
+  ],
+  "Roots and dictionary searches": [
+   "Which letter appears in all three words?",
+   "ك",
+   "م",
+   "Keep only the letters that are shared in the same order."
+  ],
+  "Topic and comment": [
+   "Is البحرُ a noun or a verb?",
+   "Noun",
+   "Verb",
+   "Identify the topic, then the word describing it."
+  ],
+  "Summarise without adding facts": [
+   "Which happened first?",
+   "جمع الكتب",
+   "تقديم الكتب",
+   "Follow the order of the actions and avoid adding details."
+  ],
+  "Food and quantities": [
+   "Which noun refers to apples?",
+   "تفاحات",
+   "كتب",
+   "Read the label from right to left and identify the item being counted."
+  ],
+  "Inference and character": [
+   "Which action is repeated three times?",
+   "Folding the paper",
+   "Reading the result",
+   "Look at the hesitation before Salim reads the result. What might that suggest?"
+  ],
+  "Feminine ending and pronoun": [
+   "Which form ends with a tāʾ marbūṭa?",
+   "مدرسة",
+   "مدرسه",
+   "The two dots distinguish the feminine ending from a final ه."
+  ],
+  "Subject, object and passive": [
+   "Who carries out the action in the first sentence?",
+   "الحارسُ",
+   "البابَ",
+   "Identify the person doing the action. In the passive sentence, focus on what was opened."
+  ]
+ }
+}

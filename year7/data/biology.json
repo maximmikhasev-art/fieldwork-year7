@@ -1,0 +1,527 @@
+{
+  "sources": {
+    "csci": {
+      "label": "Cambridge International • Lower Secondary Science 0893",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/science/"
+    },
+    "c7": {
+      "label": "Cambridge University Press • Lower Secondary Science Learner’s Book 7 sample",
+      "url": "https://assets.cambridge.org/97811087/42788/excerpt/9781108742788_excerpt.pdf"
+    },
+    "c9": {
+      "label": "Cambridge University Press • Lower Secondary Science Teacher’s Resource 9 sample",
+      "url": "https://assets.cambridge.org/97811087/85228/excerpt/9781108785228_excerpt.pdf"
+    },
+    "dbio": {
+      "label": "Department for Education • KS3 science, pp. 4–7",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7d563de5274a2af0ae2ffa/SECONDARY_national_curriculum_-_Science_220714.pdf"
+    }
+  },
+  "scope": "Cambridge Science 0893 covers living things, enquiry and applications. The Cambridge University Press Stage 7 sample supports the early emphasis on cells, classification and food webs. England’s KS3 programme supplies additional body systems, reproduction, health and inheritance topics across the key stage.",
+  "topics": [
+    [
+      "Cells and organisation",
+      "Comparing plant and animal cells",
+      "start",
+      "C,D",
+      "csci,c7,dbio",
+      "Typical plant and animal cells contain a nucleus, cytoplasm and a cell membrane. A plant cell also has a cellulose wall. Many leaf cells have chloroplasts and a large permanent vacuole.",
+      "A cell has a cell wall and a large vacuole but no chloroplasts. Could it be from a root?",
+      "Yes. The wall and vacuole fit a plant cell. Root cells underground usually lack chloroplasts because they receive little light."
+    ],
+    [
+      "Cells and organisation",
+      "Jobs inside a cell",
+      "start",
+      "C,D",
+      "csci,c7,dbio",
+      "The nucleus contains genetic information. The membrane controls movement into and out of the cell. Chemical reactions take place in the cytoplasm. Mitochondria carry out much of aerobic respiration.",
+      "Which two structures would you label “controls entry” and “releases energy by aerobic respiration”?",
+      "Label the cell membrane for entry and mitochondria for energy release. The cell wall mainly provides support."
+    ],
+    [
+      "Cells and organisation",
+      "Images and magnification",
+      "start",
+      "C,D",
+      "csci,c7,dbio",
+      "Magnification compares the length of an image with the real length of the object. Measure both in the same unit, then divide image length by actual length.",
+      "A cell is 0.04 mm wide. Its image is 8 mm wide. What is the magnification?",
+      "The magnification is ×200 because 8 ÷ 0.04 = 200. The real cell has not changed size."
+    ],
+    [
+      "Cells and organisation",
+      "Specialised cells",
+      "start",
+      "C,D",
+      "csci,c7,dbio",
+      "The shape of a specialised cell helps it do a particular job. A root hair cell has a long extension. A nerve cell can carry signals along a long fibre.",
+      "Which is better suited to absorb water from a large area of soil, a root hair cell or a nerve cell? Explain.",
+      "The root hair cell. Its extension adds surface area in contact with soil water."
+    ],
+    [
+      "Cells and organisation",
+      "Tissues, organs and systems",
+      "start",
+      "C,D",
+      "csci,c7,dbio",
+      "Cells working together form tissues. Several tissues make an organ. Organs cooperate in an organ system. The systems work together in one organism.",
+      "Order these from smallest to largest. Heart, circulatory system, heart muscle tissue, heart muscle cell.",
+      "Heart muscle cell, heart muscle tissue, heart, circulatory system. The heart is an organ made of several tissues."
+    ],
+    [
+      "Cells and organisation",
+      "Diffusion",
+      "build",
+      "D",
+      "dbio",
+      "Particles move in different directions. Where a substance is more concentrated on one side of a permeable boundary, its overall movement by diffusion is towards the less concentrated side.",
+      "There is more oxygen per unit volume outside a cell than inside. Which way is the net movement of oxygen?",
+      "Into the cell. Some oxygen still moves out, but more enters than leaves."
+    ],
+    [
+      "Life and classification",
+      "Recognising life",
+      "start",
+      "C",
+      "csci,c7",
+      "Living organisms are made of cells. Life processes include nutrition, respiration, growth, movement, response to the environment, excretion and reproduction. A single clue can mislead.",
+      "A toy car moves and responds to light. Does that prove it is alive?",
+      "No. Those two behaviours are not enough. The toy has no living cells and does not carry out cellular respiration."
+    ],
+    [
+      "Life and classification",
+      "Species and identification keys",
+      "start",
+      "C",
+      "csci,c7",
+      "A key narrows down possibilities with pairs of contrasting features. A species is a group of organisms. In many animals, members of the same species can reproduce together and produce fertile offspring.",
+      "An ant has six legs, a spider eight and a snail none. Build a two-question key.",
+      "First ask “Does it have legs?” No identifies the snail. If yes, ask “Does it have six legs?” Yes identifies the ant. No identifies the spider among these choices."
+    ],
+    [
+      "Life and classification",
+      "One cell and many jobs",
+      "start",
+      "C,D",
+      "csci,c7,dbio",
+      "A single-celled organism carries out life processes within one cell. Some have tiny beating structures called cilia that move them through water.",
+      "A pond organism swims using cilia and consists of just one cell. Can it have a heart?",
+      "No. A heart is an organ made of many cells. This organism performs its life processes within one cell."
+    ],
+    [
+      "Life and classification",
+      "Viruses and cells",
+      "start",
+      "C",
+      "csci,c7",
+      "Viruses are not made of cells. They depend on living cells to make copies of themselves. A bacterium is a single cell. Being very small does not make these two things identical.",
+      "A classmate says every microscopic object is a single cell. Give a counterexample.",
+      "A virus is microscopic but has no cell structure. A tiny grain of mineral dust would also work."
+    ],
+    [
+      "Movement and nutrition",
+      "Skeleton and joints",
+      "start",
+      "D",
+      "dbio",
+      "Bones support the body and protect organs. Joints allow movement between bones. Some bone marrow makes blood cells.",
+      "Name two different jobs of the skeleton using the ribs and an elbow as examples.",
+      "The ribs help protect the lungs and heart. The elbow joint allows the arm to bend and straighten."
+    ],
+    [
+      "Movement and nutrition",
+      "Opposing muscles and levers",
+      "start",
+      "D",
+      "dbio",
+      "A muscle pulls as it contracts. Pairs of muscles can pull in opposite directions around a joint. The forearm acts as a lever and the elbow is its pivot.",
+      "In a simple arm model the biceps bends the elbow. Which muscle contracts to straighten it?",
+      "The triceps contracts while the biceps relaxes in this model. The muscles pull the forearm in opposite directions."
+    ],
+    [
+      "Movement and nutrition",
+      "Balanced diet and nutrients",
+      "start",
+      "D",
+      "dbio",
+      "Carbohydrates and fats supply energy. Protein supports growth and repair. Vitamins and minerals have many specific roles. Fibre helps food move through the gut. Water carries dissolved substances.",
+      "A fictional menu supplies energy but contains very little protein or fibre. Which two functions could be affected?",
+      "Growth and tissue repair could be affected by the protein shortage. Low fibre could affect movement of food through the gut."
+    ],
+    [
+      "Movement and nutrition",
+      "Energy in food",
+      "build",
+      "D",
+      "dbio",
+      "Food energy can be measured in kilojoules, or kJ. Needs vary with growth and activity. A comparison is useful only when portion sizes and units match.",
+      "A fictional pack provides 500 kJ per 100 g. How much energy does a 30 g portion supply?",
+      "150 kJ. A 30 g portion is three tenths of 100 g, so multiply 500 by 0.3."
+    ],
+    [
+      "Movement and nutrition",
+      "Digestion and absorption",
+      "start",
+      "D",
+      "dbio",
+      "Digestion breaks large food molecules into small ones. Enzymes speed up this process. Folds and tiny projections called villi give the small intestine a large surface for absorbing nutrients.",
+      "An enzyme breaks starch into smaller sugars. What separate job do the villi perform?",
+      "Villi provide a large surface for absorption. Small nutrients can cross the intestinal lining and enter the body’s transport systems."
+    ],
+    [
+      "Movement and nutrition",
+      "The route through the gut",
+      "build",
+      "D",
+      "dbio",
+      "Food travels from the mouth through the oesophagus, stomach, small intestine and large intestine. The large intestine absorbs remaining water. Some gut bacteria break down fibre.",
+      "Food has just left the stomach. Name the next two major sections and one role for each.",
+      "The small intestine completes much digestion and absorbs nutrients. The large intestine takes up more water and houses many bacteria."
+    ],
+    [
+      "Gas exchange and energy",
+      "Breathing and pressure",
+      "start",
+      "D",
+      "dbio",
+      "When the diaphragm contracts and moves down, the chest cavity expands. Pressure inside the lungs falls below the outside air pressure and air flows in.",
+      "A model chest expands from 2.0 litres to 2.5 litres. Which way does air move and what is the volume change?",
+      "Air moves in as the pressure falls. The volume increases by 0.5 litres."
+    ],
+    [
+      "Gas exchange and energy",
+      "Lungs, blood and exercise",
+      "start",
+      "D",
+      "dbio",
+      "Tiny air sacs called alveoli have thin walls and a large surface. Oxygen diffuses into blood while carbon dioxide moves into the sacs. The heart pumps blood around the body.",
+      "Why do breathing and heart rates usually rise when someone runs?",
+      "Active muscles need oxygen for faster aerobic respiration and produce more carbon dioxide. Breathing exchanges these gases and blood transports them."
+    ],
+    [
+      "Gas exchange and energy",
+      "Health and gas exchange",
+      "build",
+      "D",
+      "dbio",
+      "Asthma can narrow airways. Smoke can damage airways and air sacs. Narrower tubes restrict airflow, while a loss of air sac surface reduces the area for gas exchange.",
+      "Narrower airways and fewer intact air sacs can affect breathing. Which change restricts airflow? Which leaves less surface area for gas exchange?",
+      "Narrower airways make airflow more difficult. Fewer intact air sacs leave less surface for oxygen and carbon dioxide to diffuse across."
+    ],
+    [
+      "Gas exchange and energy",
+      "Aerobic respiration",
+      "start",
+      "D",
+      "dbio",
+      "In aerobic respiration, cells use glucose and oxygen to release energy. The products are carbon dioxide and water. Living plant cells respire in daylight and darkness.",
+      "A plant is in darkness. What process still releases energy from its stored sugars?",
+      "Respiration continues. With oxygen, glucose is converted to carbon dioxide and water, releasing energy for cell activities."
+    ],
+    [
+      "Gas exchange and energy",
+      "Anaerobic respiration",
+      "build",
+      "D",
+      "dbio",
+      "Cells can release some energy from glucose without using oxygen. Human muscle cells produce lactate. During fermentation, yeast produces ethanol and carbon dioxide. Both release less energy per glucose molecule than aerobic respiration.",
+      "Which process produces a gas, fermentation in yeast or anaerobic respiration in human muscles?",
+      "Yeast fermentation produces carbon dioxide as well as ethanol. Human muscles produce lactate in the process described."
+    ],
+    [
+      "Plants and reproduction",
+      "Photosynthesis and leaf structure",
+      "build",
+      "C,D",
+      "csci,c9,dbio",
+      "Chlorophyll in chloroplasts absorbs light. Plants use that energy to turn carbon dioxide and water into glucose and oxygen. Broad leaves can intercept more light.",
+      "Where does the carbon in a date palm’s sugar come from?",
+      "It comes from carbon dioxide that entered the leaves from the air. Light provides energy."
+    ],
+    [
+      "Plants and reproduction",
+      "Roots, minerals and stomata",
+      "build",
+      "C,D",
+      "csci,c9,dbio",
+      "Roots take in water and minerals. Plants use nitrates to make amino acids and magnesium to make chlorophyll. Small pores called stomata allow gases to move through leaves. Water vapour also escapes there.",
+      "What trade-off does a leaf face when it closes its stomata in dry weather?",
+      "It reduces water loss but also admits less carbon dioxide, which can slow photosynthesis."
+    ],
+    [
+      "Plants and reproduction",
+      "Flowers, pollination and fertilisation",
+      "start",
+      "D",
+      "dbio",
+      "Pollination moves pollen from an anther to a stigma. Insect visitors and wind can carry pollen. Fertilisation happens later when a male sex cell fuses with an egg cell in an ovule.",
+      "A bee deposits pollen on a flower’s stigma. Which event is confirmed? What has yet to be shown?",
+      "Pollination has happened. The observation alone cannot show fertilisation, which occurs inside an ovule."
+    ],
+    [
+      "Plants and reproduction",
+      "Seeds, fruits and dispersal",
+      "start",
+      "D",
+      "dbio",
+      "After fertilisation an ovule can become a seed and the ovary can become a fruit. Dispersal may reduce competition with the parent plant for light, water and minerals.",
+      "One fruit has hooks and another has a light wing. Suggest how each travels.",
+      "Hooks can catch on an animal’s fur. A light wing can help the wind carry a fruit away from the parent."
+    ],
+    [
+      "Plants and reproduction",
+      "Human reproduction and the menstrual cycle",
+      "build",
+      "D",
+      "dbio",
+      "Testes produce sperm. Ovaries release egg cells. In a menstrual cycle the uterus lining thickens. If pregnancy does not begin, the lining is shed. Fertilisation is the fusion of sperm and egg nuclei.",
+      "Distinguish ovulation from menstruation.",
+      "Ovulation is the release of an egg from an ovary. Menstruation is the shedding of the uterus lining."
+    ],
+    [
+      "Plants and reproduction",
+      "Pregnancy and birth",
+      "build",
+      "D",
+      "dbio",
+      "An embryo can implant in the uterus lining and develop into a foetus. The placenta allows substances to pass between maternal and foetal blood. At birth the baby leaves the uterus.",
+      "Why can substances in the mother’s bloodstream affect the developing foetus?",
+      "Some substances can cross the placenta. Oxygen and nutrients pass across, and harmful substances such as alcohol can also reach the foetus."
+    ],
+    [
+      "Plants and reproduction",
+      "Substances and behaviour",
+      "build",
+      "D",
+      "dbio",
+      "Some substances alter how the nervous system works. They may affect judgement, coordination or reaction time. Repeated use of some substances can lead to dependence.",
+      "A fictional study records slower reactions after a substance is taken. Which body system helps detect a signal and coordinate a response?",
+      "The nervous system carries signals between sense organs, the brain or spinal cord and muscles. A delay in that pathway can slow a response."
+    ],
+    [
+      "Ecology and change",
+      "Food chains and webs",
+      "start",
+      "C,D",
+      "csci,c7,dbio",
+      "Food chains show energy passing from food to consumer. Plants and algae are producers. A food web links chains with shared organisms.",
+      "Grass feeds locusts and mice. Owls eat mice. Lizards eat locusts. Draw both food chains.",
+      "Grass → mouse → owl and grass → locust → lizard. Both start with energy captured by grass."
+    ],
+    [
+      "Ecology and change",
+      "Decay and the carbon cycle",
+      "start",
+      "C,D",
+      "csci,c7,c9,dbio",
+      "Decomposers such as fungi and bacteria break down dead material. Minerals become available to plants. Respiration by decomposers releases carbon dioxide. Photosynthesis can return carbon from the air to living things.",
+      "Explain a possible journey for a carbon atom from a fallen leaf into a new leaf.",
+      "A decomposer breaks down the old leaf and releases carbon dioxide during respiration. A plant takes in that gas and uses its carbon to make sugar."
+    ],
+    [
+      "Ecology and change",
+      "Interdependence and pollution",
+      "build",
+      "C,D",
+      "csci,dbio",
+      "Plants and their pollinators often depend on each other. Some persistent pollutants can build up in organisms and reach higher concentrations in predators that eat many contaminated prey.",
+      "A lake food chain is algae → small fish → heron. A persistent pollutant becomes more concentrated at each step. Which organism has the highest concentration?",
+      "The heron. It eats many fish and retains some of the pollutant from each meal."
+    ],
+    [
+      "Ecology and change",
+      "Genes, chromosomes and evidence",
+      "build",
+      "D",
+      "dbio",
+      "Chromosomes contain DNA. A gene is a section of DNA carrying information that can affect a characteristic. Evidence from Rosalind Franklin, Maurice Wilkins and colleagues helped James Watson and Francis Crick develop a model of DNA.",
+      "Put gene, DNA and chromosome into one accurate sentence.",
+      "A gene is a section of the DNA in a chromosome. Genetic information can pass from parents to offspring."
+    ],
+    [
+      "Ecology and change",
+      "Inherited and environmental variation",
+      "build",
+      "D",
+      "dbio",
+      "Members of one species vary. Genes and environment can both contribute. Continuous variation has a range of measured values. Discontinuous variation has distinct categories.",
+      "Compare plant height in centimetres with flower colour recorded only as white or purple. Which is continuous?",
+      "Plant height is continuous. White and purple are separate categories in this record, so a bar chart can show their counts."
+    ],
+    [
+      "Ecology and change",
+      "Natural selection and extinction",
+      "build",
+      "D",
+      "dbio",
+      "If an inherited feature improves survival and reproduction, it can become more common over many generations. A species may become extinct if no individuals survive changing conditions.",
+      "Some beetles are naturally better hidden on dark rock. Birds catch more visible beetles. What might change over generations if colour is inherited?",
+      "Better-camouflaged beetles may leave more offspring, so their colour may become more common. Individual beetles do not choose a new inherited colour."
+    ],
+    [
+      "Ecology and change",
+      "Biodiversity and conservation",
+      "build",
+      "C,D",
+      "csci,dbio",
+      "Biodiversity includes variety within species and between species. A seed bank can preserve different inherited traits. Protecting a habitat also preserves relationships among living things.",
+      "Why might a conservation team protect a meadow as well as store seeds of its flowers?",
+      "The meadow supports pollinators, food webs and other species. A seed collection alone cannot preserve those living relationships."
+    ],
+    [
+      "Working scientifically",
+      "Fair comparisons and samples",
+      "start",
+      "C,D",
+      "csci,dbio",
+      "A representative sample covers the range of places being studied. A fair comparison keeps other important conditions alike and identifies what is compared and what is measured.",
+      "A park report counts birds for ten minutes by a pond but only two minutes in a garden. Why is the comparison weak?",
+      "More observation time could explain a higher pond count. Compare equal observation periods at several places in each habitat under similar conditions."
+    ],
+    [
+      "Working scientifically",
+      "Evidence, graphs and uncertainty",
+      "start",
+      "C,D",
+      "csci,dbio",
+      "Repeated observations can show how much values vary. A mean describes the centre of a set. A pattern can suggest an explanation, but other factors may also be involved.",
+      "Counts of butterfly visits on three mornings were 4, 8 and 6. Find the mean. Does this prove sunshine attracted them?",
+      "The mean is (4 + 8 + 6) ÷ 3 = 6 visits. The record gives no sunlight comparison. Flowers or other conditions might also affect visits."
+    ]
+  ],
+  "firstMoves": {
+    "Comparing plant and animal cells": [
+      "Do underground root cells usually receive much sunlight?",
+      "No",
+      "Yes",
+      "Many cells in roots are specialised for absorption. Think about what chloroplasts do."
+    ],
+    "Jobs inside a cell": [
+      "Which boundary is found in both plant and animal cells?",
+      "Cell membrane",
+      "Cell wall",
+      "The membrane separates the contents of the cell from the surroundings."
+    ],
+    "Images and magnification": [
+      "To compare two lengths, should they use the same units?",
+      "Yes",
+      "No",
+      "Use the size of the image divided by the real size in matching units."
+    ],
+    "Specialised cells": [
+      "Which shape can increase surface area?",
+      "A long extension",
+      "A smooth sphere of equal volume",
+      "More surface in contact with soil gives more room for water to enter."
+    ],
+    "Tissues, organs and systems": [
+      "Which is larger in this organisation?",
+      "Tissue",
+      "One cell",
+      "Similar cells work together in a tissue. Tissues combine in organs."
+    ],
+    "Recognising life": [
+      "Can a machine move without being alive?",
+      "Yes",
+      "No",
+      "Use a range of life processes to check a claim about a living thing."
+    ],
+    "Species and identification keys": [
+      "Which question first separates a snail from both other animals?",
+      "Does it have legs?",
+      "Does it have six legs?",
+      "A yes or no question can split the group. Then distinguish the two left together."
+    ],
+    "Skeleton and joints": [
+      "Which structure surrounds the heart and lungs?",
+      "Rib cage",
+      "Elbow",
+      "Think about what an outer cage does and how a joint can move."
+    ],
+    "Opposing muscles and levers": [
+      "Can a contracting muscle push a bone away?",
+      "No",
+      "Yes",
+      "Muscles pull. Opposing muscles can pull bones in different directions."
+    ],
+    "Breathing and pressure": [
+      "If a space expands with the same amount of gas at unchanged temperature, what happens to its pressure?",
+      "It drops",
+      "It rises",
+      "Air moves from higher to lower pressure."
+    ],
+    "Aerobic respiration": [
+      "Do living plants respire in darkness?",
+      "Yes",
+      "No",
+      "Respiration and photosynthesis are different processes."
+    ],
+    "Flowers, pollination and fertilisation": [
+      "Which part of a flower receives pollen?",
+      "Stigma",
+      "Anther",
+      "Receiving pollen is only the first event. Fertilisation happens later."
+    ],
+    "Food chains and webs": [
+      "In a food chain, what does the arrow follow?",
+      "Energy moving to the eater",
+      "The direction an animal walks",
+      "Begin at the food and point towards the organism that eats it."
+    ],
+    "Decay and the carbon cycle": [
+      "What gas can a leaf take in to make sugar?",
+      "Carbon dioxide",
+      "Oxygen",
+      "Look for a process that returns carbon to the air before the leaf takes it in."
+    ],
+    "Fair comparisons and samples": [
+      "Does a longer count give more chances to spot birds?",
+      "Yes",
+      "No",
+      "Keep observation time the same when comparing sites."
+    ],
+    "Evidence, graphs and uncertainty": [
+      "How many mornings were observed?",
+      "Three",
+      "Six",
+      "Add the counts and divide by the number of observations."
+    ],
+    "One cell and many jobs": [
+      "What is a heart made of?",
+      "Many cells in tissues",
+      "A single cell",
+      "A heart is an organ. Think about how many cells the organism has."
+    ],
+    "Viruses and cells": [
+      "Does being too small to see unaided tell you what something is made of?",
+      "No",
+      "Yes",
+      "Think about small objects without cells, such as a tiny mineral crystal."
+    ],
+    "Balanced diet and nutrients": [
+      "Which nutrient helps growth and repair?",
+      "Protein",
+      "Fibre",
+      "Think separately about building tissues and helping food move through the gut."
+    ],
+    "Digestion and absorption": [
+      "Which happens when digested nutrients pass from the gut into the blood?",
+      "Absorption",
+      "Chewing",
+      "Villi increase the surface available for this process."
+    ],
+    "Lungs, blood and exercise": [
+      "When someone runs, which tissues need to transfer more energy?",
+      "Working muscles",
+      "Hair shafts",
+      "Think about what muscles use in aerobic respiration and which waste gas they release."
+    ],
+    "Seeds, fruits and dispersal": [
+      "Which fruit would be more likely to attach to fur?",
+      "The hooked one",
+      "The winged one",
+      "Consider how each shape could help the seeds travel away from the parent plant."
+    ]
+  }
+}

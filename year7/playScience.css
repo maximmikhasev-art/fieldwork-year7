@@ -1,0 +1,27 @@
+.ps-lab {display:grid;gap:14px;color:var(--ink);line-height:1.45;min-width:0;margin-block:8px 14px}
+.ps-lab>* {min-width:0}
+.ps-lab svg {display:block;width:100%;height:auto;max-width:520px;margin:auto;overflow:visible}
+.ps-lab .ps-board {border-radius:13px;background:#edf5f3;padding:10px;display:grid;gap:8px;text-align:center}
+.ps-lab .ps-label {color:var(--accent);font-weight:700;font-size:.91em;letter-spacing:.03em}
+.ps-lab .ps-left{text-align:left}
+.ps-lab .ps-row {display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;justify-content:center;margin:7px 0 0}
+.ps-lab .ps-row>button {border-radius:11px;border:1.5px solid #8da6a5;background:white;flex:1 1 84px;padding:8px 6px;min-height:46px;line-height:1.32;min-width:46px;display:grid;justify-items:center;align-content:center;gap:5px}
+.ps-lab .ps-row>button[aria-pressed=true],.ps-lab .ps-row>button.ps-next {background:var(--accent);color:white;border-color:var(--accent)}
+.ps-lab .ps-row>button.ps-next {flex-basis:150px}
+.ps-lab .ps-row>button:hover:not(:disabled) {box-shadow:inset 0 0 0 2px #db9326}
+.ps-lab .ps-row>button svg {max-width:88px;overflow:hidden}
+.ps-lab .ps-read {font-weight:700;color:#1a4653;display:block;font-variant-numeric:tabular-nums}
+.ps-lab .ps-detail {font-size:.94em;color:#354f5a}
+.ps-lab .ps-test {border-radius:11px;border-left:4px solid #3a6597;background:#ecf2fb;padding:12px}
+.ps-lab .ps-test b {color:#133e67}
+.ps-lab .ps-plus {border-radius:11px;border-left:4px solid #ad681b;background:#fef3d9;padding:12px;color:#573517}
+.ps-lab .ps-plates {display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.ps-lab .ps-plates>* {min-width:0;flex:1 1 48px;line-height:1.1;text-align:center}
+.ps-lab .ps-plates svg {max-width:94px}
+.ps-lab .ps-tally {display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.ps-lab .ps-tally b {padding:4px 8px;background:white;color:#1a4352;border-radius:8px;min-width:48px}
+.ps-lab .ps-lens {max-width:340px}
+:root[data-contrast] .ps-lab :is(.ps-detail,.ps-read,.ps-label) {color:#001216}
+:root[data-contrast] .ps-lab .ps-row>button {border:2px solid #112830}
+:root[data-contrast] .ps-lab .ps-board{border:1px solid #112830}
+@media(max-width:490px){.ps-lab{gap:12px}.ps-lab .ps-board{padding:8px}.ps-lab .ps-row>button{flex-basis:72px}.ps-lab .ps-row>button.ps-next{flex-basis:125px}}

@@ -1,0 +1,15 @@
+#ei-panel{overflow-wrap:anywhere}
+#ei-panel p,#ei-panel form,#ei-panel .button-line,#ei-panel button:not(.button-line button),#ei-local:not(:empty){margin-block:10px}
+#ei-preview,.ei-saved{border-radius:12px;background:var(--tint);padding:16px;margin-block:12px}
+#ei-preview .button-line{margin-bottom:0}
+#ei-panel #ei-message:empty{display:none}
+#ei-panel #ei-message{font-weight:700;color:var(--rust)}
+#ei-panel .btn{max-width:100%;overflow-wrap:anywhere;flex-wrap:wrap}
+#ei-panel .btn bdi{min-width:0}
+.ei-saved{color:var(--accent);font-weight:bold}
+@media print{#ei-panel{display:none!important}}
+#ei-sources section{padding:10px 0 6px}
+#ei-sources section+section{border-top:1px solid var(--line);padding-top:16px}
+#eh-local:not(:empty){margin-block:10px}
+#eh-error{color:var(--rust)}
+#eh-error:empty{display:none}

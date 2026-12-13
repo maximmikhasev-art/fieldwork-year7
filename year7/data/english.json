@@ -1,0 +1,583 @@
+{
+  "sources": {
+    "eng": {
+      "label": "Cambridge Lower Secondary English 0861",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/english/"
+    },
+    "esl": {
+      "label": "Cambridge Lower Secondary English as a Second Language 0876",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/english-as-a-second-language/"
+    },
+    "dfe": {
+      "label": "DfE English programmes of study, Key Stage 3",
+      "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study#key-stage-3"
+    },
+    "play": {
+      "label": "Folger Shakespeare Library, As You Like It, Act 2, scene 7",
+      "url": "https://www.folger.edu/explore/shakespeares-works/as-you-like-it/read/2/7/"
+    }
+  },
+  "scope": "The main route combines Cambridge English 0861 themes with English KS3, including reading, writing, speaking and listening. England’s KS3 programme includes two Shakespeare plays over the key stage and at least two authors in depth each year. The sample texts illustrate skills, while the school chooses its texts and decides whether the separate 0876 second-language route applies.",
+  "topics": [
+    [
+      "Reading for meaning",
+      "Find a precise detail",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "Scan for the words linked to the question. Then reread the whole sentence to check details such as dates, exceptions and who did what.",
+      "“The museum opens at nine every day except Friday, when it opens at two in the afternoon.” When can a visitor first enter on Friday?",
+      "At 2 pm. The word “except” signals that the usual opening time does not apply."
+    ],
+    [
+      "Reading for meaning",
+      "Infer from evidence",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "An inference combines a clue with what you already know. Give the clue and explain the link. When several explanations fit, use “may” or “could”.",
+      "“Noor tied her laces for a third time. Her hands shook as the runners lined up.” How might she feel? Use one clue.",
+      "She may feel nervous about the race. Her shaking hands suggest tension. A different feeling needs a convincing link to a detail."
+    ],
+    [
+      "Reading for meaning",
+      "Use context to find word meanings",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "A word can have several meanings. Try each possible meaning in the sentence and check which one fits the surrounding details.",
+      "“The current pulled the floating leaf towards the bridge.” Does “current” mean happening now, a flow of water or a flow of electricity? Give a clue.",
+      "A flow of water. The leaf is floating and being carried towards a bridge."
+    ],
+    [
+      "Reading for meaning",
+      "Trace events and check understanding",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "A story can tell events in a different order from the order in which they happened. Time words and changes of tense help you put them back in order.",
+      "“At the harbour, Ali realised he had left his ticket at home. He rang his sister.” Order the three events from earliest to latest.",
+      "He left his ticket at home, realised it at the harbour, then rang his sister. “Had left” points back to the earliest event."
+    ],
+    [
+      "Reading for meaning",
+      "Summarise the central idea",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "A summary keeps the main point and the details needed to understand it. Combine related facts and leave out details that do not change the message.",
+      "“The library added ten seats. Six more desks arrived. The curtains are green. Pupils now have more places to study.” Sum it up in one short sentence.",
+      "The library added desks and seats so more pupils could study there. The colour of the curtains is incidental."
+    ],
+    [
+      "Reading for meaning",
+      "Purpose, audience and context",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "Ask who wrote the text, who will read it and what the writer wants readers to do. Word choice and format help you decide.",
+      "A notice on a school gate reads “Families collecting pupils today, please use the east entrance.” Who is it for and why was it written?",
+      "It directs families collecting pupils to the east entrance. The location and “please use” point to an instruction."
+    ],
+    [
+      "Reading for meaning",
+      "Check a claim in the media",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "A factual claim can be checked against evidence. An opinion expresses a judgement. A headline may go further than the evidence allows.",
+      "“Every pupil wants longer breaks!” The survey asked only the football team. Write a more careful headline if all 12 team members agreed.",
+      "“All 12 football team members favour longer breaks.” The survey gives no evidence about pupils outside the team."
+    ],
+    [
+      "Reading for meaning",
+      "Compare two accounts",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "Use a common point of comparison. Choose one detail from each account and explain how the details reveal different attitudes.",
+      "A visitor says “The souq buzzed with life.” A shopkeeper says “The noise rolled on for hours.” How does each present the sound?",
+      "“Buzzed with life” suggests excitement. “Rolled on for hours” could suggest that the noise felt tiring. Other readings need evidence."
+    ],
+    [
+      "Fiction and literature",
+      "Setting and atmosphere",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "Setting includes the time and place of a scene. Details about light, sound or movement can give the reader a sense of its mood.",
+      "“At noon, the playground stood empty. A loose chain tapped against the gate.” Which detail could make the scene unsettling? Explain.",
+      "The lone tapping sound stands out in an empty playground. It could make the silence seem unusual."
+    ],
+    [
+      "Fiction and literature",
+      "Character and motive",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "Writers reveal character through actions, dialogue and thoughts. Look for a difference between what someone says and what they do.",
+      "“I don’t mind losing,” said Sami. He folded the results sheet until it tore. What could the action suggest?",
+      "He may be disappointed despite his words. Folding until the paper tears suggests strong feelings he may be hiding."
+    ],
+    [
+      "Fiction and literature",
+      "Plot, tension and a turning point",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "A turning point changes what the character can do next. A writer can build tension by delaying the answer to an important question.",
+      "“The last bus left. Mariam checked her phone. A message offered her a lift.” Which event changes her options, and how?",
+      "The message offers another way home after she misses the bus. That new possibility can release the tension."
+    ],
+    [
+      "Fiction and literature",
+      "Narrator and viewpoint",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "A first-person narrator uses “I” and can report their own thoughts. Their account of another person’s thoughts may be a guess.",
+      "“I hid the parcel. Yusuf smiled, so I knew he had guessed my secret.” Which part is an interpretation? Suggest another possibility.",
+      "The narrator assumes Yusuf guessed. The smile alone cannot prove that. He might simply be pleased to see the narrator."
+    ],
+    [
+      "Fiction and literature",
+      "Metaphor, simile and personification",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "A simile compares using words such as “like”. A metaphor describes one thing as another. Personification gives human traits to something non-human.",
+      "Match each sentence to a metaphor, simile or personification. “The sea was glass.” “It shone like silver.” “It whispered a warning.”",
+      "“Glass” is a metaphor for smoothness. “Like silver” is a simile. “Whispered a warning” personifies the sea."
+    ],
+    [
+      "Fiction and literature",
+      "Poetry, sound and line breaks",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "Poets can use repeated sounds and line breaks to influence pace. A break in the middle of a thought can make the reader wait for the next word.",
+      "Read “Softly the sand slips / away.” The slash marks a line break. What sound repeats? What could the break do?",
+      "The repeated s sound can suggest sliding sand. Leaving “away” alone may draw attention to the sand disappearing. Other supported effects are possible."
+    ],
+    [
+      "Fiction and literature",
+      "Theme and recurring images",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "A theme is an idea explored by a text. A repeated object can carry a changing meaning as the story develops.",
+      "At the start, a girl hides the key to her new home. At the end, she gives a spare key to a friend. What theme might connect the two moments?",
+      "Growing trust is one possibility. Hiding a key suggests keeping others out, while offering one suggests welcoming someone in."
+    ],
+    [
+      "Fiction and literature",
+      "Whole books and author study",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "Choose books for curiosity as well as challenge. Rereading the opening after the ending can reveal clues. Compare repeated choices in more than one work by the same author.",
+      "In one story a locked trunk opens in the final chapter. In another by the same writer, a sealed letter opens on the last page. What storytelling habit could you investigate?",
+      "The writer may delay revealing secrets. Compare the clues in each opening with the final discovery before deciding whether the pattern holds."
+    ],
+    [
+      "Fiction and literature",
+      "Writing across periods and cultures",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "Texts written in different times and places can explore similar concerns. Use the details supplied and avoid treating one character’s experience as typical of a whole culture.",
+      "In an imagined nineteenth-century scene, a traveller waits weeks for a letter. In a present-day scene, a traveller refreshes an inbox every minute. What is similar and what changes?",
+      "Both travellers appear impatient for news. The means of communication and the expected waiting time differ."
+    ],
+    [
+      "Fiction and literature",
+      "Shakespeare and performance",
+      "build",
+      "D",
+      "dfe,play",
+      "An extended metaphor develops a comparison over several lines. Actors can emphasise different words to suggest different readings.",
+      "In Shakespeare’s As You Like It, Jaques says “All the world’s a stage” and calls people “players”. What does this suggest about life? How could an actor emphasise it?",
+      "One reading is that people take on different roles. An actor could stress “players” and gesture towards the audience to include them in the comparison."
+    ],
+    [
+      "Writing and composition",
+      "Plan a story with a consequence",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "Start with what a character wants. Introduce a problem, then show a decision that leads to the ending.",
+      "A pupil wants to enter a model-boat race, but the sail tears before the start. Write three short sentences showing the problem, choice and result.",
+      "One possible story is “The sail split in two. Hana cut a smaller sail from a spare cloth. Her boat crossed last, but it finished.”"
+    ],
+    [
+      "Writing and composition",
+      "Descriptive writing with precise verbs",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "A precise verb can carry information about movement and mood. Select details that fit the feeling you want to create.",
+      "Rewrite “The boat moved towards the wall” to suggest danger without using “dangerous”.",
+      "“The boat lurched towards the stone wall.” The sudden movement implied by “lurched” makes the approach less controlled."
+    ],
+    [
+      "Writing and composition",
+      "Dialogue and paragraphing",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "Give each new speaker a fresh paragraph. Put the speaker’s exact words inside speech marks and include any question mark with the spoken question.",
+      "Add punctuation and change paragraph when the speaker changes. “Are we late asked Noor Only by a minute said Salim.”",
+      "First paragraph — “Are we late?” asked Noor. New paragraph — “Only by a minute,” said Salim."
+    ],
+    [
+      "Writing and composition",
+      "Personal and formal letters",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "Register is the level of formality you choose for a reader. A request to a school leader should be clear, polite and specific.",
+      "Turn a message to a friend into a formal request to the headteacher. “Can we grab the hall on Tuesday for drama?”",
+      "“Dear Headteacher, may our drama group use the school hall on Tuesday for rehearsal?” The request names the group, place, day and purpose."
+    ],
+    [
+      "Writing and composition",
+      "Explain a process clearly",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "A clear explanation links stages using cause and effect. Include enough information for the reader to understand why each step happens.",
+      "Sunlight warms a wet towel. Liquid water evaporates into the air. The towel dries. Combine these notes into a two-sentence explanation.",
+      "“Sunlight warms the wet towel, so water evaporates into the air. As the towel loses water, it dries.”"
+    ],
+    [
+      "Writing and composition",
+      "Build an analytical paragraph",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "Make one point, support it with a short quotation, then explain how the writer’s choice creates an effect.",
+      "Write two sentences about the effect of “The door swallowed the last strip of sunlight.” Use one quoted word.",
+      "“The ending feels threatening. The verb ‘swallowed’ makes the door seem like a creature eating up the light.” Other interpretations can work with evidence."
+    ],
+    [
+      "Writing and composition",
+      "Structure an extended essay",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "An introduction sets out the central idea. Develop one connected point in each paragraph. A conclusion draws the points together and answers the question.",
+      "Plan an essay answering “How did the new library help readers?” Use longer opening hours, more study desks and book clubs. Group them into two main paragraphs.",
+      "One plan is to group opening hours and desks under access, then describe book clubs under sharing ideas. Conclude by linking better access with chances to discuss books."
+    ],
+    [
+      "Writing and composition",
+      "Persuasion and counterarguments",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "A convincing argument gives reasons, weighs objections and uses evidence fairly. A rhetorical question can invite the reader to consider your view.",
+      "An after-school reading club attracts 18 pupils, but 6 must leave early for buses. Argue for a lunchtime meeting and recognise one drawback.",
+      "“Why should a bus timetable cut six readers’ sessions short? A lunchtime club could include them, though we would need to leave time to eat.”"
+    ],
+    [
+      "Writing and composition",
+      "Compose a poem or script",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "A script can carry meaning through a stage direction. A poem can use rhythm, repetition or line breaks. Choose a form to suit the effect.",
+      "Show a character hesitating at a door. Write a line of dialogue with a stage direction, or a two-line poem.",
+      "One script could read “[She lifts her hand to knock, then lowers it.] Perhaps tomorrow.” A pause or repeated phrase could also convey hesitation."
+    ],
+    [
+      "Writing and composition",
+      "Draft, edit and proofread",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "First revise the ideas and their order. Then proofread for small errors such as spelling, punctuation or missing words.",
+      "Improve “We finnished the race. We finished first. we were delighted” by removing repetition and correcting errors.",
+      "“We finished first in the race. We were delighted.” The repeated idea is combined, “finished” has one n and both sentences have capitals and full stops."
+    ],
+    [
+      "Grammar and vocabulary",
+      "Word classes in context",
+      "start",
+      "D",
+      "dfe",
+      "A word’s class depends on its job. A noun can name something, a verb expresses an action or state, and an adverb can tell you how an action happens.",
+      "In “The light faded quickly” and “Light the lamp”, what job does “light” do each time? Which word describes how the fading happened?",
+      "“Light” is a noun in the first sentence and a verb in the second. “Quickly” is an adverb."
+    ],
+    [
+      "Grammar and vocabulary",
+      "Phrases, clauses and sentence structure",
+      "start",
+      "D",
+      "dfe",
+      "A main clause can stand alone. A subordinate clause depends on another clause for its full meaning. An opening subordinate clause is often followed by a comma.",
+      "Complete “Although the sky was clear” with a main clause that makes the contrast clear.",
+      "“Although the sky was clear, we could hear distant thunder.” The second clause can stand by itself."
+    ],
+    [
+      "Grammar and vocabulary",
+      "Tense and subject–verb agreement",
+      "start",
+      "D",
+      "dfe",
+      "The verb must agree with its subject. In a sequence of events, keep the time frame clear unless the time really changes.",
+      "Correct this account of yesterday. “The team members was ready and the coach blows the whistle.”",
+      "“The team members were ready and the coach blew the whistle.” The plural subject takes “were” and both verbs now refer to the past."
+    ],
+    [
+      "Grammar and vocabulary",
+      "Pronouns and cohesion",
+      "start",
+      "D",
+      "dfe",
+      "A pronoun should clearly point to a person or thing. If two possible meanings compete, repeat the name or reshape the sentence.",
+      "“Maha told Sara that she had won.” Rewrite it so that Sara is clearly the winner.",
+      "“Maha told Sara that Sara had won.” Another option is “Maha said to Sara, ‘You have won.’”"
+    ],
+    [
+      "Grammar and vocabulary",
+      "Spelling and possessive apostrophes",
+      "start",
+      "D",
+      "dfe",
+      "To show possession, first decide who owns the item. A regular plural ending in s normally takes an apostrophe after the s.",
+      "Correct both errors in “The two players locker was definately empty.” They share one locker.",
+      "“The two players’ locker was definitely empty.” The locker belongs to two players. The spelling “definitely” contains “finite”."
+    ],
+    [
+      "Grammar and vocabulary",
+      "Sentence effects and active or passive voice",
+      "build",
+      "D",
+      "dfe",
+      "An active clause can put the person acting first. A passive clause can focus on what happened to someone or something, and may leave the person acting unnamed.",
+      "Change “The judges postponed the race” to the passive without naming the judges. What changes in the emphasis?",
+      "“The race was postponed.” The race and the decision take centre stage, while the people who decided are left out."
+    ],
+    [
+      "Grammar and vocabulary",
+      "Standard English and speech",
+      "build",
+      "D",
+      "dfe",
+      "Speech varies between communities and situations. Standard English is useful in formal public communication. Changing register can preserve the speaker’s meaning.",
+      "A character says “We was waiting by the gate.” Write it in Standard English for a formal report. Why might a novelist keep the original in dialogue?",
+      "“We were waiting by the gate.” A novelist might use the original to convey the character’s particular voice."
+    ],
+    [
+      "Speaking and listening",
+      "Prepare a focused talk",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "Turn notes into a clear opening, one important detail and a closing message. A short pause can give listeners time to absorb a number.",
+      "Use these notes for a short announcement. “Book swap. Monday lunch. Library. Bring one book.” Say it or draft it for rehearsal.",
+      "“Join our book swap in the library at lunchtime on Monday. Bring one book to exchange.” Check that listeners know when, where and what to bring."
+    ],
+    [
+      "Speaking and listening",
+      "Listen and build on an idea",
+      "start",
+      "C,D",
+      "eng,dfe",
+      "In a discussion, briefly restate the speaker’s point before adding your own. You can ask for clarification if their meaning is uncertain.",
+      "A classmate says “We should plant trees near the playground because there is little shade.” Respond with a summary and a useful follow-up question.",
+      "“You want more shade at playtime. Which part of the playground gets the most sun?” The question develops the original idea."
+    ],
+    [
+      "Speaking and listening",
+      "Debate and respond to an objection",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "A debate needs a clear position and a reason. Address the other person’s argument fairly before giving your response.",
+      "The motion is “All clubs should meet at lunchtime.” A pupil says some clubs need more time. Reply in favour of a more flexible plan.",
+      "“I agree that a rehearsal can take longer than lunch. Could we keep longer clubs after school and offer shorter ones at lunch?”"
+    ],
+    [
+      "Speaking and listening",
+      "Perform the same line two ways",
+      "build",
+      "C,D",
+      "eng,dfe",
+      "Tone, volume, pauses and stillness can change the meaning an audience hears. Compare two performances of exactly the same words.",
+      "Perform or annotate “You came back” once as a welcome and once as a surprise. Describe one change.",
+      "For a welcome, smile and speak warmly. For surprise, pause after “you” and raise your pitch. Different choices can work if you explain the effect."
+    ],
+    [
+      "English as a second language",
+      "Read and use a timetable",
+      "choice",
+      "C",
+      "esl",
+      "A short notice often gives a time, place and action. Look for a change word such as “now” or “instead” before deciding where to go.",
+      "“Chess club now meets in Room 4 instead of Room 6. It starts at 3 pm.” Write a message telling a friend when and where to meet.",
+      "“Meet me in Room 4 at 3 pm for chess club.” Room 6 was the previous meeting place."
+    ],
+    [
+      "English as a second language",
+      "Use of English in a request",
+      "choice",
+      "C",
+      "esl",
+      "Use “could” followed by a subject and the base form of a verb to make a polite request. Use “at” for a precise clock time.",
+      "Fill the gaps in “Could you ___ me ___ five o’clock?” Choose between “call” and “calls”, then between “at” and “on”.",
+      "“Could you call me at five o’clock?” The base form is “call” and the exact time takes “at”."
+    ],
+    [
+      "English as a second language",
+      "Listen, check and respond",
+      "choice",
+      "C",
+      "esl",
+      "Listen for an instruction and its details. If you miss one part, ask the speaker a specific question. Repeating the message in your own words checks understanding.",
+      "Ask someone to read “Bring the blue notebook on Thursday” while you look away, or read it once and cover it. Repeat the request, then ask about the day.",
+      "“I need the blue notebook. Did you say Thursday?” The colour and day are both important. Reading alone practises recall. A partner can check listening."
+    ]
+  ],
+  "firstMoves": {
+    "Find a precise detail": [
+      "Which word introduces an exception to the rule?",
+      "Except",
+      "Every",
+      "The exception tells you which part of the notice to check again."
+    ],
+    "Infer from evidence": [
+      "Which is a detail you can see?",
+      "Shaking hands",
+      "Feeling nervous",
+      "Use an action as evidence for a possible feeling."
+    ],
+    "Use context to find word meanings": [
+      "Which detail suggests that the leaf is in water?",
+      "Floating",
+      "Towards",
+      "Look at the other words around “current” before choosing a meaning."
+    ],
+    "Trace events and check understanding": [
+      "Do stories always tell events in the order they happened?",
+      "No",
+      "Yes",
+      "The phrase “had left” points to something that happened earlier."
+    ],
+    "Summarise the central idea": [
+      "Which detail fits the main change in the library?",
+      "More seats",
+      "Green curtains",
+      "Group the details that explain why readers now have more space."
+    ],
+    "Purpose, audience and context": [
+      "Who needs to use this notice?",
+      "People collecting pupils",
+      "Everyone in the city",
+      "Look for the people addressed at the beginning of the notice."
+    ],
+    "Setting and atmosphere": [
+      "Which object makes a sound?",
+      "The chain",
+      "The sun",
+      "A small sound in an empty space can change the mood of a scene."
+    ],
+    "Character and motive": [
+      "Which action could contradict Sami’s words?",
+      "Tearing the results sheet",
+      "Simply reading the results",
+      "Compare what the character claims with what the character does."
+    ],
+    "Plot, tension and a turning point": [
+      "Which piece of news could solve a travel problem?",
+      "An offer of a lift",
+      "The last bus departing",
+      "Look for the moment when a new possibility appears."
+    ],
+    "Metaphor, simile and personification": [
+      "Which comparison contains an explicit linking word?",
+      "Like silver",
+      "The sea was glass",
+      "A simile uses a comparison word such as “like” or “as”."
+    ],
+    "Plan a story with a consequence": [
+      "Which event creates the immediate problem?",
+      "A torn sail",
+      "Wanting to race",
+      "Make a decision that addresses the problem. Then show what changes."
+    ],
+    "Descriptive writing with precise verbs": [
+      "Which verb better suggests danger?",
+      "Hurtled",
+      "Drifted",
+      "Choose a precise verb that helps the reader imagine the speed or force."
+    ],
+    "Dialogue and paragraphing": [
+      "When another person starts speaking, what normally changes?",
+      "The paragraph",
+      "The whole scene",
+      "Start a fresh paragraph for each speaker."
+    ],
+    "Word classes in context": [
+      "Can the same word have different jobs in different sentences?",
+      "Yes",
+      "No",
+      "Look for a thing in one sentence and an action in the other."
+    ],
+    "Prepare a focused talk": [
+      "Which information helps pupils get to the event?",
+      "The place and time",
+      "The colour of the books",
+      "Make the announcement useful to a listener who needs to know when and where."
+    ],
+    "Personal and formal letters": [
+      "Which phrase better suits a formal request?",
+      "Could we please use",
+      "Can we grab",
+      "Consider who will read the message and keep the original purpose clear."
+    ],
+    "Explain a process clearly": [
+      "Which event happens first in the notes?",
+      "Sunlight warms the towel",
+      "The towel dries",
+      "Show how each event causes the next one."
+    ],
+    "Draft, edit and proofread": [
+      "Which spelling is correct?",
+      "Finished",
+      "Finnished",
+      "Look again for repeated words, capital letters and final punctuation."
+    ],
+    "Phrases, clauses and sentence structure": [
+      "Can “Although the sky was clear” stand alone as a complete sentence here?",
+      "No",
+      "Yes",
+      "Add a main clause that gives a surprising contrast."
+    ],
+    "Tense and subject–verb agreement": [
+      "Which past-tense verb agrees with “the team members”?",
+      "Were",
+      "Was",
+      "The subject is plural. Both actions happened yesterday."
+    ],
+    "Pronouns and cohesion": [
+      "Which word could refer to either person?",
+      "She",
+      "Sara",
+      "Replace the ambiguous pronoun with a name or use direct speech."
+    ],
+    "Spelling and possessive apostrophes": [
+      "How many players share the locker?",
+      "Two",
+      "One",
+      "Make the noun plural before adding the possessive apostrophe."
+    ],
+    "Listen and build on an idea": [
+      "What reason does the speaker give for planting trees?",
+      "Too little shade",
+      "Too many trees",
+      "Restate the reason in your own words, then ask what else you need to know."
+    ]
+  }
+}

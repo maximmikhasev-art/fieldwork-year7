@@ -1,0 +1,13 @@
+.mt-pair{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:16px}
+.mt-chart{background:#edf6f6;border-radius:13px;color:#143942;padding:6px;text-align:center}
+.mt-chart svg{width:100%;max-height:174px;display:block}
+.mt-board{background:var(--mist);border-radius:12px;padding:14px}
+.mt-board p{margin-top:7px;font-variant-numeric:tabular-nums}
+.mt-board p:last-child{font-weight:700;color:var(--accent)}
+.mt-numbers,.mt-op{display:flex;gap:8px;align-items:center;justify-content:center;min-width:0}
+.mt-numbers{font-size:1.85rem;font-weight:700;background:var(--mist);border-radius:12px;padding:22px 8px}
+.mt-numbers button{font-size:1.9rem;min-height:55px;min-width:48px;border-radius:8px;background:white;border:1px solid #577a77}
+.mt-numbers button[aria-pressed=true]{background:var(--accent);color:white}
+.mt-adjust{padding:10px 0;margin:auto;width:100%;max-width:410px}
+.mt-adjust p{text-align:center;margin-bottom:4px}.mt-op input{min-width:50px;height:44px;flex:1}
+@media(max-width:680px){.mt-pair{grid-template-columns:minmax(0,1fr);gap:8px}.mt-board{padding:10px}.mt-board p{margin-top:3px}}

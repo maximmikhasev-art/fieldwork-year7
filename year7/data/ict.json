@@ -1,0 +1,541 @@
+{
+  "sources": {
+    "ccomp": {
+      "label": "Cambridge International • Lower Secondary Computing 0860",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/computing/"
+    },
+    "cdig": {
+      "label": "Cambridge International • Lower Secondary Digital Literacy 0082",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/digital-literacy/"
+    },
+    "dict": {
+      "label": "Department for Education • KS3 computing",
+      "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-computing-programmes-of-study/national-curriculum-in-england-computing-programmes-of-study"
+    }
+  },
+  "scope": "ICT groups Cambridge Computing 0860 and Digital Literacy 0082 alongside England’s KS3 computing programme. Cambridge describes classroom feedback and practical work for both routes, with no Cambridge Progression Test or Checkpoint in either. Confirm the class software and assessment tasks with the teacher.",
+  "topics": [
+    [
+      "Computational thinking",
+      "Decomposition and patterns",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "Decomposition splits a problem into smaller tasks. Patterns reveal steps that can be reused. A quiz can use the same checking steps for many different questions.",
+      "Break a three-question quiz into small jobs and name one job that repeats.",
+      "Show a question, collect the answer, check it, then repeat for each question. Show the final summary once."
+    ],
+    [
+      "Computational thinking",
+      "Abstraction and modelling",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "Abstraction means keeping details that matter for a purpose. A computer model represents selected features of a real system. A model can be useful even when it leaves things out.",
+      "A map app must estimate walking time to school. Pick two useful inputs from distance, shoe colour and walking speed.",
+      "Distance and walking speed. Shoe colour does not help predict walking time. A more detailed model could include hills."
+    ],
+    [
+      "Computational thinking",
+      "Algorithms and flowcharts",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "An algorithm is a precise sequence of instructions. A flowchart uses arrows to show the order. A decision can send the process along different paths.",
+      "A ticket machine must check whether a seat is available before accepting payment. Sketch its two possible paths.",
+      "Check availability. If yes, take payment and issue a ticket once paid. If no, show “Full” and stop without charging."
+    ],
+    [
+      "Computational thinking",
+      "Searching for an item",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "A linear search checks items one by one. A binary search can repeatedly remove half the remaining possibilities when the list is in order.",
+      "The ordered list is 3, 7, 11, 15, 22, 26, 30. A binary search checks 15 first. Which part should it search next for 26?",
+      "Search the right half containing 22, 26 and 30. The target is larger than 15 and the list is sorted."
+    ],
+    [
+      "Computational thinking",
+      "Sorting and comparing methods",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "One sorting method compares neighbouring values and swaps them when the larger one is on the left. A single pass moves a largest value to the right end.",
+      "Start with 4, 2, 3, 1. Work left to right, swapping each neighbouring pair if the left value is larger. Is the whole list sorted after one pass?",
+      "The steps give 2, 4, 3, 1 then 2, 3, 4, 1 then 2, 3, 1, 4. The largest is last but 1 still belongs earlier."
+    ],
+    [
+      "Computational thinking",
+      "Boolean logic and switches",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "AND requires both conditions. OR requires at least one. NOT reverses a true or false value. A logic gate can apply one of these rules to signals.",
+      "It is sunny and the field is wet. Is “sunny AND NOT wet” true? What about “sunny OR wet”?",
+      "The first is false because NOT wet is false. The second is true because at least one condition holds."
+    ],
+    [
+      "Programming",
+      "Variables and data types",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "A variable gives a name to a value. Numbers support arithmetic. Text stores characters such as names and labels. An identifier made of digits may still need to be stored as text.",
+      "Should a class code 007 and a count of seven pupils use the same type? Explain.",
+      "Keep the code as text so the leading zeros survive. Store the pupil count as an integer so it can be added to other counts."
+    ],
+    [
+      "Programming",
+      "Input, process and output",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "A program takes input, performs a calculation or decision and produces output. A useful design names all three clearly.",
+      "A program receives a rectangle’s width of 4 m and length of 9 m. What process gives its area, and what should the screen show?",
+      "Multiply width by length. The output should show 36 m², including the area unit."
+    ],
+    [
+      "Programming",
+      "Selection and boundary values",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "Selection chooses a path according to a condition. A small difference between “more than” and “at least” changes what happens at the boundary.",
+      "The school bus seats 20. A program says “Full” only above 20. What goes wrong at 20, and what rule fixes it?",
+      "At 20 passengers the bus is full but the message is missing. Change the test to “at least 20”."
+    ],
+    [
+      "Programming",
+      "Loops and tracing",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "A count-controlled loop repeats a fixed number of times. A condition-controlled loop continues while a rule holds. Trace each repetition to predict the final result.",
+      "Start with a score of 1 and double it three times. What values appear after each turn?",
+      "2, 4, 8. Each turn uses the previous value, so the final score is 8."
+    ],
+    [
+      "Programming",
+      "Blocks and text-based code",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "The same algorithm can be expressed in different languages. A block that sets a value has a similar job to a Python assignment. In Python, print sends a result to the screen.",
+      "Translate “set laps to 3, add 2 to laps, display laps” into three Python statements.",
+      "One answer is laps = 3, then laps = laps + 2, then print(laps). Each statement goes on its own line. The output is 5."
+    ],
+    [
+      "Programming",
+      "Lists, positions and tables",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "A list stores items in sequence. Python counts list positions from zero. A table groups related values in rows and columns.",
+      "The Python list scores contains [8, 4, 9, 6]. Which value is scores[2]? What would scores[0] return?",
+      "scores[2] gives 9, the third value. scores[0] gives 8, the first value."
+    ],
+    [
+      "Programming",
+      "Procedures and functions",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "A procedure packages reusable instructions. A function can take inputs called arguments and return a result. Its definition gives names, called parameters, to the inputs it expects.",
+      "A function called double returns twice its input. What does double(3) + double(5) give? Why reuse a function?",
+      "6 + 10 = 16. Reusing a function avoids writing the same instructions twice and makes changes easier."
+    ],
+    [
+      "Programming",
+      "Debugging and test cases",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "Debugging means finding and fixing errors. A test case includes an input and an expected result. Try typical values and boundaries to reveal a rule that only sometimes fails.",
+      "A perimeter program returns length × width. A rectangle measures 5 cm by 3 cm. Give the expected result and fix the rule.",
+      "The perimeter should be 16 cm. The program calculated the area instead. Use 2 × (length + width)."
+    ],
+    [
+      "Data and spreadsheets",
+      "Records, fields and keys",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "A database table stores one record per row. Fields describe features of that record. A unique key distinguishes records even when two entries have the same name.",
+      "A library owns two identical copies of one book. Would the title or a separate copy number work better as the key?",
+      "A unique copy number. Both books have the same title, so a title alone cannot identify which copy is on loan."
+    ],
+    [
+      "Data and spreadsheets",
+      "Validation and checking accuracy",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "Validation checks whether a value follows a rule. Verification checks whether the value matches its source. An entry may pass a range check and still be wrong.",
+      "The allowed marks are 0 to 30. Someone enters 21 instead of 12. Which check could catch this?",
+      "Compare the entry with the original mark. A range check accepts 21 because it is between 0 and 30."
+    ],
+    [
+      "Data and spreadsheets",
+      "Sorting and filtering data",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "Sorting changes the order of records. Filtering shows only records meeting a condition. All fields in one record must stay together.",
+      "Rays scored 7, Owls 11 and Turtles 9. Filter scores of at least 9, then sort from highest to lowest. What remains?",
+      "Owls 11, then Turtles 9. Turtles qualify because the condition includes 9."
+    ],
+    [
+      "Data and spreadsheets",
+      "Cell references and formulas",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "A spreadsheet cell address combines a column letter with a row number. Formulas use cell addresses so their results update when values change.",
+      "B2 contains 5 and C2 contains 4. Which formula in D2 multiplies them? What happens if B2 changes to 7?",
+      "Use =B2*C2. The result changes from 20 to 28 when B2 changes."
+    ],
+    [
+      "Data and spreadsheets",
+      "Functions and ranges",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "Spreadsheet functions act on a range. SUM adds values, AVERAGE finds the mean and MAX returns the largest. The colon in a range joins the first and last addresses.",
+      "Cells B2, B3 and B4 contain 10, 4 and 7. What do SUM(B2:B4) and AVERAGE(B2:B4) produce?",
+      "The sum is 21 and the average is 7. The range includes B3, so divide the total by three."
+    ],
+    [
+      "Data and spreadsheets",
+      "Copying formulas and fixed cells",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "When you copy a spreadsheet formula down, relative row numbers move with it. Dollar signs can keep a reference fixed. For example, $E$1 always points to the same cell.",
+      "The formula in C2 is =B2*$E$1. What should appear in C3 after copying it down one row?",
+      "The new formula is =B3*$E$1. B2 moves down one row while the fixed reference stays at E1."
+    ],
+    [
+      "Data and spreadsheets",
+      "Charts and what-if models",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "A bar chart compares categories. A line graph can show change over time. A spreadsheet model lets you change an input to see how a prediction changes.",
+      "A model predicts 6 visitors per hour for 4 hours. If the rate rises to 8, by how many does the total rise? How could you compare the totals?",
+      "The total rises from 24 to 32, an increase of 8. Two labelled bars would compare the scenarios clearly."
+    ],
+    [
+      "Computer systems and representation",
+      "Hardware and software",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "Hardware includes physical components. Software gives instructions. A processor executes instructions, working memory holds data in use, and storage keeps saved files when the power is off.",
+      "Which stores an essay after you save it and shut down, RAM or the storage drive? Is a writing app hardware or software?",
+      "The storage drive keeps the saved essay. The writing app is software. Ordinary RAM loses its contents when power is removed."
+    ],
+    [
+      "Computer systems and representation",
+      "How a processor runs instructions",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "A processor repeatedly fetches a stored instruction, decodes its meaning and executes it. An instruction might add values or move data.",
+      "Put these actions in order. Carry out the addition, read the instruction from memory, work out what the instruction means.",
+      "Read it, work out its meaning, then carry out the addition. This is the fetch, decode and execute cycle."
+    ],
+    [
+      "Computer systems and representation",
+      "Binary numbers and addition",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "A bit can be 0 or 1. The four rightmost place values in binary are 8, 4, 2 and 1 from left to right. Adding 1 and 1 gives binary 10.",
+      "Convert 0101 to decimal, then add 0001 and give the answer in binary.",
+      "0101 represents 4 + 1 = 5. Adding one gives 6, written 0110. A carry moves into the twos column."
+    ],
+    [
+      "Computer systems and representation",
+      "Text, images and sound as data",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "A character code represents text with numbers. A bitmap stores a colour value per pixel. Digital audio records a series of sample values. Computers can represent all these numbers in bits.",
+      "A black-and-white icon has 8 rows of 8 pixels and uses one bit per pixel. Ignoring file details, how much space is needed?",
+      "8 × 8 = 64 pixels. This requires 64 bits, or 8 bytes since there are 8 bits per byte."
+    ],
+    [
+      "Networks and communication",
+      "Networks and connected devices",
+      "start",
+      "C,D",
+      "ccomp,dict",
+      "A network links devices so they can exchange data or share resources. A wireless access point connects devices using radio. A router passes data between networks.",
+      "The internet connection fails but the local school network still works. Could the classroom computers still use a local network printer?",
+      "Yes, if the computers and printer can communicate locally and the printer does not require an online service."
+    ],
+    [
+      "Networks and communication",
+      "Packets and protocols",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "Protocols are shared rules for communication. Data can travel in small units called packets. Numbering the pieces helps the receiving system put them in the right order.",
+      "A message arrives in the order 3, 1, 2. Piece 1 says “We”, piece 2 says “love” and piece 3 says “maps”. Rebuild it.",
+      "“We love maps.” The numbers describe the intended order even if the pieces arrived in a different sequence."
+    ],
+    [
+      "Networks and communication",
+      "Internet, web and cloud services",
+      "build",
+      "C,D",
+      "ccomp,dict",
+      "The internet connects networks. The web is one service that uses it. A browser requests pages from web servers. Cloud storage keeps files on remote systems.",
+      "A team saves one picture on a tablet and another only in online storage. Which is available with no connection and no cached copies?",
+      "The local picture. The online copy must be retrieved over a connection unless an offline copy already exists."
+    ],
+    [
+      "Creative digital work",
+      "Files, folders and versions",
+      "start",
+      "C,D",
+      "cdig,dict",
+      "Clear names and folders help a team find the right file. A version number distinguishes drafts. A separate copy can protect work if the original is lost.",
+      "Two files are called final and finalnew. Suggest clearer names for successive drafts of a reef report.",
+      "For example, Reef_report_v01 and Reef_report_v02. A consistent project name groups them and the numbers show the order."
+    ],
+    [
+      "Creative digital work",
+      "Documents, slides and accessibility",
+      "start",
+      "C,D",
+      "cdig,dict",
+      "Reports can carry detail. Slides support a talk with short points and clear visuals. Headings, readable contrast and text descriptions help more people use a document.",
+      "A slide for younger pupils has a 200-word paragraph and a diagram with no labels. Suggest two changes.",
+      "Keep a short main point and move detail to speaker notes. Label the diagram and add a short text description explaining what it shows."
+    ],
+    [
+      "Creative digital work",
+      "Combining tools and crediting work",
+      "start",
+      "C,D",
+      "cdig,dict",
+      "A project can combine data analysis, graphics and writing. Before reusing an image, check its permitted uses and how to credit its creator.",
+      "Plan a weather display using a spreadsheet, a presentation app and a photo provided for school use with credit.",
+      "Chart the readings in the spreadsheet. Put the chart on a slide with a caption. Include the photo and credit its creator as requested."
+    ],
+    [
+      "Creative digital work",
+      "Collaboration and access",
+      "start",
+      "C,D",
+      "cdig,dict",
+      "Shared documents let people work together. A reader can view content, a commenter can suggest changes and an editor can change the original.",
+      "Three classmates will write a report. A fourth will suggest improvements without changing the text. Which role suits the fourth classmate?",
+      "Commenter. This allows feedback while the writers decide which edits to make."
+    ],
+    [
+      "Digital citizenship",
+      "Privacy and reporting concerns",
+      "start",
+      "C,D",
+      "cdig,dict",
+      "Names, badges, location details and pictures can reveal personal information. A troubling request can be reported with help from a trusted adult.",
+      "An unknown account asks for a class photo and a school address. What would you do?",
+      "Do not reply or send the details. Tell a trusted adult and get their help to report and block the account."
+    ],
+    [
+      "Digital citizenship",
+      "Wellbeing and online relationships",
+      "start",
+      "C",
+      "cdig",
+      "A viewer may feel close to an online presenter who has never met them. This one-sided connection is called a parasocial relationship. Taking breaks and muting alerts can help people manage attention.",
+      "A presenter calls all followers “best friends”. Does that mean the presenter knows an individual viewer? Give one healthy boundary.",
+      "No. A public greeting does not establish a personal friendship. Keep personal details private or mute notifications during study time."
+    ],
+    [
+      "Digital citizenship",
+      "Reliable information and bias",
+      "start",
+      "C,D",
+      "cdig,dict",
+      "Check who produced a claim, when it was made and what evidence supports it. People may select facts that favour their own interests.",
+      "An advert says a game doubles everyone’s maths score. It quotes one successful player. What evidence would you want?",
+      "Look for independent results from many pupils, including a comparison group and comparable tests. One chosen player cannot represent everyone."
+    ],
+    [
+      "Digital citizenship",
+      "AI, authorship and judgement",
+      "build",
+      "C",
+      "cdig",
+      "An AI tool can generate convincing language while getting facts wrong or reflecting bias. The pupil is responsible for checking claims, following class rules and explaining their own conclusions.",
+      "A permitted AI tool says a class mean is 9. The three scores are 5, 7 and 9. What should your own report say?",
+      "The mean is 7 because 21 ÷ 3 = 7. Explain that calculation, correct the claim and acknowledge the tool as the teacher requires."
+    ],
+    [
+      "Digital citizenship",
+      "Technology in the community",
+      "choice",
+      "C",
+      "cdig,ccomp",
+      "Digital systems can make services more accessible for some users and harder to reach for others. Designers compare benefits, costs and the needs of different people.",
+      "A museum replaces every printed guide with a phone app. Give one benefit, one possible barrier and a design change.",
+      "The app could offer several languages. Visitors without a suitable phone might be excluded. Keep printed guides or offer a shared display as well."
+    ]
+  ],
+  "firstMoves": {
+    "Decomposition and patterns": [
+      "Which job happens for every quiz question?",
+      "Collecting a response",
+      "Showing the final total",
+      "List what happens once, then what happens for each question."
+    ],
+    "Abstraction and modelling": [
+      "At the same distance, does a faster walking speed reduce the journey time?",
+      "Yes",
+      "No",
+      "An input belongs in the model when it helps predict the answer."
+    ],
+    "Algorithms and flowcharts": [
+      "Can the flowchart branch on a yes or no question?",
+      "Yes",
+      "No",
+      "Ask whether a seat is available. Draw one path for each possible answer."
+    ],
+    "Searching for an item": [
+      "Is the target higher or lower than 15?",
+      "Higher",
+      "Lower",
+      "In a sorted list you can rule out one half after comparing the middle value."
+    ],
+    "Sorting and comparing methods": [
+      "In ascending order, what happens to the first pair 4, 2?",
+      "Swap them",
+      "Keep them",
+      "The next comparison uses 4 and 3. Keep moving one position at a time."
+    ],
+    "Variables and data types": [
+      "Would a number field normally preserve the leading zeros in 007?",
+      "No",
+      "Yes",
+      "Codes can be text. A count needs to work in calculations."
+    ],
+    "Input, process and output": [
+      "Which unit fits a rectangle’s area?",
+      "Square metres",
+      "Metres",
+      "The inputs are side lengths. Choose the operation that combines them into an area."
+    ],
+    "Selection and boundary values": [
+      "With 20 passengers on a 20-seat bus, how many seats are free?",
+      "0",
+      "1",
+      "Test the exact boundary as well as values just above and below it."
+    ],
+    "Loops and tracing": [
+      "What does doubling do each time?",
+      "Multiplies by 2",
+      "Adds 2",
+      "Use the result of one step as the starting value for the next."
+    ],
+    "Debugging and test cases": [
+      "Which quantity measures the distance around a rectangle?",
+      "Perimeter",
+      "Area",
+      "Trace all four sides and check that your answer uses length units."
+    ],
+    "Records, fields and keys": [
+      "Can a key identify two different records unambiguously if both have the same key value?",
+      "No",
+      "Yes",
+      "A key needs to distinguish even two copies of the same book."
+    ],
+    "Validation and checking accuracy": [
+      "Is 21 within the allowed range?",
+      "Yes",
+      "No",
+      "A valid number can still be copied incorrectly. Compare it with the original."
+    ],
+    "Sorting and filtering data": [
+      "Does “at least 9” include 9?",
+      "Yes",
+      "No",
+      "Keep the boundary value when filtering. Sort the remaining records."
+    ],
+    "Cell references and formulas": [
+      "Which spreadsheet operator multiplies values?",
+      "*",
+      "+",
+      "Put the operator between the two cell references and start with an equals sign."
+    ],
+    "Hardware and software": [
+      "Does ordinary RAM keep an unsaved document when power is removed?",
+      "No",
+      "Yes",
+      "Think about which storage holds saved files across restarts."
+    ],
+    "Privacy and reporting concerns": [
+      "Should a pupil give an unfamiliar account personal information?",
+      "No",
+      "Yes",
+      "Pause before sharing. Think about who can help with an unexpected request."
+    ],
+    "Functions and ranges": [
+      "How many cells does B2 to B4 include?",
+      "Three",
+      "Two",
+      "Count both ends of the range. Use that count when calculating the average."
+    ],
+    "Charts and what-if models": [
+      "Which quantity stays fixed across both predictions?",
+      "Hours",
+      "Visitors per hour",
+      "Use the same number of hours in each calculation before comparing the totals."
+    ],
+    "Networks and connected devices": [
+      "Can two devices communicate within one local network?",
+      "Yes",
+      "No",
+      "Distinguish a local connection from access to an outside service."
+    ],
+    "Files, folders and versions": [
+      "Which file name shows a version more clearly?",
+      "Reef_draft_02",
+      "New",
+      "Include both the subject and an ordered version number."
+    ],
+    "Documents, slides and accessibility": [
+      "What helps readers understand an unfamiliar diagram?",
+      "Short labels",
+      "More decoration",
+      "Choose changes that make important information easy to find."
+    ],
+    "Combining tools and crediting work": [
+      "Which tool is best for organising a table of rainfall figures?",
+      "Spreadsheet",
+      "Photo viewer",
+      "Decide how to turn the table into a clear display and where to credit the picture."
+    ],
+    "Collaboration and access": [
+      "Can a reviewer suggest a change without rewriting the text?",
+      "Yes",
+      "No",
+      "Look for a role that allows comments while keeping the original text intact."
+    ],
+    "Wellbeing and online relationships": [
+      "Does following a public page prove a private friendship?",
+      "No",
+      "Yes",
+      "Public messages can reach thousands of people. Keep personal details private."
+    ],
+    "Reliable information and bias": [
+      "Can one success establish that a game works equally well for everyone?",
+      "No",
+      "Yes",
+      "Ask who else was tested and how their scores changed."
+    ]
+  }
+}

@@ -1,0 +1,993 @@
+{
+ "sources": {
+  "cam": {
+   "label": "Cambridge International • Lower Secondary Mathematics 0862",
+   "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/mathematics/"
+  },
+  "eng": {
+   "label": "DfE • Mathematics in England, Key Stage 3",
+   "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study#key-stage-3"
+  },
+  "guide": {
+   "label": "Hodder Education • Lower Secondary Mathematics revision guide, contents for Stages 7–9",
+   "url": "https://media.hachettelearning.com/media/medialibraries/hodder/samples/mathematics/11-14/cambridge-checkpoint-lower-secondary-mathematics/mathematics-revision-guide-secondary-1-sample-pages-9781398342866.pdf"
+  }
+ },
+ "scope": "Cambridge Mathematics 0862 provides the broad strands and the emphasis on reasoning. The English KS3 programme supplies detailed content, cross-checked against the published contents of a Stages 7–9 revision guide. The starting priorities are our teaching choices, not a Cambridge year-by-year sequence.",
+ "topics": [
+  [
+   "Mathematical reasoning",
+   "Test a claim with a counterexample",
+   "start",
+   "C,D",
+   "cam,eng",
+   "One example that breaks an “always” claim disproves it. Checking several examples that work does not prove it.",
+   "Amal says every multiple of 3 is odd. Give a counterexample.",
+   "6 works. It equals 3 × 2 and is even. Any even multiple of 3 also works."
+  ],
+  [
+   "Mathematical reasoning",
+   "Model a practical problem",
+   "start",
+   "C,D",
+   "cam,eng",
+   "Choose what to count and check that your answer works in the real situation. A spare seat is possible but a fraction of a minibus is not.",
+   "A trip has 62 passengers. Each minibus seats 12 passengers. What is the fewest minibuses needed?",
+   "Six. Five seat just 60, leaving two passengers who need another bus."
+  ],
+  [
+   "Mathematical reasoning",
+   "Justify a pattern with algebra",
+   "build",
+   "C,D",
+   "cam,eng",
+   "An even integer has the form 2n. An odd integer has the form 2n + 1, where n is an integer.",
+   "Prove that the sum of two odd integers is always even.",
+   "Write the numbers as 2a + 1 and 2b + 1. Their sum is 2(a + b + 1), a multiple of 2."
+  ],
+  [
+   "Number and calculation",
+   "Decimal place value and powers of ten",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Moving a digit one place left in a place-value chart multiplies its value by ten. A zero can hold an empty place.",
+   "What is the value of the 7 in 5.072? What is its value after multiplying the whole number by 100?",
+   "It is 0.07. The new number is 507.2 and the 7 now represents seven units."
+  ],
+  [
+   "Number and calculation",
+   "Order signed numbers on a line",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Numbers increase to the right. For negative numbers, the one further from zero lies further left.",
+   "Put −0.6, 0.05, −0.55 and 0 in ascending order.",
+   "−0.6, −0.55, 0, 0.05. Writing −0.6 as −0.60 helps compare the hundredths."
+  ],
+  [
+   "Number and calculation",
+   "Arithmetic with negative numbers",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Subtracting a negative number adds its positive opposite. A product or quotient of two negative numbers is positive.",
+   "Calculate (−15 − (−3)) ÷ (−4).",
+   "3. The brackets give −15 + 3 = −12, then −12 ÷ (−4) = 3."
+  ],
+  [
+   "Number and calculation",
+   "Written methods for decimals",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Line up place values to add or subtract. For division, scaling both numbers by the same non-zero factor keeps the answer unchanged.",
+   "How many 0.35 m lengths can be cut from 4.2 m of ribbon with no waste? Check your answer.",
+   "12 lengths. In centimetres, 420 ÷ 35 = 12. Multiplying 12 by 0.35 gives 4.2 m."
+  ],
+  [
+   "Number and calculation",
+   "Order of operations and inverses",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Work inside brackets first, then powers and roots. Do multiplication and division from left to right, then addition and subtraction from left to right.",
+   "Work out 24 ÷ 3 × 2 − (5 − 2)².",
+   "7. The square is 9 and the first part is 8 × 2 = 16, so 16 − 9 = 7."
+  ],
+  [
+   "Number and calculation",
+   "Factors, multiples and prime factorisation",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Prime numbers have exactly two positive factors. Break a whole number greater than 1 into primes until every factor is prime.",
+   "Write 84 as a product of primes. Is 7 a factor of 84?",
+   "84 = 2² × 3 × 7. Yes, multiplying 7 by 12 makes 84."
+  ],
+  [
+   "Number and calculation",
+   "Highest common factor and lowest common multiple",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "The highest common factor gives the largest shared grouping size. The lowest common multiple gives the first positive total reached by both counting patterns.",
+   "Use 12 and 18. What is their HCF? Two lamps flash together now, then every 12 and 18 seconds. When do they next flash together?",
+   "The HCF is 6. The LCM is 36, so the next shared flash comes after 36 seconds."
+  ],
+  [
+   "Number and calculation",
+   "Powers, square roots and cube roots",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A power repeats a factor. A square root or cube root reverses a square or cube. The symbol √ gives the non-negative square root.",
+   "A square has area 81 cm². A cube has volume 64 cm³. What are their side lengths?",
+   "9 cm for the square because 9² = 81. The cube has edges of 4 cm because 4³ = 64."
+  ],
+  [
+   "Number and calculation",
+   "Rounding and estimating",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Decimal places count digits after the point. Significant figures start at the first non-zero digit. Use rounded values to check whether a calculation seems reasonable.",
+   "Round 0.04672 to two significant figures, then to two decimal places.",
+   "0.047 to two significant figures. To two decimal places it is 0.05. The two instructions count from different starting points."
+  ],
+  [
+   "Number and calculation",
+   "Index laws and negative powers",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "When multiplying powers of the same base, add their indices. For a non-zero base, the zero power equals 1 and a negative power means a reciprocal.",
+   "Simplify 2³ × 2⁻⁵ and write the result as a fraction.",
+   "2⁻² = 1/2² = 1/4 because 3 + (−5) = −2."
+  ],
+  [
+   "Number and calculation",
+   "Standard form",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "Write a positive number as a factor from 1 up to but excluding 10 multiplied by an integer power of ten. A negative power makes the factor smaller.",
+   "Write 0.00056 in standard form. Which is larger, this number or 6 × 10⁻⁵?",
+   "5.6 × 10⁻⁴ is larger. The other number is only 0.00006."
+  ],
+  [
+   "Number and calculation",
+   "Exact numbers and the infinite number line",
+   "build",
+   "D",
+   "eng",
+   "A rational number is a ratio of integers with a non-zero denominator. Between any two different rational numbers lies another, their mean. Some roots cannot be written as fractions of integers.",
+   "Give a rational number between 1.4 and 1.5. Is √2 exactly 1.41?",
+   "1.45 is one option. No, 1.41² = 1.9881, so 1.41 is only an approximation to √2."
+  ],
+  [
+   "Number and calculation",
+   "Rounding intervals and error bounds",
+   "build",
+   "D",
+   "eng",
+   "For positive values rounded to the nearest unit with halves rounded up, the interval starts half a unit below the displayed value and stops just before half a unit above it.",
+   "A length is 4.7 m to the nearest tenth of a metre. Give the interval for the true length x.",
+   "4.65 ≤ x < 4.75 in metres. At exactly 4.75 m the result rounds to 4.8 m."
+  ],
+  [
+   "Fractions and percentages",
+   "Equivalent fractions and mixed numbers",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Multiply or divide both parts of a fraction by the same non-zero number to keep its value. A fraction greater than one can also be written as a mixed number.",
+   "Simplify 21/12 and write it as a mixed number.",
+   "21/12 = 7/4 = 1¾. Divide top and bottom by 3, then split 7 quarters into 4 quarters and 3 quarters."
+  ],
+  [
+   "Fractions and percentages",
+   "Add and subtract fractions",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "First make the pieces the same size by using a common denominator. Then combine the numerators.",
+   "A walker covers 1½ km before a break and 2/3 km afterwards. How far is that altogether?",
+   "2⅙ km. The distances are 9/6 km and 4/6 km, giving 13/6 km."
+  ],
+  [
+   "Fractions and percentages",
+   "Multiply and divide fractions",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "To find a fraction of an amount, multiply. Dividing by a non-zero fraction is the same as multiplying by its reciprocal.",
+   "A jug is 3/4 full. Its capacity is 2 litres. How many 1/8 litre cups can it fill?",
+   "12 cups. The jug holds 3/4 × 2 = 3/2 litres, so 3/2 ÷ 1/8 = 12."
+  ],
+  [
+   "Fractions and percentages",
+   "Fractions, decimals and percentages",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A percentage counts parts per hundred. Divide the numerator by the denominator for a decimal, then multiply by 100 to express it as a percentage.",
+   "Six of sixteen designs were chosen. Write this as a simplified fraction, a decimal and a percentage.",
+   "6/16 = 3/8 = 0.375 = 37.5%."
+  ],
+  [
+   "Fractions and percentages",
+   "Find a percentage of an amount",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A percentage acts like a multiplier. Values above 100% describe more than the original amount.",
+   "A club now has 125% of its original 48 members. How many members does it have now?",
+   "60. A quarter of 48 is 12, so 125% gives 48 + 12."
+  ],
+  [
+   "Fractions and percentages",
+   "Percentage change and original values",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "A 20% decrease keeps 80% of the original value. To reverse that change, divide the new amount by 0.8.",
+   "A bag costs 16 rials after a 20% discount. Find the price before the sale.",
+   "20 rials. The original amount multiplied by 0.8 gives 16, so divide 16 by 0.8."
+  ],
+  [
+   "Fractions and percentages",
+   "Simple interest",
+   "build",
+   "D",
+   "eng",
+   "For simple interest, each year’s interest is calculated on the original sum. It stays the same each year at a fixed rate.",
+   "In a maths example, 150 rials earn 4% simple interest per year. What is the total after 3 years?",
+   "168 rials. Each year adds 0.04 × 150 = 6 rials. Three years add 18."
+  ],
+  [
+   "Ratio and rates",
+   "Simplify ratios and share a total",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A ratio compares amounts in matching units. Add the parts before dividing a shared total.",
+   "A team splits 42 markers in the ratio 4 to 10. How many go to each group?",
+   "12 and 30. The ratio simplifies to 2 to 5. Seven equal parts of 6 give the two shares."
+  ],
+  [
+   "Ratio and rates",
+   "Scale factors and maps",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A map scale compares a drawn length with its real length in the same units. Multiply by the scale factor before changing units.",
+   "A route is 7 cm on a map where 1 cm represents 50,000 cm. How long is it in kilometres?",
+   "3.5 km. The route measures 350,000 cm, which is 3,500 m."
+  ],
+  [
+   "Ratio and rates",
+   "Direct proportion and unit pricing",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "In direct proportion, multiplying one quantity by a factor multiplies the other by that same factor. Find the cost of one item first.",
+   "At a constant price, 6 notebooks cost 4.5 rials. How much do 10 cost?",
+   "7.5 rials. One costs 4.5 ÷ 6 = 0.75 rials."
+  ],
+  [
+   "Ratio and rates",
+   "Inverse proportion",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "Two positive quantities are inversely proportional if their product stays fixed. Doubling one then halves the other.",
+   "Four identical printers finish a shared job in 15 minutes. How long would six take if the work divides evenly and each keeps a constant rate?",
+   "10 minutes. The job takes 4 × 15 = 60 printer-minutes. Divide by 6."
+  ],
+  [
+   "Ratio and rates",
+   "Convert units of length, area and volume",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A length conversion factor is squared for area and cubed for volume. One metre is 100 cm, so one square metre contains 10,000 cm².",
+   "A floor tile measures 50 cm by 50 cm. How many cover 1 m² without gaps?",
+   "Four. Each covers 2,500 cm². Two rows of two tiles form a square metre."
+  ],
+  [
+   "Ratio and rates",
+   "Compound units, speed and density",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "A rate compares quantities with different units. Speed is distance divided by time. Density is mass divided by volume.",
+   "A boat travels 12 km in 40 minutes at steady speed. What is its speed in km/h?",
+   "18 km/h. Forty minutes is 2/3 of an hour. Dividing 12 by 2/3 gives 18."
+  ],
+  [
+   "Algebra",
+   "Expressions, coefficients and substitution",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "In 2x the 2 multiplies x. The expression x² means x multiplied by itself. Substitution replaces each letter with its value.",
+   "For x = 5, find 2x and x². Which is greater and by how much?",
+   "2x = 10 and x² = 25. The square is greater by 15."
+  ],
+  [
+   "Algebra",
+   "Collect like terms",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Terms with the same variables raised to the same powers can be combined. Keep different types of term separate.",
+   "Simplify 4p + 3q − p + 2q + 6.",
+   "3p + 5q + 6. Combine the p terms, then the q terms. The constant stays separate."
+  ],
+  [
+   "Algebra",
+   "Expand and factorise",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Multiplying each term inside a bracket expands it. Taking a common factor out of a sum reverses this step.",
+   "Expand 4(2x + 3). Then factorise 8x + 20 using its largest common integer factor.",
+   "8x + 12 for the first expression. The second is 4(2x + 5) because both terms divide by 4."
+  ],
+  [
+   "Algebra",
+   "Solve a linear equation",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Keep an equation balanced by applying the same operation to each side. Check the solution in the original equation.",
+   "Two equal boxes and 5 extra counters make 17. Solve 2x + 5 = 17.",
+   "Each box contains 6. Subtracting 5 gives 2x = 12. Dividing by 2 gives x = 6."
+  ],
+  [
+   "Algebra",
+   "Equations with unknowns on both sides",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "Move like terms together by adding or subtracting the same expression on each side. Expand brackets before collecting terms.",
+   "Solve 3(x + 2) = x + 16.",
+   "x = 5. Expand to get 3x + 6 = x + 16. Subtract x and 6 from both sides to get 2x = 10."
+  ],
+  [
+   "Algebra",
+   "Rearrange a formula",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "Make a variable the subject by undoing the other operations around it. The new formula must work for the same values.",
+   "A rectangle has perimeter P = 2(l + w). Express w in terms of P and l.",
+   "w = P/2 − l. Divide both sides by 2 and then subtract the length."
+  ],
+  [
+   "Algebra",
+   "Inequalities on a number line",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "An inequality can describe many answers. A filled endpoint includes that value, while an open endpoint leaves it out.",
+   "Find the positive integers satisfying 3x + 1 ≤ 13.",
+   "1, 2, 3 and 4. Subtract 1 and divide by 3 to give x ≤ 4, including the endpoint."
+  ],
+  [
+   "Algebra",
+   "Expand a pair of brackets",
+   "build",
+   "D",
+   "eng",
+   "Every term in the first bracket multiplies every term in the second. A rectangle split into four parts can show the four products.",
+   "Expand (x + 3)(x + 5).",
+   "x² + 8x + 15. Combine the middle terms 5x and 3x."
+  ],
+  [
+   "Sequences and graphs",
+   "Four quadrants and midpoints",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "An ordered pair gives horizontal position first and vertical position second. Average the two x values and the two y values to find the midpoint.",
+   "Find the midpoint of A(−4, 5) and B(2, −1).",
+   "(−1, 2). The x average is (−4 + 2) ÷ 2 and the y average is (5 − 1) ÷ 2."
+  ],
+  [
+   "Sequences and graphs",
+   "Horizontal and vertical lines",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Every point on a horizontal line has the same y value. A vertical line keeps x constant.",
+   "A boat is at (−3, 4). Give the equations of the horizontal and vertical lines through it.",
+   "The horizontal line is y = 4. The vertical line is x = −3."
+  ],
+  [
+   "Sequences and graphs",
+   "Arithmetic sequences and nth terms",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A sequence with a constant difference changes by the same amount each step. Multiply the position by the difference, then adjust to match the first term.",
+   "Find the nth term of 5, 8, 11, 14, … starting at position 1. Give the tenth term.",
+   "3n + 2. The difference is 3, and 3 × 1 needs another 2 to reach 5. The tenth term is 32."
+  ],
+  [
+   "Sequences and graphs",
+   "Geometric sequences",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "In a geometric sequence, each term is the previous term multiplied by a fixed number. That multiplier may be a fraction.",
+   "Find the missing term and the next term in 80, 40, __, 10, … if the same multiplier is used each time.",
+   "20 and 5. Each term is half of the previous term."
+  ],
+  [
+   "Sequences and graphs",
+   "Linear functions and gradient",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "On a graph of y = mx + c, the gradient m tells you the change in y for a one-unit increase in x. The line crosses the y-axis at c.",
+   "A straight line passes through (0, 3) and (4, 11). Find its equation and the value of y when x = 7.",
+   "y = 2x + 3. The gradient is (11 − 3) ÷ 4 = 2, so y = 17 at x = 7."
+  ],
+  [
+   "Sequences and graphs",
+   "Simultaneous equations on a graph",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "Where two graphs intersect, one coordinate pair satisfies both equations. Read both values and check them.",
+   "Two lines have equations y = x + 1 and y = 7 − x. Which is their intersection, (2, 3) or (3, 4)?",
+   "(3, 4). At x = 3 both rules give 4. At x = 2 the second rule gives 5."
+  ],
+  [
+   "Sequences and graphs",
+   "Quadratic and other curved graphs",
+   "build",
+   "D",
+   "eng",
+   "A quadratic graph can give two inputs for the same output. In y = x², opposite inputs have the same square. A reciprocal graph such as y = 1/x behaves differently.",
+   "For y = x² − 1, which two x values give y = 8?",
+   "3 and −3. Both have square 9, so subtracting 1 gives 8."
+  ],
+  [
+   "Sequences and graphs",
+   "Interpret a journey graph",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "On a distance-travelled graph, time increases along the horizontal axis. A flat section means no extra distance has been travelled. A steeper rise means greater speed at the same scale.",
+   "A route graph joins (0, 0), (2, 6), (3, 6) and (5, 10). Units are hours and kilometres. When did the walker stop?",
+   "Between hours 2 and 3. The distance stays at 6 km for one hour."
+  ],
+  [
+   "Geometry and measure",
+   "Perimeter and compound area",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Perimeter measures the distance around the outside. For area, split a shape into rectangles or remove a smaller rectangle from a larger one.",
+   "Cut a 2 m by 3 m rectangle from one corner of an 8 m by 5 m rectangle. Find the remaining area and the new perimeter.",
+   "34 m² and 26 m. The area loses 6 m². The two new inner edges replace equal outer lengths, so the perimeter stays the same."
+  ],
+  [
+   "Geometry and measure",
+   "Triangles and parallelograms",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A parallelogram has area base × perpendicular height. A diagonal splits it into two triangles of equal area.",
+   "A parallelogram has base 9 cm, sloping side 6 cm and perpendicular height 4 cm. Find its area and the area of one triangle formed by a diagonal.",
+   "36 cm² and 18 cm². The perpendicular height is 4 cm, so the whole area is 9 × 4."
+  ],
+  [
+   "Geometry and measure",
+   "Area of a trapezium",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "The area of a trapezium is the mean of its two parallel side lengths multiplied by the perpendicular distance between them.",
+   "The parallel sides of a sail panel measure 4 m and 8 m. The perpendicular distance between them is 3 m. Find the area.",
+   "18 m². The mean length is (4 + 8) ÷ 2 = 6 m. Multiply by 3 m."
+  ],
+  [
+   "Geometry and measure",
+   "Circumference and area of a circle",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "The diameter is twice the radius. Circumference is π times diameter. The area is π times the square of the radius.",
+   "A circular pool has a diameter of 10 m. Give the exact length around it and the area of its surface.",
+   "The circumference is 10π m. The radius is 5 m, so the area is 25π m²."
+  ],
+  [
+   "Geometry and measure",
+   "Properties of three-dimensional shapes",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A prism has matching parallel ends and the same cross-section between them. Faces meet along edges. Edges meet at vertices.",
+   "A triangular prism has two triangular ends and three rectangular faces. Count its vertices and edges.",
+   "Six vertices and nine edges. Each triangle has three corners and three edges. Three more edges join the matching corners."
+  ],
+  [
+   "Geometry and measure",
+   "Nets and surface area",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A net unfolds a solid into flat faces. Add the areas of all the faces to find the surface area.",
+   "A closed cuboid measures 4 cm by 3 cm by 2 cm. How much card covers it exactly, ignoring joins?",
+   "52 cm². There are two faces of each area, so use 2 × (12 + 8 + 6)."
+  ],
+  [
+   "Geometry and measure",
+   "Volume and capacity of prisms and cylinders",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "Multiply the area of the constant cross-section by the perpendicular length. Every 1,000 cm³ holds one litre.",
+   "A cylindrical tank has inside radius 10 cm and height 30 cm. How many litres does it hold, to one decimal place?",
+   "9.4 litres. The volume is π × 10² × 30 = 3,000π cm³, or 3π litres."
+  ],
+  [
+   "Geometry and measure",
+   "Plans and elevations",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "A plan shows the view from above. An elevation shows the view straight from one side. A plan alone may hide the heights.",
+   "Three adjoining stacks in a straight row contain 2, 4 and 1 cubes from left to right. How many squares show in the top view and in the front view?",
+   "Three on top and seven at the front. From above, only the top face of each stack is visible."
+  ],
+  [
+   "Angles and transformations",
+   "Angles at a point and on a line",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Angles on a straight line add to 180°. A full turn is 360°. When two straight lines cross, opposite angles are equal.",
+   "Two lines cross. One angle is 68°. What are the other three?",
+   "68°, 112° and 112°. The opposite angle is equal and each neighbour is 180° − 68°."
+  ],
+  [
+   "Angles and transformations",
+   "Parallel lines and angle pairs",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "When a straight line crosses two parallel lines, corresponding angles are equal and alternate angles are equal. Interior angles on the same side total 180°.",
+   "A straight line crosses two parallel lines. An interior angle is 73°. Find the alternate interior angle and the other interior angle on the same side of the crossing line.",
+   "The alternate angle is 73°. The same-side interior angle is 180° − 73° = 107°."
+  ],
+  [
+   "Angles and transformations",
+   "Triangle and quadrilateral properties",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A triangle’s angles sum to 180°. Drawing a diagonal splits a convex quadrilateral into two triangles, so its angles sum to 360°. Opposite angles of a parallelogram are equal.",
+   "One angle of a parallelogram is 65°. Find its other angles.",
+   "65°, 115° and 115°. The opposite angle is 65°. The remaining equal angles share 230°."
+  ],
+  [
+   "Angles and transformations",
+   "Regular polygons and symmetry",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "The exterior turning angles around a convex polygon total 360°. A regular polygon has equal sides and equal angles. Its smallest positive rotation onto itself equals one exterior turn.",
+   "Find the exterior angle, interior angle and number of lines of symmetry of a regular octagon.",
+   "45°, 135° and eight lines. Divide 360° by 8, then subtract the exterior angle from 180°. Four symmetry lines pass through opposite vertices and four through opposite side midpoints."
+  ],
+  [
+   "Angles and transformations",
+   "Compass constructions and perpendicular distance",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "A perpendicular bisector crosses a segment at its midpoint at 90°. Points on it are equally distant from both ends. The shortest path to a line meets it at a right angle.",
+   "Draw a 6 cm segment AB. Set a compass to 4 cm and draw intersecting arcs above and below AB from both endpoints. What happens when you join the two intersections?",
+   "You construct the perpendicular bisector. It crosses AB at 90°, exactly 3 cm from A and B, because both intersections are equally far from the endpoints."
+  ],
+  [
+   "Angles and transformations",
+   "Translations, reflections and rotations",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A translation slides a shape by the same amount at every point. A reflection flips it in a line. A rotation turns it around a centre. All preserve size.",
+   "Start at (2, 3) each time. Move left 4 units, reflect in the x-axis, and rotate 90° anticlockwise about the origin. Give the three separate results.",
+   "The translation gives (−2, 3), the reflection gives (2, −3) and the rotation gives (−3, 2)."
+  ],
+  [
+   "Angles and transformations",
+   "Congruence, similarity and enlargement",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "Congruent shapes match in size and shape. Similar shapes have matching angles and proportional lengths. If every length doubles, the area becomes four times as large.",
+   "Triangles have sides 3, 4, 5 cm and 6, 8, 10 cm. Are they congruent or similar? What is the ratio of their areas?",
+   "Similar, since every side doubles. They differ in size. The smaller area is one quarter of the larger area."
+  ],
+  [
+   "Angles and transformations",
+   "Pythagoras’ theorem",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "For a right-angled triangle, the square of the longest side equals the sum of the squares of the two shorter sides. The longest side is opposite the right angle.",
+   "A rectangular court measures 9 m by 12 m. How long is its diagonal?",
+   "15 m. The diagonal has length √(9² + 12²) = √225."
+  ],
+  [
+   "Angles and transformations",
+   "Right-angled trigonometry",
+   "build",
+   "D",
+   "eng",
+   "For an acute angle in a right-angled triangle, sine compares opposite side to hypotenuse, cosine compares adjacent side to hypotenuse, and tangent compares opposite side to adjacent side.",
+   "A straight ramp is 8 m long and makes a 30° angle with level ground. How high does it rise? Use sin 30° = 0.5.",
+   "4 m. The ramp is the hypotenuse and the rise is opposite the angle. The rise equals 8 × 0.5."
+  ],
+  [
+   "Statistics and probability",
+   "Collect data and check a sample",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Counts are discrete data. Measurements such as time are continuous. A sample taken from only one group can give a misleading view of everyone.",
+   "To estimate school travel times, a pupil asks only children getting off a bus. Suggest a fairer sample.",
+   "One option is to select pupils at random from the whole school list. This also gives walkers and car passengers a chance to be included."
+  ],
+  [
+   "Statistics and probability",
+   "Frequency tables and grouped data",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "A frequency counts how many values belong in a group. Use groups with no overlap and no gaps.",
+   "Travel times in minutes are 8, 12, 14, 18, 20 and 24. How many fall in each group, under 10, from 10 up to but excluding 20, and 20 or more?",
+   "The counts are 1, 3 and 2. The 20 belongs to the last group, so all six journeys are counted once."
+  ],
+  [
+   "Statistics and probability",
+   "Bar charts, pictograms and pie charts",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Bar heights can compare counts. Pictograms use a key. A pie chart uses part of a 360° circle for each share of the total.",
+   "Out of 30 pupils, 12 choose swimming. Find the angle for swimming in a pie chart and the number of symbols if one swimmer icon represents 3 pupils.",
+   "144° and four symbols. Multiply 12/30 by 360°, then divide 12 by 3 for the pictogram."
+  ],
+  [
+   "Statistics and probability",
+   "Mean, median, mode and range",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "For the mean, divide the total by the count. The median is the middle of ordered data, averaging the central pair if needed. The mode appears most often. Range is largest minus smallest.",
+   "A group reads 2, 3, 3, 5 and 17 pages each. Find the mean, median, mode and range. Why does the mean exceed the median?",
+   "Mean 6, median 3, mode 3 and range 15. The unusually high value of 17 pulls the mean up."
+  ],
+  [
+   "Statistics and probability",
+   "Compare distributions and spot outliers",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "Groups can have the same centre but different spreads. Check unusual values before deciding that one group is more consistent.",
+   "Two teams record practice times in seconds. A has 9, 10, 11 and B has 5, 10, 15. Which team is more consistent and why?",
+   "A has the smaller range, 2 rather than 10 seconds. Both teams have a median of 10 seconds."
+  ],
+  [
+   "Statistics and probability",
+   "Scatter graphs and correlation",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "A scatter graph shows pairs of measurements. An upward pattern suggests positive correlation. A pattern alone does not prove that one variable causes the other.",
+   "Pairs show daily temperature in °C and cold drinks sold. Plot (20, 15), (25, 20), (30, 32) and (35, 39). Describe the pattern and one possible extra influence.",
+   "Sales rise with temperature in these four observations. More visitors on some days could also change sales."
+  ],
+  [
+   "Statistics and probability",
+   "Probability scales and complements",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Probability runs from 0 for impossible to 1 for certain. The probability that an event does not happen is 1 minus the probability it happens.",
+   "A spinner has eight equal sections, three blue, four gold and one green. Find the probability of landing on a colour other than gold.",
+   "4/8 = 1/2. Four sections are gold and the other four are blue or green."
+  ],
+  [
+   "Statistics and probability",
+   "Experimental probability and fairness",
+   "start",
+   "C,D",
+   "cam,eng,guide",
+   "Relative frequency is the number of successes divided by the number of trials. In a short experiment, outcomes may differ from the theoretical probabilities even with a fair coin.",
+   "A coin lands heads 13 times in 20 flips. Estimate the chance of heads from this result. Does this prove the coin is unfair?",
+   "13/20 = 0.65. No, a fair coin can also produce this result by chance. More trials would give better evidence."
+  ],
+  [
+   "Statistics and probability",
+   "Sets and Venn diagrams",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "The intersection contains members shared by two sets. The union includes everyone in either set, counting any shared members only once.",
+   "In a class of 30, 16 play chess, 14 swim and 6 do both. How many do at least one? How many do neither?",
+   "24 do at least one because 16 + 14 − 6 = 24. The other 6 do neither."
+  ],
+  [
+   "Statistics and probability",
+   "Sample spaces for combined events",
+   "build",
+   "C,D",
+   "cam,eng,guide",
+   "List all possible outcomes in an organised way. When each outcome is equally likely, divide the count of favourable outcomes by the total count.",
+   "Two fair coins are flipped independently. Find the probability of exactly one head.",
+   "The equally likely outcomes are HH, HT, TH and TT. Two have exactly one head, giving 2/4 = 1/2."
+  ]
+ ],
+ "firstMoves": {
+  "Test a claim with a counterexample": [
+   "What would prove an “always” claim wrong?",
+   "One exception",
+   "One matching case",
+   "Look for a number that breaks the rule. Try twice the starting number."
+  ],
+  "Model a practical problem": [
+   "Five buses carry 60 people. Can you leave two behind?",
+   "No",
+   "Yes",
+   "Every passenger needs a place. Count another minibus for any passengers left over."
+  ],
+  "Justify a pattern with algebra": [
+   "Which form always gives an odd integer for an integer n?",
+   "2n + 1",
+   "2n",
+   "One more than a multiple of two is odd. Use a different letter for the other number."
+  ],
+  "Decimal place value and powers of ten": [
+   "In 0.36, which digit counts hundredths?",
+   "6",
+   "3",
+   "Read the tenths first and hundredths second. Keep that order when the tenths digit is zero."
+  ],
+  "Order signed numbers on a line": [
+   "Which is farther left on the number line?",
+   "−2",
+   "−1",
+   "Moving left makes the value smaller. Compare the negative decimals using hundredths."
+  ],
+  "Arithmetic with negative numbers": [
+   "Subtracting a negative three is like which move?",
+   "Right by 3",
+   "Left by 3",
+   "Subtracting a negative increases the starting value. Work inside the brackets first."
+  ],
+  "Written methods for decimals": [
+   "Which equivalent calculation uses only whole numbers?",
+   "420 ÷ 35",
+   "42 ÷ 35",
+   "Multiplying both quantities by 100 keeps their ratio unchanged."
+  ],
+  "Order of operations and inverses": [
+   "After the brackets and powers, how do you handle × and ÷?",
+   "Left to right",
+   "Always multiply first",
+   "Multiplication and division have equal priority. Start from the left."
+  ],
+  "Factors, multiples and prime factorisation": [
+   "Is 4 a prime number?",
+   "No",
+   "Yes",
+   "A prime has exactly two positive factors. Keep breaking composite numbers into factors."
+  ],
+  "Highest common factor and lowest common multiple": [
+   "For flashing lamps, are you looking for a common factor or a common multiple?",
+   "Multiple",
+   "Factor",
+   "List the positive times for each lamp and find their first match."
+  ],
+  "Powers, square roots and cube roots": [
+   "A cube has three equal dimensions. Which calculation gives its volume?",
+   "Side × side × side",
+   "Side × side",
+   "Find the length that gives the volume when multiplied by itself three times."
+  ],
+  "Rounding and estimating": [
+   "Which is the first significant digit of 0.04672?",
+   "4",
+   "0",
+   "Start with the first non-zero digit. Decimal places count every digit after the point."
+  ],
+  "Equivalent fractions and mixed numbers": [
+   "Which number divides both 21 and 12?",
+   "3",
+   "4",
+   "The numerator and denominator must be divided by the same number."
+  ],
+  "Add and subtract fractions": [
+   "Which denominator works for halves and thirds?",
+   "6",
+   "5",
+   "Both 2 and 3 divide 6. Rewrite both fractions before adding them."
+  ],
+  "Multiply and divide fractions": [
+   "How many eighths fit into one litre?",
+   "8",
+   "4",
+   "First find how many litres are actually in the jug."
+  ],
+  "Fractions, decimals and percentages": [
+   "What does percent mean?",
+   "Per hundred",
+   "Per ten",
+   "Compare the chosen designs with the total and then scale the fraction."
+  ],
+  "Simplify ratios and share a total": [
+   "For a ratio of 4 to 10, how many parts share the total?",
+   "14",
+   "6",
+   "Add the numbers of parts before sharing out the markers."
+  ],
+  "Scale factors and maps": [
+   "How many centimetres are in one kilometre?",
+   "100,000",
+   "1,000",
+   "A kilometre has 1,000 metres, with 100 centimetres in each."
+  ],
+  "Expressions, coefficients and substitution": [
+   "If x is 3, which expression gives 6?",
+   "2x",
+   "x²",
+   "2x means twice x. The square means x multiplied by itself."
+  ],
+  "Collect like terms": [
+   "Which term can combine with 4p?",
+   "−p",
+   "2q",
+   "Combine terms that have the same letter and power. Keep each sign."
+  ],
+  "Solve a linear equation": [
+   "What undoes adding five?",
+   "Subtracting five",
+   "Dividing by five",
+   "Do the same thing on both sides of the equation."
+  ],
+  "Four quadrants and midpoints": [
+   "How do you find the x-coordinate halfway between two points?",
+   "Average the x-values",
+   "Average the y-values",
+   "Average each coordinate separately, keeping any minus signs."
+  ],
+  "Arithmetic sequences and nth terms": [
+   "What is the common difference in 2, 6, 10, 14?",
+   "4",
+   "2",
+   "Subtract a term from the term after it. Try the same idea on your sequence."
+  ],
+  "Perimeter and compound area": [
+   "What do you do with the area of the piece removed?",
+   "Subtract it",
+   "Add it",
+   "Find the original area and the cut-out area separately. Then trace the new outside edge."
+  ],
+  "Triangles and parallelograms": [
+   "Which height goes in the area formula?",
+   "Perpendicular height",
+   "Sloping side length",
+   "The height meets the base at a right angle."
+  ],
+  "Angles at a point and on a line": [
+   "How much do the angles on a straight line total?",
+   "180°",
+   "90°",
+   "Opposite angles are equal. Neighbouring angles make a straight line."
+  ],
+  "Collect data and check a sample": [
+   "Would only asking bus passengers include walkers?",
+   "No",
+   "Yes",
+   "A sample should give different travellers a chance to be included."
+  ],
+  "Mean, median, mode and range": [
+   "Which measure is sensitive to a very large extra value?",
+   "Mean",
+   "Median",
+   "The mean uses the total. The median uses the middle position once the values are ordered."
+  ],
+  "Probability scales and complements": [
+   "How many outcomes are possible on a spinner with eight labelled sections?",
+   "Eight",
+   "Four",
+   "Count each equal section as a possible outcome before grouping colours."
+  ],
+  "Find a percentage of an amount": [
+   "If the new total is 125% of the original, has it increased or decreased?",
+   "Increased",
+   "Decreased",
+   "Separate the original 100% from the additional 25%."
+  ],
+  "Direct proportion and unit pricing": [
+   "How could you find the price of a single notebook?",
+   "Divide the total price by six",
+   "Multiply the total price by six",
+   "Once you know the cost of one notebook, scale up to the new quantity."
+  ],
+  "Convert units of length, area and volume": [
+   "How many 50 cm lengths fit along 1 metre?",
+   "Two",
+   "Four",
+   "Count the tiles along both sides of the square before multiplying."
+  ],
+  "Expand and factorise": [
+   "Which expression is equal to 3(x + 2)?",
+   "3x + 6",
+   "3x + 2",
+   "Multiply every term in the bracket by the outside number."
+  ],
+  "Horizontal and vertical lines": [
+   "On a horizontal line, which coordinate stays fixed?",
+   "y",
+   "x",
+   "Imagine moving from left to right without changing height."
+  ],
+  "Properties of three-dimensional shapes": [
+   "How many vertices does one triangular end have?",
+   "Three",
+   "Four",
+   "Count both ends. Include the edges joining the two triangles in your edge count."
+  ],
+  "Nets and surface area": [
+   "How many faces must a closed cuboid have?",
+   "Six",
+   "Four",
+   "Find the areas of three different rectangles, then count their matching faces."
+  ],
+  "Parallel lines and angle pairs": [
+   "What do interior angles on the same side of the crossing line add up to?",
+   "180°",
+   "360°",
+   "Subtract one angle from the total. Alternate interior angles are equal."
+  ],
+  "Triangle and quadrilateral properties": [
+   "Which angles of a parallelogram must be equal?",
+   "Opposite angles",
+   "All neighbouring angles",
+   "Opposite angles form matching pairs. Adjacent angles add to 180°."
+  ],
+  "Translations, reflections and rotations": [
+   "Moving left changes which coordinate?",
+   "x",
+   "y",
+   "Start again from the original point for each transformation."
+  ],
+  "Frequency tables and grouped data": [
+   "Which group includes a travel time of exactly 20 minutes?",
+   "20 or more",
+   "10 to under 20",
+   "Look at whether each interval includes its upper boundary."
+  ],
+  "Bar charts, pictograms and pie charts": [
+   "What angle represents the whole pie chart?",
+   "360°",
+   "180°",
+   "Multiply the full angle by the fraction of pupils who chose swimming."
+  ],
+  "Experimental probability and fairness": [
+   "What is the total number of flips?",
+   "20",
+   "13",
+   "Compare the number of heads with all the flips, including tails."
+  ]
+ }
+}

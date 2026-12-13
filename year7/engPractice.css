@@ -1,0 +1,38 @@
+.ep-panel {margin-block:18px}
+.ep-panel .ep-resume {margin:14px 0 8px}
+.ep-panel details {margin-top:17px;padding-top:6px;border-top:1px solid var(--line)}
+.ep-panel summary {padding:12px 0;font-weight:700;color:var(--accent)}
+.ep-panel ul {padding:0;list-style:none}
+.ep-panel li {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-block:11px;border-bottom:1px solid var(--line)}
+.ep-panel li div {overflow-wrap:anywhere}
+.ep-panel .fineprint {font-size:.96rem}
+.ep-task h1 {margin:10px 0}
+.ep-task .lead {font-size:1.16rem;max-width:62ch}
+.ep-task .button-line {margin-top:12px;gap:12px 22px}
+.ep-context {padding:14px 16px;margin:16px 0;background:var(--mist);border-radius:11px}
+.ep-previous {color:var(--muted);font-size:.95rem;margin-top:6px}
+.ep-previous span {display:inline-block;margin-right:12px;font-weight:700}
+.ep-meter {border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px}
+.ep-meter .fineprint {margin-top:2px}
+.ep-beads {display:flex;gap:5px}
+.ep-beads span {background:var(--mist);width:24px;height:13px;border:1px solid var(--muted);border-radius:5px}
+.ep-beads span.ep-lit {background:var(--accent);border:1px solid var(--accent)}
+.ep-place {max-width:26rem;margin:0 0 19px}
+.ep-place table {width:100%;border-collapse:collapse;border:1px solid var(--line)}
+.ep-place th,.ep-place td {border:1px solid var(--line);text-align:center;padding:5px;overflow-wrap:anywhere}
+.ep-place th {font-size:.92rem;color:var(--muted)}
+.ep-place td {font-weight:bold;font-size:1.25rem}
+.ep-place .ep-chosen {background:var(--yellow);color:var(--ink)}
+.ep-place figcaption {padding-top:7px;font-weight:700}
+.ep-input {display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ep-input .line-input {margin:0;flex:1 1 12rem;max-width:24rem;font-size:1.12rem;min-width:0}
+.ep-input .btn.soft {min-width:46px;padding:6px 10px}
+.ep-input .line-input[aria-invalid=true] {border:2px solid var(--rust)}
+.ep-earned {margin-top:16px;color:var(--accent);font-weight:700;display:flex;gap:8px;align-items:center}
+#ep-reply p {margin-top:6px}
+@media(max-width:580px){
+ .ep-input .btn.primary {flex:auto}
+ .ep-input .line-input {flex:1 1 100%;max-width:none}
+ .ep-task .button-line {gap:5px 18px}
+ .ep-place th {font-size:.85rem;padding:4px}
+}

@@ -1,0 +1,383 @@
+{
+  "scope": "Optional tasters beyond the nine requested subjects. Cambridge offers a choice of courses. The local school decides its timetable, and English curriculum requirements apply to England. Use the class programme for any assigned local, religious or personal education content.",
+  "sources": {
+    "gp": {
+      "label": "Cambridge Global Perspectives 1129",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/cambridge-lower-secondary-global-perspectives/"
+    },
+    "art": {
+      "label": "Cambridge Art & Design 0073",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/art-and-design/"
+    },
+    "music": {
+      "label": "Cambridge Music 0078",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/music/"
+    },
+    "pe": {
+      "label": "Cambridge Physical Education 0081",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/physical-education/"
+    },
+    "well": {
+      "label": "Cambridge Wellbeing 0859",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/wellbeing/"
+    },
+    "mfl": {
+      "label": "Cambridge Modern Foreign Language 0771",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/modern-foreign-language/"
+    },
+    "hum": {
+      "label": "Cambridge Humanities 0839",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/humanities/"
+    },
+    "dt": {
+      "label": "DfE design and technology",
+      "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-design-and-technology-programmes-of-study/national-curriculum-in-england-design-and-technology-programmes-of-study"
+    },
+    "civ": {
+      "label": "DfE citizenship",
+      "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-citizenship-programmes-of-study/national-curriculum-in-england-citizenship-programmes-of-study-for-key-stages-3-and-4"
+    },
+    "drama": {
+      "label": "DfE English at KS3",
+      "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study"
+    }
+  },
+  "topics": [
+    [
+      "Global Perspectives",
+      "Make a question researchable",
+      "choice",
+      "C",
+      "gp",
+      "A good research question sets a boundary and points to evidence you can collect.",
+      "Improve the question ‘Are our school journeys long?’",
+      "One possibility is ‘How many minutes do Year 7 pupils spend travelling to school on a typical Sunday?’ It specifies the group, unit and day."
+    ],
+    [
+      "Global Perspectives",
+      "Sample and evidence",
+      "choice",
+      "C",
+      "gp",
+      "A sample can be unrepresentative if everyone in it has a similar experience.",
+      "A survey of bus passengers concludes that every pupil comes by bus. Who was missed?",
+      "Pupils who walk, cycle or arrive by car were excluded. Ask across classes instead of sampling only on the bus."
+    ],
+    [
+      "Global Perspectives",
+      "Represent two viewpoints",
+      "choice",
+      "C",
+      "gp",
+      "Two people can agree about the facts yet value different outcomes.",
+      "A bus stop moves closer to a school but farther from a market. Write one argument on each side.",
+      "Pupils have less distance to walk. Market visitors may have farther to carry shopping. A fair decision considers both groups."
+    ],
+    [
+      "Global Perspectives",
+      "Share a decision",
+      "choice",
+      "C",
+      "gp",
+      "A group can test a claim by giving different people responsibility for gathering and checking evidence.",
+      "A team must compare two bus routes. Divide the work and name a check before the team reports.",
+      "One person records distances, another compares times and another checks that both journeys were measured at a similar time of day. Agree the conclusion together."
+    ],
+    [
+      "Global Perspectives",
+      "Revise a conclusion",
+      "choice",
+      "C",
+      "gp",
+      "A conclusion should change when new evidence weakens the original claim.",
+      "Nine pupils chose Route A on Sunday. On Monday twelve chose Route B. Can you call A the favourite for the week?",
+      "No. We need both route counts for each day and the rest of the week. A sound conclusion would be limited to what the two observations show."
+    ],
+    [
+      "Art and design",
+      "Make an object stand out",
+      "choice",
+      "C",
+      "art",
+      "Contrast can draw the eye towards a chosen detail. Shape, value and texture can each create contrast.",
+      "Plan a night harbour scene in which a small lantern is the first thing a viewer notices.",
+      "For example, leave a small bright area surrounded by dark boats. Reduce bright detail elsewhere. Ask another viewer where they looked first."
+    ],
+    [
+      "Art and design",
+      "Observational drawing",
+      "choice",
+      "C",
+      "art",
+      "Negative space is the shape of the gap around or inside an object.",
+      "Imagine two cups with loop handles. How could you show that one handle is wider without measuring it?",
+      "Sketch and compare the openings between each cup and its handle, keeping the cup bodies the same size."
+    ],
+    [
+      "Art and design",
+      "Explain a revision",
+      "choice",
+      "C",
+      "art",
+      "Comparing drafts helps an artist explain how changes serve an intention.",
+      "The fine lines on a poster disappear from a distance. Suggest a change and a test.",
+      "Thicken the lines or increase contrast. View both versions from the same distance and compare which details remain clear."
+    ],
+    [
+      "Music",
+      "Compose in four beats",
+      "choice",
+      "C",
+      "music",
+      "A rest takes up musical time. A four-beat bar can contain notes and rests of different lengths.",
+      "Two one-beat notes and a half-beat rest start a four-beat bar. How much time remains? Suggest a finish.",
+      "There are one and a half beats left. A one-beat note followed by a half-beat note would fit."
+    ],
+    [
+      "Music",
+      "Repetition and variation",
+      "choice",
+      "C",
+      "music",
+      "A motif is a short musical idea. A variation preserves a recognisable feature while changing another.",
+      "Start with low, low, high, rest. Change pitch but preserve the rhythm.",
+      "High, high, low, rest works. Each beat still contains a sound or a rest in the same position."
+    ],
+    [
+      "Music",
+      "Listening and arrangement",
+      "choice",
+      "C",
+      "music",
+      "Tempo describes speed. Dynamics describe loudness. A change in one can leave the other unchanged.",
+      "A drummer gets quieter but the beats stay equally far apart. What changes?",
+      "Dynamics change. The tempo stays constant because the beats keep their original spacing."
+    ],
+    [
+      "Physical education",
+      "Choose a team tactic",
+      "choice",
+      "C",
+      "pe",
+      "Space and communication help team members offer each other passing options.",
+      "Three attackers stand close together while two defenders cover the same area. Suggest a change on a diagram.",
+      "Draw one attacker moving into open space. This creates an alternative passing angle and gives defenders a choice."
+    ],
+    [
+      "Physical education",
+      "Evaluate a performance",
+      "choice",
+      "C",
+      "pe",
+      "Compare attempts under similar conditions to judge change fairly.",
+      "A pupil made 6 of 10 passes yesterday and 9 of 15 today. Did accuracy improve?",
+      "Both are 60%. The number completed increased because there were more attempts. Check that distance and conditions were comparable."
+    ],
+    [
+      "Physical education",
+      "Inclusive teamwork",
+      "choice",
+      "C",
+      "pe",
+      "A team can adapt a rule so members have a meaningful role while keeping the aim of the activity.",
+      "A game is dominated by two confident players. Propose one rule that would encourage participation.",
+      "One option is to involve at least three different players before a point counts. Check whether more pupils receive the ball."
+    ],
+    [
+      "Wellbeing",
+      "Make a manageable plan",
+      "choice",
+      "C",
+      "well",
+      "Splitting a task into small actions can make the first step clear. Different people prefer different supports.",
+      "A pupil has a blank page and a report to write. Suggest a first step they could finish in two minutes.",
+      "They could add the title and list two questions the report should answer. A sketch or spoken plan could work too."
+    ],
+    [
+      "Wellbeing",
+      "Ask for the support you need",
+      "choice",
+      "C",
+      "well",
+      "A clear request describes a difficulty and a practical change. A person can ask for help without sharing private details.",
+      "A fictional pupil loses track of instructions when several are given at once. Write a request.",
+      "For example, ‘Could you write the steps down so I can check them one at a time?’"
+    ],
+    [
+      "Wellbeing",
+      "Listen before deciding",
+      "choice",
+      "C",
+      "well",
+      "Checking what someone meant can help avoid a misunderstanding.",
+      "Two friends suggest different places to study. One wants quiet and the other needs to discuss a question. Suggest a plan.",
+      "Ask each person what helps. They might discuss one question together, then work separately somewhere quiet."
+    ],
+    [
+      "Design and technology",
+      "Make a design measurable",
+      "choice",
+      "D",
+      "dt",
+      "A specification turns a general idea into a requirement that can be checked.",
+      "Improve ‘Make a good pencil case’ with two testable requirements.",
+      "It could hold eight pencils and fit in a drawer 25 cm long. Count the pencils and measure the closed case."
+    ],
+    [
+      "Design and technology",
+      "Choose a material",
+      "choice",
+      "D",
+      "dt",
+      "Designers choose materials by comparing properties against the job an object must do.",
+      "A reusable map cover must keep out splashes and let you read the map. Compare clear plastic with opaque card.",
+      "Clear plastic can satisfy both needs. Opaque card hides the map and untreated card can absorb water. Check the joins as well."
+    ],
+    [
+      "Design and technology",
+      "Use feedback in a system",
+      "choice",
+      "D",
+      "dt",
+      "A control system can compare a sensor reading with a target before changing an output.",
+      "A model greenhouse opens a vent above 27 °C and closes it below 24 °C. It is open at 29 °C. What happens at 26 °C, then 23 °C?",
+      "It stays open at 26 °C because neither rule applies. It closes at 23 °C. The gap prevents frequent switching around one temperature."
+    ],
+    [
+      "Design and technology",
+      "Adapt a menu to a season",
+      "choice",
+      "D",
+      "dt",
+      "Seasonality describes when crops are normally available in a given place. An ingredient can have several functions in a dish.",
+      "A salad uses crunchy cucumber. A local grower has only tender leaves and firm carrots today. Suggest a replacement for crunch and explain.",
+      "Grated or sliced carrot can supply crunch. Tender leaves are a different texture. Other seasonal ingredients could work if they meet the same aim."
+    ],
+    [
+      "Citizenship and society",
+      "Representation and decisions",
+      "choice",
+      "C,D",
+      "civ,hum",
+      "A representative brings other people’s concerns to a decision. A poll records preferences but may miss quieter voices.",
+      "A class elects a representative. How could the representative find out what classmates want before a meeting?",
+      "Use a short anonymous survey and invite written suggestions. Summarise minority views as well as the most popular choice."
+    ],
+    [
+      "Citizenship and society",
+      "Budget for a club",
+      "choice",
+      "C,D",
+      "civ,hum",
+      "A budget compares available resources with planned spending. Choosing one use can reduce what is available for another.",
+      "A school club has 30 rials. It reserves 6 and wants four kits costing 7 each. Can it buy all four?",
+      "Only 24 rials are available. Four kits would cost 28, leaving a shortfall of 4. Three cost 21 and leave 3 available."
+    ],
+    [
+      "Citizenship and society",
+      "Evidence in a debate",
+      "choice",
+      "D",
+      "civ",
+      "An argument is stronger when the evidence addresses its actual claim.",
+      "A speaker wants longer library hours. Which is stronger evidence, a full sign-up list at closing time or the colour of the library walls?",
+      "The sign-up list relates to demand. Check how often this happens and whether extra opening time would help."
+    ],
+    [
+      "Drama",
+      "Change a line’s meaning",
+      "choice",
+      "D",
+      "drama",
+      "A pause, a gesture or emphasis can change the effect of the same words.",
+      "Perform ‘You came back’ twice, once with relief and once with suspicion. What could you change?",
+      "For relief, breathe out and soften the voice. For suspicion, pause before ‘back’ and narrow the eyes. Other choices work if the actor can explain the effect."
+    ],
+    [
+      "Drama",
+      "Block a scene",
+      "choice",
+      "D",
+      "drama",
+      "Blocking means planning where actors stand and how they move. Distance can suggest a relationship.",
+      "Two characters start a scene arguing and end by agreeing. Show the change without adding dialogue.",
+      "They might stand apart facing away, then turn towards each other and step closer. Explain how the audience can see the change."
+    ],
+    [
+      "Other languages",
+      "Introduce yourself in French",
+      "choice",
+      "C,X",
+      "mfl",
+      "French is one possible language choice. ‘Je m’appelle’ introduces a name and ‘j’habite à’ introduces a town.",
+      "Imagine you are Lina and live in Muscat, called Mascate in French. Introduce yourself in French.",
+      "Je m’appelle Lina et j’habite à Mascate. The first phrase gives the name, the second gives the town."
+    ],
+    [
+      "Other languages",
+      "Interpret a short French message",
+      "choice",
+      "C,X",
+      "mfl",
+      "In French, demain means tomorrow and à midi means at noon.",
+      "Read ‘Demain, on se retrouve à midi devant le musée.’ When and where is the meeting?",
+      "Tomorrow at noon, in front of the museum. Devant means in front of."
+    ]
+  ],
+  "firstMoves": {
+    "Make a question researchable": [
+      "Could two people disagree on what “long” means?",
+      "Yes",
+      "No",
+      "Choose a measurable unit and define who will answer."
+    ],
+    "Sample and evidence": [
+      "Can a survey on the bus reach pupils who always walk?",
+      "No",
+      "Yes",
+      "Check which groups were left out of the survey."
+    ],
+    "Make an object stand out": [
+      "What might make a small lantern stand out at night?",
+      "Strong contrast",
+      "Matching its surroundings",
+      "Think about the light around the object and the space behind it."
+    ],
+    "Compose in four beats": [
+      "How many beats does the rest use?",
+      "Half a beat",
+      "One beat",
+      "A rest still takes up time. Include it in the total."
+    ],
+    "Repetition and variation": [
+      "Can two notes have different pitches but the same duration?",
+      "Yes",
+      "No",
+      "Keep the timing of each note and rest while changing high and low sounds."
+    ],
+    "Make a design measurable": [
+      "Which word makes a requirement easier to check?",
+      "Centimetres",
+      "Nice",
+      "Specify a test that another person could repeat."
+    ],
+    "Budget for a club": [
+      "How many rials can the club spend after setting aside 6?",
+      "24",
+      "36",
+      "Compare the available budget with the total price of the four kits."
+    ],
+    "Change a line’s meaning": [
+      "Can a change in pace affect a listener’s impression?",
+      "Yes",
+      "No",
+      "Try a long pause in one version and a quick response in the other."
+    ],
+    "Introduce yourself in French": [
+      "Which phrase gives your name?",
+      "Je m’appelle",
+      "J’habite à",
+      "Use the first phrase for your name and the second for your town."
+    ]
+  }
+}

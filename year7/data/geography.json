@@ -1,0 +1,567 @@
+{
+  "sources": {
+    "cam": {
+      "label": "Cambridge Lower Secondary Humanities 0839",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/humanities/"
+    },
+    "camguide": {
+      "label": "Cambridge Lower Secondary brochure • Humanities, pp. 34–35",
+      "url": "https://www.cambridgeinternational.org/Images/607719-cambridge-lower-secondary-brochure.pdf#page=19"
+    },
+    "geo": {
+      "label": "DfE • KS3 Geography programme of study",
+      "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-geography-programmes-of-study/national-curriculum-in-england-geography-programmes-of-study"
+    },
+    "maps": {
+      "label": "Ordnance Survey • Map reading",
+      "url": "https://www.ordnancesurvey.co.uk/documents/resources/map-reading.pdf#page=8"
+    },
+    "russia": {
+      "label": "National Geographic • Physical geography of Europe",
+      "url": "https://education.nationalgeographic.org/resource/europe-physical-geography/"
+    },
+    "nile": {
+      "label": "NASA • Changing land use in the Nile Delta",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-nile-deltas-disappearing-farmland-149183/"
+    },
+    "ganges": {
+      "label": "NASA • Ganges River Delta",
+      "url": "https://science.nasa.gov/resource/ganges-river-delta/"
+    },
+    "yangtze": {
+      "label": "NASA • Shanghai and the Yangtze",
+      "url": "https://science.nasa.gov/earth/earth-observatory/shanghai-at-night-a-growing-city-77658/"
+    },
+    "oman": {
+      "label": "Oman Foreign Ministry • Geography",
+      "url": "https://www.fm.gov.om/en/about-oman/state/geography/"
+    },
+    "deserts": {
+      "label": "National Geographic • Hot and cold deserts",
+      "url": "https://education.nationalgeographic.org/resource/deserts/"
+    },
+    "plate": {
+      "label": "USGS • Understanding plate motions",
+      "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+    },
+    "cycle": {
+      "label": "USGS • Water cycle and infiltration",
+      "url": "https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle"
+    },
+    "ice": {
+      "label": "US National Park Service • Denali landscapes",
+      "url": "https://irma.nps.gov/DataStore/FileSource/Get/2165074?filename=dena_gri_rpt_view.pdf#page=31"
+    },
+    "coasts": {
+      "label": "National Geographic • Beaches",
+      "url": "https://education.nationalgeographic.org/resource/beach/"
+    },
+    "weather": {
+      "label": "Met Office • Climate",
+      "url": "https://weather.metoffice.gov.uk/climate/climate-explained/what-is-climate"
+    },
+    "ngo": {
+      "label": "Oman Foreign Ministry • Dhofar and the Khareef",
+      "url": "https://www.fm.gov.om/en/visitors/tourism-information/"
+    },
+    "cc": {
+      "label": "NASA • Evidence for climate change",
+      "url": "https://science.nasa.gov/climate-change/evidence/"
+    },
+    "afl": {
+      "label": "UNESCO • Aflaj irrigation systems of Oman",
+      "url": "https://whc.unesco.org/en/list/1207/"
+    }
+  },
+  "scope": "Cambridge Humanities 0839 groups Places and related People themes across Stages 7–9. English KS3 adds named regional coverage, physical and human processes, mapping and fieldwork. Local Omani cases are options and classroom figures are illustrative unless identified as historical observations.",
+  "topics": [
+    [
+      "Maps and fieldwork",
+      "Latitude, longitude and direction",
+      "start",
+      "C,D",
+      "cam,camguide,geo",
+      "Latitude measures how far north or south a place is from the Equator in degrees. Longitude measures degrees east or west of the prime meridian.",
+      "On a north-up map, A is at 23° N, 58° E and B is at 25° N, 60° E. Which compass direction takes you from A towards B?",
+      "North-east. The latitude increases northwards and the longitude increases eastwards in this example."
+    ],
+    [
+      "Maps and fieldwork",
+      "Four- and six-figure grid references",
+      "start",
+      "C,D",
+      "cam,camguide,geo,maps",
+      "On an Ordnance Survey map read eastings first, then northings. Four figures give a square. Six figures divide each side of that square into tenths.",
+      "A site lies in square 2436, three tenths across from the left and seven tenths up from the bottom. Give its six-figure reference.",
+      "243367. Insert the 3 after easting 24 and the 7 after northing 36. The groups are 243 and 367."
+    ],
+    [
+      "Maps and fieldwork",
+      "Map scale and distance",
+      "start",
+      "C,D",
+      "cam,camguide,geo,maps",
+      "A ratio scale compares map distance with real horizontal distance in the same units. At a scale of 1 to 50,000 each centimetre represents 500 metres.",
+      "On a map at a scale of 1 to 50,000, two villages are 7 cm apart in a straight line. How far apart are they in kilometres?",
+      "3.5 km. Seven lots of 500 metres make 3,500 metres. A winding road between them may be longer."
+    ],
+    [
+      "Maps and fieldwork",
+      "Contours and gradient",
+      "start",
+      "C,D",
+      "cam,camguide,geo,maps",
+      "A contour joins points at the same height. With a fixed contour interval and map scale, closer contours signal a steeper slope.",
+      "Route A rises 60 m over 300 horizontal metres. Route B rises 80 m over 800 horizontal metres. Which has the steeper average slope?",
+      "A. It rises 20 m per 100 m across, twice B’s 10 m per 100 m. The total climb is greater on B."
+    ],
+    [
+      "Maps and fieldwork",
+      "Aerial photographs and GIS layers",
+      "build",
+      "C,D",
+      "cam,camguide,geo",
+      "Aerial and satellite images record what is visible from above. Geographic information systems, or GIS, combine map layers that show different features in the same locations.",
+      "To study access to parks, you have a satellite image and layers showing homes, footpaths and park gates. Why add the gate layer?",
+      "A park can look close from above even when its entrance is far away. Gates and paths help estimate real walking distances."
+    ],
+    [
+      "Maps and fieldwork",
+      "Compare two fieldwork sites",
+      "start",
+      "C,D",
+      "cam,camguide,geo",
+      "A fair comparison uses the same method at each location. Repeat observations and check other evidence before generalising.",
+      "Two teams count walkers for ten minutes. Site A has 18 people at lunchtime and site B has 7 at dawn. What weakens the comparison?",
+      "Time of day also changed. Repeat both counts at the same times on several days and compare with a land-use map."
+    ],
+    [
+      "World regions",
+      "Russia across two continents",
+      "start",
+      "C,D",
+      "cam,camguide,geo,russia",
+      "Russia spans northern Asia and eastern Europe. The Ural Mountains form part of the conventional boundary. Moscow lies west of the Urals and much of Siberia lies east.",
+      "A pupil shades only the Asian part of Russia on a world map. Would the shading include Moscow? Explain.",
+      "No. Moscow is in European Russia, west of the Urals. One country can extend across two continents."
+    ],
+    [
+      "World regions",
+      "Africa and the Nile Delta",
+      "start",
+      "C,D",
+      "cam,camguide,geo,nile",
+      "The Nile reaches the Mediterranean in northern Egypt. Fertile delta soils support crops, while growing settlements also need land. Satellite images can reveal changes in both uses.",
+      "On a simplified map, farmland falls from 80 squares to 68 as housing expands. What percentage of the original farmland was lost?",
+      "15%. The loss is 12 squares out of 80. Other parts of Africa have very different climates and land uses."
+    ],
+    [
+      "World regions",
+      "South Asia and the Ganges delta",
+      "start",
+      "C,D",
+      "cam,camguide,geo,nile,ganges",
+      "The Ganges and Brahmaputra help form a low delta in India and Bangladesh near the Bay of Bengal. The Nile Delta in Africa is also low-lying and densely settled.",
+      "Compare Egypt’s Nile Delta with the delta of the Ganges and Brahmaputra in South Asia. Give one similarity and one difference. Name at least one country in each region.",
+      "Both deltas support many people on low land. Egypt’s Nile Delta faces the Mediterranean, while the delta shared by India and Bangladesh faces the Bay of Bengal."
+    ],
+    [
+      "World regions",
+      "China and the Yangtze",
+      "build",
+      "C,D",
+      "cam,camguide,geo,yangtze",
+      "Shanghai lies in the Yangtze delta on China’s eastern coast. A coastal city near a large river can connect producers inland to markets overseas.",
+      "Trace one way a box of goods could move from a riverside factory upstream of Shanghai to a customer overseas.",
+      "A river vessel could take it downstream to a port, where it could transfer to a seagoing ship. Roads and railways are other possibilities."
+    ],
+    [
+      "World regions",
+      "The Middle East and Oman",
+      "start",
+      "C,D,O",
+      "cam,camguide,geo,oman",
+      "Oman lies on the south-eastern side of the Arabian Peninsula. It borders Yemen, Saudi Arabia and the United Arab Emirates. The Hajar Mountains contrast with coastal plains.",
+      "On a map of Oman, which two features would help explain where a road between coastal settlements might run?",
+      "Look at the shape of the coastline and the relief of the mountains. A flatter coastal route might be easier than crossing high ground."
+    ],
+    [
+      "World regions",
+      "Hot and polar deserts",
+      "start",
+      "C,D",
+      "cam,camguide,geo,deserts",
+      "Very little precipitation defines a desert. The Sahara in North Africa is a hot desert, while much of Antarctica is a polar desert. Old ice can remain where little new snow falls.",
+      "An icy region receives very little new snow each year. Can it be a desert? Explain your decision.",
+      "Yes. The important evidence is how much precipitation falls. A cold surface can preserve ice built up over a long time."
+    ],
+    [
+      "Earth and landscapes",
+      "Geological time and rock layers",
+      "build",
+      "C,D",
+      "cam,camguide,geo",
+      "Sediments accumulate in layers over long periods. In an undisturbed sequence the lower layers were deposited before those above. Relative age gives an order, while a numerical age gives a time.",
+      "A cliff has mudstone at the bottom, sandstone in the middle and limestone on top. The layers have stayed upright. Which was deposited first? Can you give an exact date?",
+      "The mudstone came first. Position gives the order of deposition, but more evidence is needed to assign an age in years."
+    ],
+    [
+      "Earth and landscapes",
+      "The rock cycle",
+      "start",
+      "C,D",
+      "cam,camguide,geo",
+      "Molten rock cools into igneous rock. Sediments can become sedimentary rock through compaction and cementation. Heat and pressure can change existing rock into metamorphic rock while it stays solid.",
+      "A limestone layer changes into marble under heat and pressure without melting. Which rock group does the marble belong to?",
+      "Metamorphic. The original rock changed while solid. Cooling from molten material would produce igneous rock."
+    ],
+    [
+      "Earth and landscapes",
+      "Moving tectonic plates",
+      "build",
+      "C,D",
+      "cam,camguide,geo,plate",
+      "Earth’s rigid outer shell is divided into moving plates. At an ocean ridge plates move apart and new crust forms. At a subduction zone one plate sinks beneath another.",
+      "Two points on opposite sides of a ridge separate by 3 cm each year. If this rate stays steady for a million years, how far apart will they move?",
+      "30 km farther apart. Three million centimetres equals 30,000 metres. The actual rate can change over geological time."
+    ],
+    [
+      "Earth and landscapes",
+      "Earthquakes and volcanoes",
+      "build",
+      "C,D",
+      "cam,camguide,geo,plate",
+      "A sudden slip along a fault can cause an earthquake. Volcanoes form where magma reaches the surface. Some boundaries have many earthquakes but little volcanic activity.",
+      "A narrow belt has many earthquakes and few volcanoes. Could plates sliding sideways past each other explain it? Why?",
+      "Yes. Sideways movement can build strain that is released suddenly. It usually generates much less magma than a spreading ridge."
+    ],
+    [
+      "Earth and landscapes",
+      "Weathering, erosion and soil",
+      "start",
+      "C,D",
+      "cam,camguide,geo",
+      "Weathering breaks material down where it lies. Erosion removes material. Small mineral particles can mix with decayed plant material to form part of a soil.",
+      "A root splits rock. Rain washes the pieces downhill. Fallen leaves decay among the fragments. Identify the three processes in order.",
+      "Weathering by the root, erosion and transport by flowing water, then a contribution to soil formation from decaying leaves."
+    ],
+    [
+      "Water, ice and coasts",
+      "The water cycle and drainage basins",
+      "start",
+      "C,D",
+      "cam,camguide,geo,cycle",
+      "A drainage basin collects water flowing towards the same river system. Rain can enter the soil through infiltration, flow over the surface or return to the air through evaporation.",
+      "Of 100 units of rain, 55 enter the soil and 15 evaporate. In a model with only these routes and surface runoff, how much runs off?",
+      "30 units. Subtract the 55 and 15 from the original 100. Real basins can also store water temporarily on leaves and in pools."
+    ],
+    [
+      "Water, ice and coasts",
+      "River processes and meanders",
+      "start",
+      "C,D",
+      "cam,camguide,geo",
+      "In a typical river bend, faster water near the outer bank can erode it. On the inner bank, slower water can deposit sediment. This changes the shape of the bend.",
+      "A model river bends left as you travel downstream. Which bank is outside the bend, and where might sand build up?",
+      "The right bank is outside. Sand is more likely to collect on the inside, on the left in this example."
+    ],
+    [
+      "Water, ice and coasts",
+      "Flooding and urban surfaces",
+      "build",
+      "C,D",
+      "cam,camguide,geo,cycle",
+      "Replacing soil with paving can reduce infiltration. Rain then reaches drains or rivers more quickly, which can increase the peak flow after a storm.",
+      "After the same amount of rain, one model stream peaks in 20 minutes, the other in 50. Which might drain more paved land? What else could matter?",
+      "The 20-minute stream might drain more paving. Steeper slopes, wetter soil before rain or a smaller basin could also shorten the time."
+    ],
+    [
+      "Water, ice and coasts",
+      "Glaciation and valley shapes",
+      "build",
+      "C,D",
+      "cam,camguide,geo,ice",
+      "Valley glaciers are masses of ice that flow slowly downhill. They can widen and deepen earlier river valleys. A broad floor and steep sides make a U-shaped cross-section.",
+      "A mountain valley contains a small river on a very wide, flat floor with steep sides. What earlier process might explain this shape?",
+      "A glacier may have widened and deepened it. Look for other signs such as scratches in exposed rock before deciding."
+    ],
+    [
+      "Water, ice and coasts",
+      "Coastal erosion and sediment movement",
+      "start",
+      "C,D",
+      "cam,camguide,geo,coasts",
+      "Waves can erode a coast, move material and deposit it elsewhere. A beach grows when it gains more sediment than it loses.",
+      "A beach receives 900 tonnes of sand and loses 1,100 tonnes over a year. What is its budget? Could a neighbouring beach behave differently?",
+      "The beach lost 200 tonnes overall. A neighbouring bay could gain sediment if currents deposit material there."
+    ],
+    [
+      "Weather and climate",
+      "Weather records and climate graphs",
+      "start",
+      "C,D",
+      "cam,camguide,geo,weather",
+      "Weather describes conditions at a particular time. Climate describes long-term patterns, often over 30 years. Climate graphs commonly pair rainfall bars with a temperature line.",
+      "A chart gives a typical July rainfall of 12 mm. A single July records 30 mm. How far above the typical value was it? Does that settle the climate trend?",
+      "18 mm above. One unusual month cannot establish a long-term trend. Compare many years of consistent observations."
+    ],
+    [
+      "Weather and climate",
+      "Mountains and rainfall",
+      "start",
+      "C,D",
+      "cam,camguide,geo",
+      "Moist air rising over mountains cools. Water vapour can condense and rain can fall. Descending air on the far side often becomes warmer and drier, creating a rain shadow.",
+      "Wind blows from the sea towards a mountain. A coastal slope gets 600 mm of rain and an inland slope 180 mm. Explain the contrast.",
+      "Air rising on the seaward side cools and loses moisture. Drier descending air can leave the inland slope with less rain."
+    ],
+    [
+      "Weather and climate",
+      "Dhofar’s Khareef",
+      "choice",
+      "C,O,X",
+      "cam,camguide,ngo",
+      "The Khareef is a seasonal monsoon in southern Oman. Moist air and mist can turn parts of Dhofar green in summer. Oman contains several contrasting local climates.",
+      "A visitor sees green hills near Salalah in summer and concludes all of Oman is green then. How would you check that claim?",
+      "Compare summer vegetation images and rainfall records from Dhofar with places such as Muscat and an inland desert. One local observation cannot describe the whole country."
+    ],
+    [
+      "Weather and climate",
+      "From glacial times to today",
+      "build",
+      "C,D",
+      "cam,camguide,geo,cc",
+      "Ice cores preserve evidence of earlier environments. Past climate has varied naturally. Evidence links recent global warming mainly to greenhouse gases released by human activities.",
+      "A scientist needs evidence for climate far before thermometers and for recent change. Which two records could they compare?",
+      "Ice cores provide clues to older conditions. Instrument records provide recent measurements. Use overlapping periods where possible to check agreement."
+    ],
+    [
+      "Weather and climate",
+      "Biomes and natural systems",
+      "start",
+      "C,D",
+      "cam,camguide,geo",
+      "A biome is a broad region with characteristic living communities. Temperature and water availability affect plant growth. Vegetation can hold soil in place and slow surface runoff.",
+      "Two regions are warm year-round. One has rain in most months and one has long dry periods. Which is more likely to support dense forest? Explain.",
+      "The wetter region generally has more water for growth. Soil, land use and drainage can also affect the outcome."
+    ],
+    [
+      "People and settlements",
+      "Population density and distribution",
+      "start",
+      "C,D",
+      "cam,camguide,geo",
+      "Population density is the number of people per unit of area. A regional average can hide crowded settlements and almost empty land.",
+      "Island A has 6,000 people on 30 km². Island B has 8,000 on 80 km². Which is more densely populated?",
+      "A has 200 people per km². B has 100. A is more densely populated even though B has more people in total."
+    ],
+    [
+      "People and settlements",
+      "Population change and migration",
+      "build",
+      "C,D",
+      "cam,camguide,geo",
+      "Population grows through births and people moving in. It falls through deaths and people moving out. Natural change and net migration can have opposite signs.",
+      "A town has 90 births, 60 deaths, 40 arrivals and 55 departures in one year. How much does its population change?",
+      "It grows by 15. Natural increase is 30, while net migration is minus 15. Together they give a gain of 15."
+    ],
+    [
+      "People and settlements",
+      "Urbanisation and services",
+      "build",
+      "C,D",
+      "cam,camguide,geo",
+      "Urbanisation means the share of a population living in towns and cities rises. The number of city residents can increase even while that share falls.",
+      "A country grows from 100,000 to 150,000 people. Its urban population grows from 50,000 to 60,000. Did the urban share grow?",
+      "No. It fell from 50% to 40%. Cities still gained residents, so they may need additional services."
+    ],
+    [
+      "People and settlements",
+      "Transport, access and health",
+      "build",
+      "C,D",
+      "cam,camguide,geo",
+      "Access depends on journey time, cost and available transport. A clinic that looks close on a map may be hard to reach if a river or mountain blocks the route.",
+      "Village A is 3 km from a clinic but the trip takes 40 minutes. Village B is 8 km away with a 15-minute bus trip. Which has quicker access? What is missing?",
+      "B has the shorter stated journey. Bus frequency, cost, walking distance to the stop and opening times could change the comparison."
+    ],
+    [
+      "People and settlements",
+      "Communities and shared places",
+      "choice",
+      "C,X",
+      "cam,camguide",
+      "Different groups can value the same place in different ways. Looking at whose voices are missing helps us judge proposals for shared spaces.",
+      "A council surveys drivers about converting a park into parking spaces. Which other people should it consult and why?",
+      "Park users, nearby residents and people who walk or cycle may describe benefits or costs the drivers missed. Include people who use the space at different times."
+    ],
+    [
+      "Work, resources and sustainability",
+      "Four economic sectors",
+      "start",
+      "C,D",
+      "cam,camguide,geo",
+      "Primary work extracts or grows resources. Secondary work makes products. Tertiary work provides services. Quaternary work focuses on knowledge, research and information.",
+      "Sort these jobs into the primary, secondary, tertiary and quaternary sectors. A date grower, a date-syrup factory worker, a delivery driver and a researcher studying crop yields.",
+      "Primary, secondary, tertiary and quaternary, in that order. Each job contributes to a different part of the same supply chain."
+    ],
+    [
+      "Work, resources and sustainability",
+      "Measuring development",
+      "build",
+      "C,D",
+      "cam,camguide,geo",
+      "Income, education and health indicators describe different parts of development. Average figures can conceal inequalities within a country or region.",
+      "Region A has higher average incomes. Region B has longer life expectancy and more years of schooling. Can income alone establish which has better living conditions?",
+      "No. The measures point in different directions. Compare several indicators and investigate how opportunities are distributed within each region."
+    ],
+    [
+      "Work, resources and sustainability",
+      "Natural resources and energy choices",
+      "build",
+      "C,D",
+      "cam,camguide,geo",
+      "People rely on natural systems for food, water and energy. Sunlight is renewable. Fossil fuel stocks take millions of years to form. Each energy choice can have local costs.",
+      "A school uses 80 units of electricity per day. Roof panels supply 50 usable units. How much is still needed? Give one reason output might vary.",
+      "30 units are still needed. Clouds, dust or the season can reduce or change the sunlight that reaches the panels."
+    ],
+    [
+      "Work, resources and sustainability",
+      "Oman’s aflaj and shared water",
+      "choice",
+      "C,O,X",
+      "cam,camguide,afl",
+      "A falaj is a water channel. Traditional Omani aflaj use gravity to carry water from sources such as springs. Communities manage how the water is shared.",
+      "In a simplified system, four farms have equal turns in a 12-hour period. How long is each turn? Does equal time guarantee equal volumes?",
+      "Three hours each. If the flow changes during the day, equal time can give different quantities of water."
+    ]
+  ],
+  "firstMoves": {
+    "Latitude, longitude and direction": [
+      "Which latitude is farther north?",
+      "25° N",
+      "23° N",
+      "Compare the longitudes too. Then combine the two directions."
+    ],
+    "Four- and six-figure grid references": [
+      "When giving a grid reference, which comes first?",
+      "Eastings",
+      "Northings",
+      "Read across from the left before going up from the bottom."
+    ],
+    "Map scale and distance": [
+      "One centimetre represents 50,000 cm. How many metres is that?",
+      "500 m",
+      "50 m",
+      "There are 100 cm in a metre. Work out the full distance before converting to kilometres."
+    ],
+    "Contours and gradient": [
+      "Which part of the calculation tells you the rise per horizontal metre?",
+      "Rise divided by run",
+      "Rise plus run",
+      "Compare both routes using the same horizontal distance."
+    ],
+    "Compare two fieldwork sites": [
+      "Both teams counted for ten minutes. What differed?",
+      "Time of day",
+      "Duration of the count",
+      "Different times of day can change how busy a site is."
+    ],
+    "Russia across two continents": [
+      "Do parts of Russia lie in Europe?",
+      "Yes",
+      "No",
+      "Consider which side of the Ural Mountains Moscow lies on."
+    ],
+    "Africa and the Nile Delta": [
+      "Which value is the original area?",
+      "80 squares",
+      "68 squares",
+      "The loss is a share of the starting area."
+    ],
+    "South Asia and the Ganges delta": [
+      "Where does a river delta form?",
+      "Near the river mouth",
+      "At a mountain spring",
+      "Compare low land and settlement in both regions. Identify the sea or bay each faces."
+    ],
+    "The Middle East and Oman": [
+      "Which feature could make a route harder to build?",
+      "Steep mountains",
+      "A flat coastal plain",
+      "Look for obstacles and easier passages on the map."
+    ],
+    "The rock cycle": [
+      "Has this rock melted and cooled again?",
+      "No",
+      "Yes",
+      "Heat and pressure can change a rock while it stays solid."
+    ],
+    "The water cycle and drainage basins": [
+      "How much water follows the two known routes?",
+      "70 units",
+      "40 units",
+      "Add soil entry and evaporation. The rest is surface runoff in this model."
+    ],
+    "River processes and meanders": [
+      "Where is water usually faster on a meander?",
+      "Outside the bend",
+      "Inside the bend",
+      "The slower water can deposit sediment. Face downstream to name the banks."
+    ],
+    "Weather records and climate graphs": [
+      "Does one month establish a climate trend?",
+      "No",
+      "Yes",
+      "Compare the month with the typical value. A trend needs a longer record."
+    ],
+    "Mountains and rainfall": [
+      "Which slope meets the moist air first?",
+      "Coastal",
+      "Inland",
+      "Trace the air as it rises, cools and then crosses the mountains."
+    ],
+    "Population density and distribution": [
+      "How do you calculate people per square kilometre?",
+      "Population divided by area",
+      "Population multiplied by area",
+      "Use the same units for both islands so their densities can be compared."
+    ],
+    "Four economic sectors": [
+      "Which job grows a raw material?",
+      "Date grower",
+      "Delivery driver",
+      "Trace the dates from their source to processing, distribution and research."
+    ],
+    "Oman’s aflaj and shared water": [
+      "Two flows run for the same time. Which gives more water?",
+      "The faster flow",
+      "Both give equal volumes",
+      "Volume depends on how long the water runs and on its flow rate."
+    ],
+    "Hot and polar deserts": [
+      "Can a desert be cold?",
+      "Yes",
+      "No",
+      "Use the amount of precipitation to decide whether a place is a desert."
+    ],
+    "Weathering, erosion and soil": [
+      "Which process breaks rock down where it lies?",
+      "Weathering",
+      "Transport",
+      "Separate breaking material down from carrying it away."
+    ],
+    "Coastal erosion and sediment movement": [
+      "If a beach loses more sand than it gains, is the balance positive or negative?",
+      "Negative",
+      "Positive",
+      "Subtract the amount leaving from the amount arriving."
+    ],
+    "Biomes and natural systems": [
+      "Which region has a more reliable supply of rain throughout the year?",
+      "Rain in most months",
+      "Long dry periods",
+      "Consider the amount of water trees can access in different months."
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+/* Engineering exhibits use the same action bar, pause and feedback as every project. */
+.egp,.egp-saved{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.egp h3{margin:5px 0 6px}
+.egp-lead{display:grid;grid-template-columns:36% 1fr;gap:18px;align-items:center}
+.egp-lead img{width:100%;max-height:190px;object-fit:contain;border-radius:10px}
+.egp-select,.egp-dial{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:9px}
+.egp-select .btn{padding-inline:14px;flex:auto;font-variant-numeric:tabular-nums}
+.egp-select [aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+.egp-dial{display:grid;grid-template-columns:48px minmax(0,1fr) 48px}
+.egp-dial .btn{font-size:1.36rem;min-height:48px;padding:6px}
+.egp-dial [aria-disabled=true]{color:var(--muted);border-color:var(--line);background:var(--mist);cursor:default}
+.egp-dial input{width:100%;min-width:0;height:44px;margin:0}
+.egp-label{display:block;margin-top:12px;font-weight:700}
+.egp-meter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--mist);padding:12px}
+.egp-meter figure{flex:1 1 170px;background:#102944;border-radius:10px;color:white;text-align:center;padding:8px;break-inside:avoid}
+.egp-meter svg{display:block;width:100%;height:98px}
+.egp-meter figcaption{font-size:.89rem;line-height:1.3}
+.egp-values{flex:1.2 1 180px;display:grid;grid-template-columns:minmax(0,1fr);padding:4px 10px;font-variant-numeric:tabular-nums}
+.egp-values span:first-child{margin-bottom:7px}
+.egp-values strong{color:var(--accent);font-size:1.78rem;line-height:1.25;overflow-wrap:anywhere}
+.egp-values span:last-child{font-size:.93rem;color:var(--muted)}
+.egp summary{min-height:44px;padding:10px 0;color:var(--accent);font-weight:700}
+.egp-plate{break-inside:avoid;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.egp-saved{grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr))}
+.egp-saved h3{margin-bottom:10px}
+:root[data-focus] .egp-lead{display:block}
+:root[data-focus] .egp-lead img,:root[data-focus] .egp-plate{display:none}
+@media(max-width:580px){
+ .egp-lead{display:flex;flex-direction:column;gap:11px}
+ .egp-lead img{max-height:120px}
+ .egp-meter{gap:5px;padding:10px}
+ .egp-meter svg{height:78px}
+ .egp-values{padding:4px}
+ .egp-select .btn{padding-inline:10px}
+}
+@media print{
+ .egp-meter figure{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
