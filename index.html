@@ -2397,6 +2397,25 @@ bdi.arabic-tag{margin-left:4px;font-size:1.01em;color:var(--accent)}
 .map-group h3:focus,.map-columns h2:focus{outline:2px solid var(--accent);outline-offset:2px}
 .map-back{display:block;min-height:44px;color:var(--accent);font-size:.93rem;margin-inline:auto 0;padding-inline:12px}
 @media(min-width:761px){.subject-map .map-paths{align-self:start}}
+.fw-stars,.fw-area,.fw-badge{display:inline-flex;align-items:center;gap:6px;font-size:.92rem;font-weight:700;line-height:1.4;border-radius:8px;padding:5px 9px;background:#fff0c8;color:#66410b}
+.fw-stars{margin-block:6px}
+.fw-area{font-size:.84rem;background:var(--paper);color:var(--accent)}
+.map-group h3{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.fw-collection,.fw-prize{display:flex;gap:15px;align-items:center;padding:14px 0;margin-top:10px;border-top:1px solid var(--line)}
+.fw-prize{background:#fff2d2;color:#49310e;padding:14px;border-radius:12px;margin-block:12px}
+.fw-collection>div,.fw-prize>div{min-width:0;flex:1}
+.fw-badge{margin:5px 6px 0 0}
+.fw-book{margin-block:18px}
+.fw-book h2{margin-bottom:9px}
+[data-contrast] :is(.fw-prize,.fw-stars,.fw-area,.fw-badge){border:1px solid currentColor;color:#121212;background:white}
+#discover{display:grid;grid-template-columns:minmax(155px,240px) minmax(0,1fr);align-items:center;gap:18px;padding:14px;border:1px solid var(--line);border-radius:16px;margin:15px 0;overflow-wrap:anywhere}
+.find-scene{background:#15344a;border-radius:12px;overflow:hidden}
+.find-scene svg{display:block;width:100%;height:auto}
+.find-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.find-row button{background:var(--paper);border:1px solid var(--accent);color:var(--accent);padding:7px 12px;min-height:44px;border-radius:10px}
+.find-row button[aria-pressed=true]{background:var(--accent);color:var(--paper);text-decoration:underline}
+#discover .textbtn{white-space:normal;text-align:left;line-height:1.3}
+@media(max-width:640px){#discover{grid-template-columns:minmax(0,1fr);gap:10px}.find-scene{width:min(100%,210px);margin:auto}}
 </style>
 </head>
 <body>
@@ -9298,7 +9317,7 @@ function studyRecords(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
  for(const [id,e] of Object.entries(raw)){
   if(!cardIndex.has(id)||!e||typeof e!=='object')continue;
-  out[id]={pin:e.pin===true,answer:typeof e.answer==='string'?e.answer.slice(0,650):'',
+  out[id]={pin:e.pin===true,...(e.first===true?{first:true}:{}),...(e.returned===true?{returned:true}:{}),answer:typeof e.answer==='string'?e.answer.slice(0,650):'',
    status:['retry','secure'].includes(e.status)?e.status:'',date:validDateText(e.date)?e.date:'',
    visits:Number.isInteger(e.visits)&&e.visits>0?Math.min(e.visits,1000000):0,
    due:validDateText(e.due)?e.due:''};
@@ -9558,7 +9577,7 @@ function topicBrowse(subject='all',filter='any',back=null){
 function firstMove(t,ctx) {
  if(!t.move||t.guided)return '';
  const [question,yes,no]=t.move,opts=ctx.side?[no,yes]:[yes,no];
- return '<details class="sc-first" id="sc-first" '+(ctx.scaffold||ctx.opened||ctx.move?'open':'')+'>'+
+ return '<details class="sc-first" id="sc-first" '+'open'+'>'+
  '<summary>Try a first step</summary><p id="sc-miniq">'+esc(question)+'</p>'+
  '<div role="group" class="button-line" aria-labelledby="sc-miniq">'+
  opts.map((v,i)=>'<button type="button" class="btn soft" data-sc-first="'+(i===ctx.side?1:2)+'">'+esc(v)+'</button>').join('')+
@@ -9589,7 +9608,7 @@ function topicCard(id,context){
    '<textarea id="sc-notes" maxlength="650" dir="auto" class="line-input" rows="3" placeholder="Write your thinking here…">'+esc(ctx.draft)+'</textarea>'+
    '<div id="sc-compare" class="button-line"><button class="btn primary" id="sc-reveal">Compare my answer</button></div>'+
    '<div id="sc-model" hidden><div class="feedback good" tabindex="-1" id="sc-feedback"><b>Model answer</b>'+esc(t.model)+'</div>'+
-   '<p class="fineprint">Check your reasoning. Other good explanations can work for open questions.</p><div class="button-line">'+
+   '<p class="fineprint">Compare your reasoning. Choose either answer below to earn a practice star.</p><div class="button-line">'+
    '<button class="btn soft" id="sc-retry">Practise again</button><button class="btn primary" id="sc-got">I got it</button></div></div>'+
    '<div id="sc-end" aria-live="polite"></div>'+
    '<details class="sc-citations"><summary>About this topic</summary><p>'+esc(levelName[t.level])+' · '+esc(t.framework.map(k=>frameName[k]).join(' · '))+'</p><p>'+esc(topicData[t.subject].scope)+'</p><ul>'+sourceLinks+'</ul><p>Links open online. These original examples are for practice. Your teacher sets the exact test content.</p></details></section>'+localNote()+'</div>',t.title);
@@ -9609,13 +9628,13 @@ function topicCard(id,context){
    function paintMove(){
     first.querySelectorAll('[data-sc-first]').forEach(b=>b.setAttribute('aria-pressed',String(ctx.move===Number(b.dataset.scFirst))));
     const tip=byId('sc-tip');
-    tip.textContent=ctx.move?(ctx.move===1?'That works. ':'Take another look. ')+t.move[3]:'';
+    tip.textContent=ctx.move?(ctx.move===1?'✓ First step solved. ':'Take another look. ')+t.move[3]:'';
     tip.className=ctx.move===1?'good':'';
    }
    paintMove();
    first.ontoggle=()=>{if(first.isConnected){ctx.opened=first.open;if(batch)save();}};
    first.querySelectorAll('[data-sc-first]').forEach(b=>b.onclick=()=>{
-     ctx.move=Number(b.dataset.scFirst);paintMove();if(batch)save();
+     ctx.move=Number(b.dataset.scFirst);if(ctx.move===1&&!topicState(t).first)changeTopic(t,{first:true});paintMove();if(batch)save();
      byId('sc-tip').scrollIntoView({block:'nearest'});
    });
  }
@@ -9628,7 +9647,7 @@ function topicCard(id,context){
    byId('sc-retry').setAttribute('aria-pressed',String(status==='retry'));
    byId('sc-got').setAttribute('aria-pressed',String(status==='secure'));
    const msg=status==='retry'?'Saved to Practise again in My journal.':data.status==='retry'?'You revisited this idea and now feel more confident.':'Self-check saved in My journal.';
-   byId('sc-end').innerHTML='<p>'+msg+'</p><button id="sc-next" class="btn primary">'+
+   byId('sc-end').innerHTML=topicReward(t)+'<p>'+msg+'</p><button id="sc-next" class="btn primary">'+
     (atEnd?(batch?'Finish session':'Back to topics'):'Next question')+icon('next')+'</button>'+
     (!batch&&!t.guided?'<div class="sc-match">'+projectLink(relatedProject(t))+'</div>':'');
    byId('sc-next').onclick=()=>{
@@ -9643,7 +9662,8 @@ function topicCard(id,context){
    const visits=(topicState(t).visits||0)+(ctx.rating?0:1);
    ctx.rating=status;
    if(!batch)state.cardRecent='';
-   changeTopic(t,{status,date:schoolDay(),visits});
+   const earlier=topicState(t).date;
+   changeTopic(t,{status,date:schoolDay(),visits,...(earlier&&earlier<schoolDay()?{returned:true}:{})});
    displayRating();reveal(byId('sc-next'));
  }
  byId('sc-retry').onclick=()=>rate('retry');byId('sc-got').onclick=()=>rate('secure');
@@ -11449,6 +11469,8 @@ el('publish').onclick=()=>{
 function openReport(){
  if(!report)return;
  view('report');const trials=report.tested;
+ if(!el('ff-stars'))el('seeFair').insertAdjacentHTML('beforebegin','<p id="ff-stars"></p>');
+ el('ff-stars').textContent='★ '+pathStars('race')+' of 12 path stars';
  if(!el('ff-path')){
    const back=document.createElement('button');
    back.id='ff-path';back.textContent='My learning path';back.type='button';
@@ -11821,7 +11843,7 @@ function quiz(id,repeatIndex){
     const breakNote=stop?(q.index===2?'Three checks saved. The next set uses these ideas in different situations.':'Six checks saved. You can stop here or revisit the questions for practice.'):'';
     notice.tabIndex=-1;
     notice.innerHTML='<div class="feedback '+(ok?'good':'')+'"><b>'+title+'</b>'+esc(task.why)+'</div>'+
-      '<p class="check-progress">'+esc(reviewStatus(id))+'</p>'+(breakNote?'<p class="check-break">'+esc(breakNote)+'</p>':'');
+      (ok?starLine(id):'')+'<p class="check-progress">'+esc(reviewStatus(id))+'</p>'+(breakNote?'<p class="check-break">'+esc(breakNote)+'</p>':'');
     controls.innerHTML='<button class="btn '+(stop?'primary':'soft')+'" data-go="revise">Back to test prep</button>'+
       '<button id="another" class="btn '+(stop||!ok?'soft':'primary')+'">'+again+'</button>'+
       (!ok?'<button class="btn primary" id="retry-check">Retry this one</button>':'');
@@ -12076,6 +12098,73 @@ for(const id of ids){
  pathForCard.set(topic.id,id);
 }
 
+// Short, reversible investigations. Only the project records pupil progress.
+// All scenes have a static final state and an equivalent text observation.
+const discovery=(()=>{
+ const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const dot=(x,y,r,c='#ffcb66')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ const label=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="white" font-size="15" font-weight="bold">${t}</text>`;
+ const move=(x,y,body)=>`<g transform="translate(${x} ${y})"><g data-glide="${x},${y}">${body}</g></g>`;
+ const boat='<path d="M-23 0H23L12 10H-15Z" fill="#ffaf59"/><path d="M-2 -33V-3H-20ZM2 -26L19 -3H2Z" fill="#fff4dd"/>';
+ const hill='<path d="M0 110L52 49 81 72 170 14 240 90V120H0Z" fill="#396885"/><path d="M0 120L88 68 133 103 200 57 240 80V120" fill="#237b78"/>';
+ const labs={
+ mathematics:['maths','With 20 m of fence, which pen gives the oryx most space?',['1 × 9','3 × 7','5 × 5'],i=>{
+  const a=1+2*i,b=10-a;
+  return [repeat(a*b,j=>move(120+(j%b-b/2)*17,48+(Math.floor(j/b)-a/2)*17,'<rect width="16" height="16" rx="2" fill="#72e1bd"/>'))+label(120,112,a*b+' m²'),
+  a+' × '+b+' = '+a*b+' m². '+(i===2?'The square wins. Compare the long, thin pen.':'Same fence. Try a more square shape.')];
+ }],
+ physics:['physics2','A buggy starts at rest. Which net force gets it to the flag in 4 s? Mass 1 kg.',['1 N','2 N','3 N'],i=>{
+  const d=8*(i+1);
+  return ['<path stroke="#71c8ce" d="M10 80H230M142 80V14"/><path fill="#ff8568" d="M142 14h28l-9 9 9 9h-28Z"/>'+move(30+7*d,72,boat+dot(-12,4,6)+dot(11,4,6))+label(142,104,'16 m'),
+  'After 4 s the buggy is at '+d+' m. '+['Short of the flag. Try doubling the force.','Right on the flag. What if the force increases?','Past the flag. Try less force.'][i]];
+ }],
+ chemistry:['chemistry','Can you turn ice into steam without losing a single particle? Closed container.',['Freeze','Melt','Boil'],i=>[
+  '<rect x="12" y="7" width="216" height="106" rx="10" fill="none" stroke="#8acbdf"/>'+repeat(12,j=>move([87+j%4*22,34+j%6*33+(j<6?9:0),30+j%4*58+(j%3)*5][i],[48+Math.floor(j/4)*22,98-Math.floor(j/6)*19,20+Math.floor(j/4)*33+j%3*6][i],dot(0,0,9,'#73deef')+dot(-3,-3,2,'white'))),
+  ['Ice has 12 particles in a regular pattern. Try melting it.','Liquid water still has 12, close together but less ordered. Try boiling.','All 12 are still here. Water vapour fills the container. Can you reverse it?'][i]]],
+ biology:['biology2','Grass → rabbit → owl. If rabbits leave, what could reconnect this food chain?',['More grass','A grass-eating mouse','Another owl'],i=>[
+  '<path stroke="#92efd0" stroke-width="3" stroke-dasharray="5 4" d="M42 57H95'+(i===1?'M145 57H195':'')+'"/><path d="M30 72L12 42 29 54 32 26 38 52 51 39 40 72Z" fill="#91da88"/>'+dot(208,54,22,'#d78260')+dot(199,51,8)+dot(217,51,8)+dot(199,51,4,'black')+dot(217,51,4,'black')+move(119,56,i===1?dot(0,0,15,'#ccc')+dot(-11,-11,8,'#eee')+dot(7,-3,3,'black'):label(0,4,'?'))+label(32,101,'Grass')+label(120,101,i===1?'Mouse':'Gap')+label(205,101,'Owl'),
+  ['Grass supplies energy. Which animal can eat it?','Connected! This owl eats mice. Energy can pass from grass to mouse to owl.','Two hungry owls. Find prey that eats grass.'][i]]],
+ english:['english','The boat ___ into the harbour. Can one verb make the arrival feel dangerous?',['glided','drifted','lurched'],i=>[
+  '<rect width="240" height="120" fill="'+['#347792','#566c86','#343451'][i]+'"/>'+dot(188,29,16)+hill+'<rect y="82" width="240" height="38" fill="#174358"/>'+move(125,76,'<g transform="rotate('+[0,6,-22][i]+')">'+boat+'</g>')+repeat(6,j=>'<path d="M'+j*40+' 99q10 -'+[2,5,15][i]+' 20 0t20 0" stroke="#93ebee" fill="none"/>'),
+  ['Glided suggests smooth, controlled movement. Try taking away control.','Drifted suggests the current is in charge. Can you make it sudden?','Lurched suggests sudden, unsteady movement. Try changing the mood back.'][i]]],
+ geography:['geography','Two trails climb 100 m. Which has the gentler average gradient? Choose the horizontal distance.',['200 m','400 m','600 m'],i=>[
+  hill+'<path d="M20 99H'+(80+i*60)+'V39Z" fill="#132e47" stroke="#ffd879" stroke-width="3"/>'+dot(20,99,5)+dot(80+i*60,39,5)+label(80+i*60,28,'100 m'),
+  'Rise ÷ run = 1 in '+(2+i*2)+'. '+(i===2?'Gentlest of the three. Same climb spread over more ground.':'Try spreading the climb over more ground.')]],
+ history:['history','A ceramic fragment turns up at Qalhat. Which clue best suggests overseas trade?',['Blue glaze','A ship design','Clay traced abroad'],i=>[
+  move(120,55,'<path d="M-49 -36Q0 -23 49 -36L32 12 8 36 -30 17Z" fill="#ffc680"/><path d="M-46 -30Q0 -17 46 -30" stroke="#147999" stroke-width="7"/>'+(i===1?'<g transform="translate(0 6) scale(.65)">'+boat+'</g>':i===2?repeat(18,j=>dot(j*17%51-23,j*13%31-14,2,'#883e24')):''))+label(120,111,'Qalhat • model find'),
+  ['Colour alone cannot locate the workshop. Try another clue.','A ship shows the design, but where did the material come from?','Foreign clay suggests movement. Trade is possible. A gift could travel too.'][i]]],
+ ict:['computing','A loop draws two tiles each time. How many repeats fill all eight spaces exactly?',['Repeat 2','Repeat 4','Repeat 5'],i=>{
+  const n=[4,8,10][i];
+  return [repeat(8,j=>'<rect x="'+(20+j*25)+'" y="32" width="23" height="26" fill="none" stroke="#aae6eb"/>')+repeat(n,j=>move(32+j%8*25,j<8?45:84,dot(0,0,10,j>=8?'#ff906a':j%2?'#73e2c1':'#ffcb66')))+label(148,96,n+' tiles'),
+  ['Four empty spaces. Try doubling the repeats.','Exactly eight! What happens with one more repeat?','Two extra tiles. How many repeats can you remove?'][i]];
+ }],
+ arabic:['arabic','Face the market ahead. Which sign takes you to the boat on your right?',['يسارًا','إلى الأمام','يمينًا'],i=>[
+  '<path stroke="#548990" stroke-width="23" d="M120 120V15M20 65H220"/>'+hill.replaceAll('fill=', 'opacity=".22" fill=')+'<g transform="translate(208 60)">'+boat+'</g>'+move([32,120,206][i],[65,23,65][i],dot(0,0,11)+dot(0,0,5,'#14364b'))+label(120,110,'Start'),
+  ['Left leads away from the boat. Try another sign.','Straight ahead takes you to the market. Try turning right.','Right takes you to the boat. Can you find the way straight ahead?'][i]]]
+ };
+ function mount(id){
+  const [path,q,choices,scene]=labs[id],root=byId('discover');
+  root.innerHTML='<div class="find-scene" aria-hidden="true"></div><div><strong>'+q+'</strong><div class="find-row">'+choices.map((c,i)=>'<button aria-pressed="false" '+(id==='arabic'?'lang="ar" dir="rtl"':'')+'>'+c+'</button>').join('')+'</div><div role="status"></div><button class="textbtn">Try the project · '+esc(missions[path].title)+'</button></div>';
+  const frame=root.firstChild,buttons=[...root.querySelectorAll('[aria-pressed]')];
+  function show(i,play){
+   const [svg,note]=scene(i);
+   const old=[...frame.querySelectorAll('[data-glide]')].map(el=>el.dataset.glide.split(',').map(Number));
+   frame.innerHTML='<svg viewBox="0 0 240 120" width="240" height="120">'+svg+'</svg>';
+   if(!play)return;
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+   root.querySelector('[role=status]').textContent=note;
+   if(motionEnabled()&&!state.options.focus)frame.querySelectorAll('[data-glide]').forEach((el,j)=>{
+    const [x,y]=el.dataset.glide.split(',').map(Number),[a,b]=id==='physics'?[30,y]:old[j]||[x,120];
+    el.animate([{transform:'translate('+(a-x)+'px,'+(b-y)+'px)'},{transform:'translate(0,0)'}],{duration:id==='physics'?950:480,easing:id==='physics'?'cubic-bezier(.33,0,.67,.33)':'ease-out'});
+   });
+  }
+  show(0,false);
+  buttons.forEach((b,i)=>b.onclick=()=>show(i,true));
+  root.querySelector('.textbtn').onclick=()=>openProject(path);
+ }
+ return {mount};
+})();
+
 // One learning path for every project. Activities supply the subject-specific
 // models, tasks and exhibits. Navigation, sequencing and evidence live here.
 const pathway = [
@@ -12097,11 +12186,12 @@ const engCredits=id=>modules.engine.projectCredits(state.engineering,projectForP
 const cleanEngineering=raw=>modules.engine.importProgress(JSON.stringify(raw),engineeringUnits);
 const engUnit=id=>learningPath(id);
 function cleanJourney(raw){
- const result={id:'',part:'',tiles:{},practice:{}};
+ const result={id:'',part:'',tiles:{},practice:{},best:{}};
  if(ids.includes(raw?.id)&&[...pathway.map(s=>s.key),'build','path'].includes(raw.part)){
   result.id=raw.id;result.part=raw.part;
  }
  for(const id of ids){
+   const best=raw?.best?.[id];if(Number.isInteger(best)&&best>0&&best<=3)result.best[id]=best;
    const n=raw?.practice?.[id];
    if(Number.isSafeInteger(n)&&n>0)result.practice[id]=Math.min(100000,n);
    const t=raw?.tiles?.[id];
@@ -12129,7 +12219,7 @@ function pathReturn(id,txt){
 }
 function pathNext(id){
  const next=nextPart(id);
- return '<div class="journey-next">'+(next?
+ return starLine(id)+'<div class="journey-next">'+(next?
    '<button class="btn primary" data-'+next.action+'="'+id+'">'+esc('Next · '+next.name)+icon('next')+'</button>':
    stamp(id))+pathReturn(id)+'</div>';
 }
@@ -12205,27 +12295,28 @@ function subjectPage(subject,restore=null){
  const rows=g.items.map((id,i)=>{
   const {topic,project}=pathsById.get(id);
   const status=active(id)?'In progress':pathCount(id)===4?'Complete':pathCount(id)?pathCount(id)+' of 4 steps':'';
-  return '<button class="map-path" data-path="'+id+'"><span class="map-index">'+(pathCount(id)===4?icon('tick'):i+1)+'</span><span><b>'+esc(topic.skill)+'</b><small>'+esc(project.title)+'</small>'+(status?'<em>'+status+'</em>':'')+'</span>'+icon('next')+'</button>';
+  return '<button class="map-path" data-path="'+id+'"><span class="map-index">'+(pathCount(id)===4?icon('tick'):i+1)+'</span><span><b>'+esc(topic.skill)+'</b><small>'+esc(project.title)+'</small>'+(status?'<em>'+status+'</em>':'')+(pathStars(id)?starLine(id):'')+'</span>'+icon('next')+'</button>';
  }).join('');
  const blocks=strands.map((strand,i)=>{
   const cards=topics.filter(t=>t.strand===strand).map(t=>{
     const item=topicState(t);
-    const note=[item.pin?'On test list':'',item.status==='retry'?'Try again':item.status==='secure'?'Practised':item.answer?'Started':t.guided?'With teacher':''].filter(Boolean).join(' · ');
+    const note=[item.status?'★':item.first?'✓ First step':'',item.pin?'On test list':'',item.status==='retry'?'Try again':item.status==='secure'?'Practised':item.answer?'Started':t.guided?'With teacher':''].filter(Boolean).join(' · ');
     return '<button class="map-topic" data-topic="'+t.id+'"><span>'+esc(t.title)+(note?'<small>'+note+'</small>':'')+'</span>'+icon('next')+'</button>';
   }).join('');
-  return '<section class="map-group"><h3 id="area-'+i+'" tabindex="-1">'+esc(strand)+'</h3>'+cards+'<button class="map-back" data-jump="map-topics">↑ Topic areas</button></section>';
+  return '<section class="map-group"><h3 id="area-'+i+'" tabindex="-1">'+esc(strand)+areaLine(topics.find(t=>t.strand===strand))+'</h3>'+cards+'<button class="map-back" data-jump="map-topics">↑ Topic areas</button></section>';
  }).join('');
  const jump=(target,title)=>'<button data-jump="'+target+'">'+esc(title)+'</button>';
  const pick=next?'<button class="btn primary" id="map-start">'+(underway(next)?'Continue':'Start here')+' · '+esc(subjects[next].skill)+icon('next')+'</button>':'<button class="btn primary" data-fair-group="'+subject+'">See my projects</button>';
  transition('subject','<div class="subject-map"><div class="actionbar"><button class="back" data-go="today">'+icon('back')+'All subjects</button><button class="textbtn" data-prep="'+subject+'">'+icon('revise')+'Test prep</button></div>'+
   '<section class="subject-heading map-head"><div><h1 id="map-title" tabindex="-1">'+groupTitle(g)+'</h1>'+pick+'</div><img src="'+art[g.image]+'" alt=""></section>'+
   '<div class="map-links" aria-label="Jump to a section">'+jump('map-paths','Learning paths')+jump('map-topics','All '+topics.length+' topics')+'</div>'+
-  '<div class="map-columns"><section class="map-paths"><h2 id="map-paths" tabindex="-1">Learning paths ('+g.items.length+')</h2><p>Learn by making a project.</p>'+rows+
+  '<section id="discover" aria-label="Try an experiment"></section><div class="map-columns"><section class="map-paths"><h2 id="map-paths" tabindex="-1">Learning paths ('+g.items.length+')</h2><p>Learn by making a project.</p>'+rows+
   '<button class="textbtn" data-fair-group="'+subject+'">'+icon('fair')+'My exhibits</button></section>'+
   '<section class="map-topics"><h2 id="map-topics" tabindex="-1">All topics ('+topics.length+')</h2><p>Choose a short task or jump to an area.</p>'+
   '<div class="map-links">'+strands.map((s,i)=>jump('area-'+i,s)).join('')+'</div>'+blocks+
   '<div class="journey-tools">'+cardButton(subject,'Search and filter','textbtn')+(sciGroups.includes(subject)?cardButton('combined','Combine all three sciences','textbtn'):'')+'</div></section></div>'+
   '<div class="map-up">'+jump('map-title','↑ Back to top')+'</div>'+localNote()+'</div>',g.name);
+ discovery.mount(subject);
  const focusAt=(el,y)=>{
   el.focus({preventScroll:true});
   if(y!==undefined)window.scrollTo(0,y);else el.scrollIntoView({block:'start'});
@@ -12265,7 +12356,7 @@ function learningPath(id){
  }).join('');
  transition('topic','<div class="narrow"><div class="actionbar"><button class="back" data-subject="'+g.id+'">'+icon('back')+esc(g.name)+'</button><button class="textbtn" data-prep="'+g.id+'">Test prep</button></div>'+
   '<section class="subject-heading arrive path-head"><div><div class="eyebrow">'+esc(g.name)+' · '+pathCount(id)+' of 4 complete</div><h1>'+esc(t.hook)+'</h1><p>'+esc(t.summary)+'</p></div><img alt="" src="'+art[id]+'"></section>'+
-  '<div class="jr-steps">'+buttons+'</div>'+(done.every(Boolean)?stamp(id):'')+
+  starLine(id)+'<p class="fineprint">3 exploration stars · 2 puzzles · 1 project · 6 different review questions</p><div class="jr-steps">'+buttons+'</div>'+(done.every(Boolean)?stamp(id):'')+
   '<section class="jr-reading"><div><div class="eyebrow">'+icon('idea')+'Worked example</div><h3>'+esc(worked.title)+'</h3></div><button class="btn soft" data-reopen="'+worked.id+'">Try it'+icon('next')+'</button></section>'+
   (projectForPath(id)?engPracticePanel(id)+projectAlbum(id):'')+
   '<div class="journey-tools">'+cardButton(g.id,'More topics','textbtn')+'<button class="textbtn" data-go="journal">'+icon('journal')+'My journal</button></div>'+localNote()+'</div>',t.hook);
@@ -12288,7 +12379,7 @@ function sequenceGame(id){
  function draw(){
   const piece=(n,k)=>'<button class="jr-piece" data-piece="'+n+'" aria-pressed="'+(k>=0)+'" '+(s.won?'disabled':'')+'><b>'+(k<0?'+':k+1)+'</b><span>'+esc(tiles[n])+'</span></button>';
   board.innerHTML='<div class="jr-solution">'+[0,1,2].map(k=>s.picks.length>k?piece(s.picks[k],k):'<div class="jr-slot">'+(k+1)+'</div>').join('')+'</div><div class="jr-pool">'+s.order.filter(n=>!s.picks.includes(n)).map(n=>piece(n,-1)).join('')+'</div>';
-  note.innerHTML=s.won?'<div class="feedback good"><b>That order works.</b>'+esc(why)+'</div>':s.help?'<div class="feedback"><b>Start here</b>'+esc(tiles[0])+'</div>':'';
+  note.innerHTML=s.won?'<div class="feedback good"><b>That order works.</b>'+esc(why)+'<br>'+starLine(id)+'</div>':s.help?'<div class="feedback"><b>Start here</b>'+esc(tiles[0])+'</div>':'';
   actions.innerHTML=s.won?'<button class="btn primary" id="jr-next">'+(s.index?'Save practice star':'Next puzzle')+icon('next')+'</button>':
    '<button class="btn primary" id="jr-check" '+(s.picks.length===3?'':'disabled')+'>Check order</button><button class="textbtn" id="jr-clue">Show first piece</button>';
   if(s.won){
@@ -12372,6 +12463,47 @@ function stampBook(){
  const finished=ids.filter(id=>pathCount(id)===4);
  if(!finished.length)return '';
  return '<section class="stamp-book"><h2>My path stamps</h2><p>One stamp for exploring, practising, creating and answering a review question correctly.</p><div class="stamp-grid">'+finished.map(id=>'<button class="stamp-card" data-path="'+id+'"><img alt="" src="'+art[id]+'">'+emblem(parentOf(id).id)+'<span>'+esc(subjects[id].skill)+'</span></button>').join('')+'</div></section>';
+}
+
+// Derive awards from evidence rather than a balance of spendable points.
+// One mark per distinct task. Using a clue or returning later cannot remove it.
+function pathStars(id){
+ const j=state.journey,w=progress(id),s=j.tiles[id];
+ const explore=state.completed[id]?3:Math.max(j.best[id]||0,w?w.step+Number(w.passed):0);
+ const puzzles=j.practice[id]?2:s?s.index+Number(s.won):0;
+ return explore+puzzles+Number(!!made(id))+new Set(historyOf(id).filter(x=>x.ok).map(x=>x.index)).size;
+}
+function starLine(id){
+ const n=pathStars(id);
+ return '<div class="fw-stars"><span aria-hidden="true">★</span> '+n+' of 12 path stars</div>';
+}
+function areaAward(t){
+ const rows=cardsIn(t.subject).filter(x=>x.strand===t.strand);
+ const n=rows.filter(x=>topicState(x).status).length;
+ return {n,total:rows.length,earned:n===rows.length};
+}
+function areaLine(t){
+ const {n,total,earned}=areaAward(t);
+ return '<span class="fw-area">'+(earned?'★ Area badge earned':n+' of '+total+' topic stars')+'</span>';
+}
+function topicReward(t){
+ const {n,total,earned}=areaAward(t),item=topicState(t);
+ const message=earned?'Area badge earned · '+t.strand:(total-n)+' more '+(total-n===1?'topic':'topics')+' for the '+t.strand+' badge';
+ return '<div class="fw-prize">'+emblem(earned&&bySubject(t.subject)?t.subject:'fair')+'<div><b>Topic star · '+n+' of '+total+'</b><p>'+esc(message)+'</p>'+(item.returned?'<small>Return badge · You revisited this on another day.</small>':'')+'</div></div>';
+}
+function rewardBook(){
+ const rows=scopeSections.map(([key,name])=>{
+  const topics=cardsIn(key),g=bySubject(key);
+  const total=topics.filter(t=>topicState(t).status).length;
+  const stars=g?g.items.reduce((n,id)=>n+pathStars(id),0):0;
+  const first=topics.filter(t=>topicState(t).first).length;
+  const again=topics.filter(t=>topicState(t).returned).length;
+  if(!total&&!stars&&!first)return '';
+  const badges=topics.filter((t,i)=>topics.findIndex(x=>x.strand===t.strand)===i&&areaAward(t).earned);
+  const counts=[total+' topic star'+(total===1?'':'s'),stars&&stars+' path star'+(stars===1?'':'s'),first&&first+' first step'+(first===1?'':'s'),again&&again+' return badge'+(again===1?'':'s')].filter(Boolean);
+  return '<div class="fw-collection">'+emblem(g?key:'fair')+'<div><b>'+esc(name)+'</b><p>'+counts.join(' · ')+'</p>'+badges.map(t=>'<span class="fw-badge">★ '+esc(t.strand)+'</span>').join('')+'</div></div>';
+ }).join('');
+ return rows?'<section class="panel fw-book"><h2>My stars and badges</h2><p>Stars record practice. Quick checks show what you can answer on your own.</p>'+rows+'</section>':'';
 }
 
 ;(()=>{
@@ -13123,7 +13255,7 @@ function askHint(level) {
 function report(outcome) {
   const writing=current()==='english' && progress(current()).step===2;
   const label=outcome.ok?(writing?'Saved as self-reviewed':'That works'):'Try this';
-  byId('response').innerHTML='<div class="feedback '+(outcome.ok?'good':'')+'" tabindex="-1"><b>'+label+'</b>'+esc(outcome.message)+'</div>';
+  byId('response').innerHTML='<div class="feedback '+(outcome.ok?'good':'')+'" tabindex="-1"><b>'+label+'</b>'+esc(outcome.message)+'</div>'+(outcome.ok?starLine(current()):'');
 }
 function buttons(){
   const id=current(), w=progress(id), stage=lessons[id].steps[w.step];
@@ -13145,6 +13277,7 @@ function buttons(){
       const answer=stage.check(w.data);
       if(!answer.ok)w.tries[w.step]++;
       w.passed=answer.ok;
+      if(answer.ok)state.journey.best[id]=Math.max(state.journey.best[id]||0,w.step+1);
       if(w.passed && w.step===2) {
         // Save immediately, even if the pupil leaves before opening the journal.
         const earlier=state.completed[id];
@@ -13212,7 +13345,7 @@ function journal() {
    '<p class="fineprint">'+(id==='english'?'Self-reviewed writing · ':'')+esc(reviewStatus(id))+'</p></div>'+
    '<button class="textbtn" data-entry="'+id+'" aria-label="Open '+esc(lessons[id].souvenir)+'">Open '+icon('next')+'</button></div>').join('');
   const running=ids.filter(i=>progress(i) && !(progress(i).passed && progress(i).step===2)).map(id=>topicRow(id,'study','Resume',label(id))).join('');
-  transition('journal','<div class="narrow"><h1>My journal</h1>'+pickedSummary('journal')+stampBook()+journeyRecord()+fairPanel()+achievements()+
+  transition('journal','<div class="narrow"><h1>My journal</h1>'+pickedSummary('journal')+rewardBook()+stampBook()+journeyRecord()+fairPanel()+achievements()+
     (cards?'<p class="lead">Revisit your work or add a new idea.</p><div class="list">'+cards+'</div>':'')+
     (running?'<div class="gridhead"><h2>In progress</h2></div>'+running:'')+
     (cards||running||journeyRecord()||ids.some(made)||Object.keys(state.fair.drafts).length||Object.keys(state.study).length?'':'<section class="panel empty"><h2>What will you make first?</h2><p>Finish a challenge to keep your model, story or music here.</p><div class="button-line"><button class="btn primary" data-study="science">Make an eclipse</button><button class="btn" data-go="today">Browse activities</button></div></section>')+

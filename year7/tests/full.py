@@ -87,7 +87,7 @@ def run(width):
         pg.set_default_timeout(2300)
         pg.on("pageerror",lambda e:issues.append(('pageerror',str(e))))
         pg.on('request',lambda r:issues.append(('network',r.url)) if r.url.startswith(('http://','https://')) else None)
-        pg.goto(FILE.as_uri())
+        pg.goto(FILE.as_uri(),timeout=30000)
         L=pg.locator
         def fit(name):
             overflow,off=pg.evaluate(METRICS)

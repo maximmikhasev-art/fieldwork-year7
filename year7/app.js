@@ -239,7 +239,7 @@ function askHint(level) {
 function report(outcome) {
   const writing=current()==='english' && progress(current()).step===2;
   const label=outcome.ok?(writing?'Saved as self-reviewed':'That works'):'Try this';
-  byId('response').innerHTML='<div class="feedback '+(outcome.ok?'good':'')+'" tabindex="-1"><b>'+label+'</b>'+esc(outcome.message)+'</div>';
+  byId('response').innerHTML='<div class="feedback '+(outcome.ok?'good':'')+'" tabindex="-1"><b>'+label+'</b>'+esc(outcome.message)+'</div>'+(outcome.ok?starLine(current()):'');
 }
 function buttons(){
   const id=current(), w=progress(id), stage=lessons[id].steps[w.step];
@@ -261,6 +261,7 @@ function buttons(){
       const answer=stage.check(w.data);
       if(!answer.ok)w.tries[w.step]++;
       w.passed=answer.ok;
+      if(answer.ok)state.journey.best[id]=Math.max(state.journey.best[id]||0,w.step+1);
       if(w.passed && w.step===2) {
         // Save immediately, even if the pupil leaves before opening the journal.
         const earlier=state.completed[id];
@@ -328,7 +329,7 @@ function journal() {
    '<p class="fineprint">'+(id==='english'?'Self-reviewed writing · ':'')+esc(reviewStatus(id))+'</p></div>'+
    '<button class="textbtn" data-entry="'+id+'" aria-label="Open '+esc(lessons[id].souvenir)+'">Open '+icon('next')+'</button></div>').join('');
   const running=ids.filter(i=>progress(i) && !(progress(i).passed && progress(i).step===2)).map(id=>topicRow(id,'study','Resume',label(id))).join('');
-  transition('journal','<div class="narrow"><h1>My journal</h1>'+pickedSummary('journal')+stampBook()+journeyRecord()+fairPanel()+achievements()+
+  transition('journal','<div class="narrow"><h1>My journal</h1>'+pickedSummary('journal')+rewardBook()+stampBook()+journeyRecord()+fairPanel()+achievements()+
     (cards?'<p class="lead">Revisit your work or add a new idea.</p><div class="list">'+cards+'</div>':'')+
     (running?'<div class="gridhead"><h2>In progress</h2></div>'+running:'')+
     (cards||running||journeyRecord()||ids.some(made)||Object.keys(state.fair.drafts).length||Object.keys(state.study).length?'':'<section class="panel empty"><h2>What will you make first?</h2><p>Finish a challenge to keep your model, story or music here.</p><div class="button-line"><button class="btn primary" data-study="science">Make an eclipse</button><button class="btn" data-go="today">Browse activities</button></div></section>')+

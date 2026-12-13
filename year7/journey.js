@@ -19,11 +19,12 @@ const engCredits=id=>modules.engine.projectCredits(state.engineering,projectForP
 const cleanEngineering=raw=>modules.engine.importProgress(JSON.stringify(raw),engineeringUnits);
 const engUnit=id=>learningPath(id);
 function cleanJourney(raw){
- const result={id:'',part:'',tiles:{},practice:{}};
+ const result={id:'',part:'',tiles:{},practice:{},best:{}};
  if(ids.includes(raw?.id)&&[...pathway.map(s=>s.key),'build','path'].includes(raw.part)){
   result.id=raw.id;result.part=raw.part;
  }
  for(const id of ids){
+   const best=raw?.best?.[id];if(Number.isInteger(best)&&best>0&&best<=3)result.best[id]=best;
    const n=raw?.practice?.[id];
    if(Number.isSafeInteger(n)&&n>0)result.practice[id]=Math.min(100000,n);
    const t=raw?.tiles?.[id];
@@ -51,7 +52,7 @@ function pathReturn(id,txt){
 }
 function pathNext(id){
  const next=nextPart(id);
- return '<div class="journey-next">'+(next?
+ return starLine(id)+'<div class="journey-next">'+(next?
    '<button class="btn primary" data-'+next.action+'="'+id+'">'+esc('Next · '+next.name)+icon('next')+'</button>':
    stamp(id))+pathReturn(id)+'</div>';
 }
@@ -127,27 +128,28 @@ function subjectPage(subject,restore=null){
  const rows=g.items.map((id,i)=>{
   const {topic,project}=pathsById.get(id);
   const status=active(id)?'In progress':pathCount(id)===4?'Complete':pathCount(id)?pathCount(id)+' of 4 steps':'';
-  return '<button class="map-path" data-path="'+id+'"><span class="map-index">'+(pathCount(id)===4?icon('tick'):i+1)+'</span><span><b>'+esc(topic.skill)+'</b><small>'+esc(project.title)+'</small>'+(status?'<em>'+status+'</em>':'')+'</span>'+icon('next')+'</button>';
+  return '<button class="map-path" data-path="'+id+'"><span class="map-index">'+(pathCount(id)===4?icon('tick'):i+1)+'</span><span><b>'+esc(topic.skill)+'</b><small>'+esc(project.title)+'</small>'+(status?'<em>'+status+'</em>':'')+(pathStars(id)?starLine(id):'')+'</span>'+icon('next')+'</button>';
  }).join('');
  const blocks=strands.map((strand,i)=>{
   const cards=topics.filter(t=>t.strand===strand).map(t=>{
     const item=topicState(t);
-    const note=[item.pin?'On test list':'',item.status==='retry'?'Try again':item.status==='secure'?'Practised':item.answer?'Started':t.guided?'With teacher':''].filter(Boolean).join(' · ');
+    const note=[item.status?'★':item.first?'✓ First step':'',item.pin?'On test list':'',item.status==='retry'?'Try again':item.status==='secure'?'Practised':item.answer?'Started':t.guided?'With teacher':''].filter(Boolean).join(' · ');
     return '<button class="map-topic" data-topic="'+t.id+'"><span>'+esc(t.title)+(note?'<small>'+note+'</small>':'')+'</span>'+icon('next')+'</button>';
   }).join('');
-  return '<section class="map-group"><h3 id="area-'+i+'" tabindex="-1">'+esc(strand)+'</h3>'+cards+'<button class="map-back" data-jump="map-topics">↑ Topic areas</button></section>';
+  return '<section class="map-group"><h3 id="area-'+i+'" tabindex="-1">'+esc(strand)+areaLine(topics.find(t=>t.strand===strand))+'</h3>'+cards+'<button class="map-back" data-jump="map-topics">↑ Topic areas</button></section>';
  }).join('');
  const jump=(target,title)=>'<button data-jump="'+target+'">'+esc(title)+'</button>';
  const pick=next?'<button class="btn primary" id="map-start">'+(underway(next)?'Continue':'Start here')+' · '+esc(subjects[next].skill)+icon('next')+'</button>':'<button class="btn primary" data-fair-group="'+subject+'">See my projects</button>';
  transition('subject','<div class="subject-map"><div class="actionbar"><button class="back" data-go="today">'+icon('back')+'All subjects</button><button class="textbtn" data-prep="'+subject+'">'+icon('revise')+'Test prep</button></div>'+
   '<section class="subject-heading map-head"><div><h1 id="map-title" tabindex="-1">'+groupTitle(g)+'</h1>'+pick+'</div><img src="'+art[g.image]+'" alt=""></section>'+
   '<div class="map-links" aria-label="Jump to a section">'+jump('map-paths','Learning paths')+jump('map-topics','All '+topics.length+' topics')+'</div>'+
-  '<div class="map-columns"><section class="map-paths"><h2 id="map-paths" tabindex="-1">Learning paths ('+g.items.length+')</h2><p>Learn by making a project.</p>'+rows+
+  '<section id="discover" aria-label="Try an experiment"></section><div class="map-columns"><section class="map-paths"><h2 id="map-paths" tabindex="-1">Learning paths ('+g.items.length+')</h2><p>Learn by making a project.</p>'+rows+
   '<button class="textbtn" data-fair-group="'+subject+'">'+icon('fair')+'My exhibits</button></section>'+
   '<section class="map-topics"><h2 id="map-topics" tabindex="-1">All topics ('+topics.length+')</h2><p>Choose a short task or jump to an area.</p>'+
   '<div class="map-links">'+strands.map((s,i)=>jump('area-'+i,s)).join('')+'</div>'+blocks+
   '<div class="journey-tools">'+cardButton(subject,'Search and filter','textbtn')+(sciGroups.includes(subject)?cardButton('combined','Combine all three sciences','textbtn'):'')+'</div></section></div>'+
   '<div class="map-up">'+jump('map-title','↑ Back to top')+'</div>'+localNote()+'</div>',g.name);
+ discovery.mount(subject);
  const focusAt=(el,y)=>{
   el.focus({preventScroll:true});
   if(y!==undefined)window.scrollTo(0,y);else el.scrollIntoView({block:'start'});
@@ -187,7 +189,7 @@ function learningPath(id){
  }).join('');
  transition('topic','<div class="narrow"><div class="actionbar"><button class="back" data-subject="'+g.id+'">'+icon('back')+esc(g.name)+'</button><button class="textbtn" data-prep="'+g.id+'">Test prep</button></div>'+
   '<section class="subject-heading arrive path-head"><div><div class="eyebrow">'+esc(g.name)+' · '+pathCount(id)+' of 4 complete</div><h1>'+esc(t.hook)+'</h1><p>'+esc(t.summary)+'</p></div><img alt="" src="'+art[id]+'"></section>'+
-  '<div class="jr-steps">'+buttons+'</div>'+(done.every(Boolean)?stamp(id):'')+
+  starLine(id)+'<p class="fineprint">3 exploration stars · 2 puzzles · 1 project · 6 different review questions</p><div class="jr-steps">'+buttons+'</div>'+(done.every(Boolean)?stamp(id):'')+
   '<section class="jr-reading"><div><div class="eyebrow">'+icon('idea')+'Worked example</div><h3>'+esc(worked.title)+'</h3></div><button class="btn soft" data-reopen="'+worked.id+'">Try it'+icon('next')+'</button></section>'+
   (projectForPath(id)?engPracticePanel(id)+projectAlbum(id):'')+
   '<div class="journey-tools">'+cardButton(g.id,'More topics','textbtn')+'<button class="textbtn" data-go="journal">'+icon('journal')+'My journal</button></div>'+localNote()+'</div>',t.hook);
@@ -210,7 +212,7 @@ function sequenceGame(id){
  function draw(){
   const piece=(n,k)=>'<button class="jr-piece" data-piece="'+n+'" aria-pressed="'+(k>=0)+'" '+(s.won?'disabled':'')+'><b>'+(k<0?'+':k+1)+'</b><span>'+esc(tiles[n])+'</span></button>';
   board.innerHTML='<div class="jr-solution">'+[0,1,2].map(k=>s.picks.length>k?piece(s.picks[k],k):'<div class="jr-slot">'+(k+1)+'</div>').join('')+'</div><div class="jr-pool">'+s.order.filter(n=>!s.picks.includes(n)).map(n=>piece(n,-1)).join('')+'</div>';
-  note.innerHTML=s.won?'<div class="feedback good"><b>That order works.</b>'+esc(why)+'</div>':s.help?'<div class="feedback"><b>Start here</b>'+esc(tiles[0])+'</div>':'';
+  note.innerHTML=s.won?'<div class="feedback good"><b>That order works.</b>'+esc(why)+'<br>'+starLine(id)+'</div>':s.help?'<div class="feedback"><b>Start here</b>'+esc(tiles[0])+'</div>':'';
   actions.innerHTML=s.won?'<button class="btn primary" id="jr-next">'+(s.index?'Save practice star':'Next puzzle')+icon('next')+'</button>':
    '<button class="btn primary" id="jr-check" '+(s.picks.length===3?'':'disabled')+'>Check order</button><button class="textbtn" id="jr-clue">Show first piece</button>';
   if(s.won){
@@ -294,4 +296,45 @@ function stampBook(){
  const finished=ids.filter(id=>pathCount(id)===4);
  if(!finished.length)return '';
  return '<section class="stamp-book"><h2>My path stamps</h2><p>One stamp for exploring, practising, creating and answering a review question correctly.</p><div class="stamp-grid">'+finished.map(id=>'<button class="stamp-card" data-path="'+id+'"><img alt="" src="'+art[id]+'">'+emblem(parentOf(id).id)+'<span>'+esc(subjects[id].skill)+'</span></button>').join('')+'</div></section>';
+}
+
+// Derive awards from evidence rather than a balance of spendable points.
+// One mark per distinct task. Using a clue or returning later cannot remove it.
+function pathStars(id){
+ const j=state.journey,w=progress(id),s=j.tiles[id];
+ const explore=state.completed[id]?3:Math.max(j.best[id]||0,w?w.step+Number(w.passed):0);
+ const puzzles=j.practice[id]?2:s?s.index+Number(s.won):0;
+ return explore+puzzles+Number(!!made(id))+new Set(historyOf(id).filter(x=>x.ok).map(x=>x.index)).size;
+}
+function starLine(id){
+ const n=pathStars(id);
+ return '<div class="fw-stars"><span aria-hidden="true">★</span> '+n+' of 12 path stars</div>';
+}
+function areaAward(t){
+ const rows=cardsIn(t.subject).filter(x=>x.strand===t.strand);
+ const n=rows.filter(x=>topicState(x).status).length;
+ return {n,total:rows.length,earned:n===rows.length};
+}
+function areaLine(t){
+ const {n,total,earned}=areaAward(t);
+ return '<span class="fw-area">'+(earned?'★ Area badge earned':n+' of '+total+' topic stars')+'</span>';
+}
+function topicReward(t){
+ const {n,total,earned}=areaAward(t),item=topicState(t);
+ const message=earned?'Area badge earned · '+t.strand:(total-n)+' more '+(total-n===1?'topic':'topics')+' for the '+t.strand+' badge';
+ return '<div class="fw-prize">'+emblem(earned&&bySubject(t.subject)?t.subject:'fair')+'<div><b>Topic star · '+n+' of '+total+'</b><p>'+esc(message)+'</p>'+(item.returned?'<small>Return badge · You revisited this on another day.</small>':'')+'</div></div>';
+}
+function rewardBook(){
+ const rows=scopeSections.map(([key,name])=>{
+  const topics=cardsIn(key),g=bySubject(key);
+  const total=topics.filter(t=>topicState(t).status).length;
+  const stars=g?g.items.reduce((n,id)=>n+pathStars(id),0):0;
+  const first=topics.filter(t=>topicState(t).first).length;
+  const again=topics.filter(t=>topicState(t).returned).length;
+  if(!total&&!stars&&!first)return '';
+  const badges=topics.filter((t,i)=>topics.findIndex(x=>x.strand===t.strand)===i&&areaAward(t).earned);
+  const counts=[total+' topic star'+(total===1?'':'s'),stars&&stars+' path star'+(stars===1?'':'s'),first&&first+' first step'+(first===1?'':'s'),again&&again+' return badge'+(again===1?'':'s')].filter(Boolean);
+  return '<div class="fw-collection">'+emblem(g?key:'fair')+'<div><b>'+esc(name)+'</b><p>'+counts.join(' · ')+'</p>'+badges.map(t=>'<span class="fw-badge">★ '+esc(t.strand)+'</span>').join('')+'</div></div>';
+ }).join('');
+ return rows?'<section class="panel fw-book"><h2>My stars and badges</h2><p>Stars record practice. Quick checks show what you can answer on your own.</p>'+rows+'</section>':'';
 }

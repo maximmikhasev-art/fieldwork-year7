@@ -22,7 +22,7 @@ function studyRecords(raw){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return out;
  for(const [id,e] of Object.entries(raw)){
   if(!cardIndex.has(id)||!e||typeof e!=='object')continue;
-  out[id]={pin:e.pin===true,answer:typeof e.answer==='string'?e.answer.slice(0,650):'',
+  out[id]={pin:e.pin===true,...(e.first===true?{first:true}:{}),...(e.returned===true?{returned:true}:{}),answer:typeof e.answer==='string'?e.answer.slice(0,650):'',
    status:['retry','secure'].includes(e.status)?e.status:'',date:validDateText(e.date)?e.date:'',
    visits:Number.isInteger(e.visits)&&e.visits>0?Math.min(e.visits,1000000):0,
    due:validDateText(e.due)?e.due:''};
@@ -282,7 +282,7 @@ function topicBrowse(subject='all',filter='any',back=null){
 function firstMove(t,ctx) {
  if(!t.move||t.guided)return '';
  const [question,yes,no]=t.move,opts=ctx.side?[no,yes]:[yes,no];
- return '<details class="sc-first" id="sc-first" '+(ctx.scaffold||ctx.opened||ctx.move?'open':'')+'>'+
+ return '<details class="sc-first" id="sc-first" '+'open'+'>'+
  '<summary>Try a first step</summary><p id="sc-miniq">'+esc(question)+'</p>'+
  '<div role="group" class="button-line" aria-labelledby="sc-miniq">'+
  opts.map((v,i)=>'<button type="button" class="btn soft" data-sc-first="'+(i===ctx.side?1:2)+'">'+esc(v)+'</button>').join('')+
@@ -313,7 +313,7 @@ function topicCard(id,context){
    '<textarea id="sc-notes" maxlength="650" dir="auto" class="line-input" rows="3" placeholder="Write your thinking here…">'+esc(ctx.draft)+'</textarea>'+
    '<div id="sc-compare" class="button-line"><button class="btn primary" id="sc-reveal">Compare my answer</button></div>'+
    '<div id="sc-model" hidden><div class="feedback good" tabindex="-1" id="sc-feedback"><b>Model answer</b>'+esc(t.model)+'</div>'+
-   '<p class="fineprint">Check your reasoning. Other good explanations can work for open questions.</p><div class="button-line">'+
+   '<p class="fineprint">Compare your reasoning. Choose either answer below to earn a practice star.</p><div class="button-line">'+
    '<button class="btn soft" id="sc-retry">Practise again</button><button class="btn primary" id="sc-got">I got it</button></div></div>'+
    '<div id="sc-end" aria-live="polite"></div>'+
    '<details class="sc-citations"><summary>About this topic</summary><p>'+esc(levelName[t.level])+' · '+esc(t.framework.map(k=>frameName[k]).join(' · '))+'</p><p>'+esc(topicData[t.subject].scope)+'</p><ul>'+sourceLinks+'</ul><p>Links open online. These original examples are for practice. Your teacher sets the exact test content.</p></details></section>'+localNote()+'</div>',t.title);
@@ -333,13 +333,13 @@ function topicCard(id,context){
    function paintMove(){
     first.querySelectorAll('[data-sc-first]').forEach(b=>b.setAttribute('aria-pressed',String(ctx.move===Number(b.dataset.scFirst))));
     const tip=byId('sc-tip');
-    tip.textContent=ctx.move?(ctx.move===1?'That works. ':'Take another look. ')+t.move[3]:'';
+    tip.textContent=ctx.move?(ctx.move===1?'✓ First step solved. ':'Take another look. ')+t.move[3]:'';
     tip.className=ctx.move===1?'good':'';
    }
    paintMove();
    first.ontoggle=()=>{if(first.isConnected){ctx.opened=first.open;if(batch)save();}};
    first.querySelectorAll('[data-sc-first]').forEach(b=>b.onclick=()=>{
-     ctx.move=Number(b.dataset.scFirst);paintMove();if(batch)save();
+     ctx.move=Number(b.dataset.scFirst);if(ctx.move===1&&!topicState(t).first)changeTopic(t,{first:true});paintMove();if(batch)save();
      byId('sc-tip').scrollIntoView({block:'nearest'});
    });
  }
@@ -352,7 +352,7 @@ function topicCard(id,context){
    byId('sc-retry').setAttribute('aria-pressed',String(status==='retry'));
    byId('sc-got').setAttribute('aria-pressed',String(status==='secure'));
    const msg=status==='retry'?'Saved to Practise again in My journal.':data.status==='retry'?'You revisited this idea and now feel more confident.':'Self-check saved in My journal.';
-   byId('sc-end').innerHTML='<p>'+msg+'</p><button id="sc-next" class="btn primary">'+
+   byId('sc-end').innerHTML=topicReward(t)+'<p>'+msg+'</p><button id="sc-next" class="btn primary">'+
     (atEnd?(batch?'Finish session':'Back to topics'):'Next question')+icon('next')+'</button>'+
     (!batch&&!t.guided?'<div class="sc-match">'+projectLink(relatedProject(t))+'</div>':'');
    byId('sc-next').onclick=()=>{
@@ -367,7 +367,8 @@ function topicCard(id,context){
    const visits=(topicState(t).visits||0)+(ctx.rating?0:1);
    ctx.rating=status;
    if(!batch)state.cardRecent='';
-   changeTopic(t,{status,date:schoolDay(),visits});
+   const earlier=topicState(t).date;
+   changeTopic(t,{status,date:schoolDay(),visits,...(earlier&&earlier<schoolDay()?{returned:true}:{})});
    displayRating();reveal(byId('sc-next'));
  }
  byId('sc-retry').onclick=()=>rate('retry');byId('sc-got').onclick=()=>rate('secure');

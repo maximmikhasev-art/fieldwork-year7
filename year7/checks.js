@@ -235,7 +235,7 @@ function quiz(id,repeatIndex){
     const breakNote=stop?(q.index===2?'Three checks saved. The next set uses these ideas in different situations.':'Six checks saved. You can stop here or revisit the questions for practice.'):'';
     notice.tabIndex=-1;
     notice.innerHTML='<div class="feedback '+(ok?'good':'')+'"><b>'+title+'</b>'+esc(task.why)+'</div>'+
-      '<p class="check-progress">'+esc(reviewStatus(id))+'</p>'+(breakNote?'<p class="check-break">'+esc(breakNote)+'</p>':'');
+      (ok?starLine(id):'')+'<p class="check-progress">'+esc(reviewStatus(id))+'</p>'+(breakNote?'<p class="check-break">'+esc(breakNote)+'</p>':'');
     controls.innerHTML='<button class="btn '+(stop?'primary':'soft')+'" data-go="revise">Back to test prep</button>'+
       '<button id="another" class="btn '+(stop||!ok?'soft':'primary')+'">'+again+'</button>'+
       (!ok?'<button class="btn primary" id="retry-check">Retry this one</button>':'');

@@ -66,7 +66,7 @@ extras='fair playScience playTech playWords engProjects engPractice engImport'.s
 style=font_css+'\n'.join((shared/f'{name}.css').read_text() for name in ('project-art','models','place-support'))
 style+='\n'.join((root/f'{name}.css').read_text() for name in ['shell',*modules,'engLessons','hub','scope',*extras,'checks','connect','journey'])
 code+='const topicData = '+json.dumps(data,ensure_ascii=False)+';\nconst art = '+json.dumps(art)+';\n'
-code+='\n'.join((root/f'{name}.js').read_text() for name in ['core',*modules,'engLessons','teaching','catalogue','transfer','scope',*extras,'photo','checks','sequenceBank','links','journey'])
+code+='\n'.join((root/f'{name}.js').read_text() for name in ['core',*modules,'engLessons','teaching','catalogue','transfer','scope',*extras,'photo','checks','sequenceBank','links','discover','journey'])
 code+='\n'+client+(root/'app.js').read_text()
 assert '</script' not in code.lower()
 content=(root/'shell.html').read_text().replace('/*STYLES*/',style).replace('/*APP*/',code).replace('FONT_LICENCES','\n'.join(licences).replace('--','—'))

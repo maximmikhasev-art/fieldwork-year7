@@ -80,3 +80,13 @@ done
 ```
 
 The tests use disposable browser profiles. The online test uses a simulated record service. To test a deployment use a new synthetic record, restore it in a second browser, verify a draft answer, then remove only the synthetic record.
+
+## Finding work and earning rewards
+
+Open any subject to see all learning paths and all short tasks under their area headings. The jump buttons scroll within the page. The search and filter screen remains optional. Choosing Topics from a short task returns to its original position.
+
+Each path holds 12 stars. Three are for the exploration steps, two for ordering puzzles, one for creating an exhibit and six for correctly answering different review questions. A corrected answer can earn the star. The review history records first attempts separately. Completing the four parts earns a path stamp, even when there are additional review questions to practise.
+
+A short topic has one practice star for comparing work and choosing a self-assessment. Both responses count. Visiting all tasks and self-assessing them earns an area badge. Revisiting a topic and checking work on another day earns a return badge. These recognise participation. There are 67 areas across the nine core subjects. The journal also records completed first steps. Marks are derived from saved work and cannot be multiplied by pressing the same control again. Round stars still light the fair.
+
+Run year7/tests/subject_map.py and year7/tests/rewards.py against the web build to verify these behaviours.

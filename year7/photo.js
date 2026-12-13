@@ -96,6 +96,8 @@ el('publish').onclick=()=>{
 function openReport(){
  if(!report)return;
  view('report');const trials=report.tested;
+ if(!el('ff-stars'))el('seeFair').insertAdjacentHTML('beforebegin','<p id="ff-stars"></p>');
+ el('ff-stars').textContent='★ '+pathStars('race')+' of 12 path stars';
  if(!el('ff-path')){
    const back=document.createElement('button');
    back.id='ff-path';back.textContent='My learning path';back.type='button';
