@@ -77,7 +77,7 @@ with sync_playwright() as w:
     l('#modal').wait_for(state='hidden')
     assert page.evaluate('testTopics().length===3 && testTopics().every(t=>topicState(t).due===schoolDay())')
     tap('[data-subject=arabic]');snap('subject')
-    tap('[data-scope=arabic]');tap('.sc-group summary');tap('.sc-group[open] [data-card]')
+    tap('[data-topic]')
     tap('#sc-reveal');snap('arabic')
     assert l('main [lang=ar]').count()>0
     tap('nav [data-go=revise]')

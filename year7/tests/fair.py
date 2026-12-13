@@ -24,7 +24,7 @@ with sync_playwright() as pw:
   if w==320:
    tap('#settings');tap('#opt-large');tap('#opt-contrast');tap('#apply')
   snap('home')
-  tap('main [data-subject=mathematics]');tap('main [data-play=race]');snap('race')
+  tap('main [data-subject=mathematics]');tap('[data-path=race]');tap('main [data-play=race]');snap('race')
   tap('#penalty button:nth-child(2)');tap('#guess button:first-child');tap('#judge')
   assert 'tie' in l('#win').inner_text().lower()
   tap('#toDecision');l('#tie').fill('.09')

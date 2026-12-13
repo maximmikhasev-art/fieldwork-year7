@@ -299,7 +299,7 @@ function topicCard(id,context){
  }
  const sourceLinks=t.refs.map(k=>topicData[t.subject].sources[k]).map(info=>'<li><a href="'+esc(info.url)+'" rel="noopener noreferrer" target="_blank">'+esc(info.label)+' ↗</a></li>').join('');
  state.cardRecent=id;save();
- const backToList=()=>topicBrowse(ctx.back.subject,ctx.back.filter,{...ctx.back,scrollTo:id});
+ const backToList=()=>ctx.back.fromMap?subjectPage(t.subject,{id,y:ctx.back.y}):topicBrowse(ctx.back.subject,ctx.back.filter,{...ctx.back,scrollTo:id});
  const caption=batch?'Question '+(ctx.index+1)+' of '+ctx.queue.length:t.strand;
  const progressBar=batch?'<div class="sc-track" aria-hidden="true">'+ctx.queue.map((key,i)=>'<span class="'+(i<ctx.index?'done':i===ctx.index?'here':'')+'"></span>').join('')+'</div>':'';
  const assist=ctx.scaffold?(t.move?'Try the first step below. Then put the answer into your own words.':'Read the idea, then close it and explain one part from memory.'):'';

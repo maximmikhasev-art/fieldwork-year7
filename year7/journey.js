@@ -115,20 +115,64 @@ function home(focus=true){
  };
  if(previous)state.featured=null;
 }
-function subjectPage(subject){
- const g=bySubject(subject),done=g.items.filter(id=>pathCount(id)===4).length;
- const rows=g.items.map(id=>{
-  const {topic:t,project:m}=pathsById.get(id);
-  const status=pathCount(id)===4?'View path':(pathCount(id)||progress(id)||fairData().drafts[id]||state.journey.tiles[id]?'Continue':'Start path');
-  return '<article class="activity-card route-card"><div class="route-copy"><div class="eyebrow">'+esc(t.skill)+'</div>'+
-   '<h2>'+esc(t.hook)+'</h2><p>'+esc(t.summary)+'</p></div><div class="route-open">'+pathDots(id)+
-   '<button class="btn primary" data-path="'+id+'" aria-label="'+status+' · '+esc(t.skill)+'">'+status+icon('next')+'</button></div>'+
-   '<div class="route-quick"><button class="textbtn" data-study="'+id+'">'+(progress(id)?'Resume':state.completed[id]?'My work':'Explore')+'</button>'+
-   '<button class="textbtn" data-play="'+id+'">'+icon('fair')+esc(m.title)+'</button><button class="textbtn" data-quiz="'+id+'">Quick check</button></div></article>';
+// A subject is an open index. Jump buttons only scroll, never filter or hide.
+function subjectPage(subject,restore=null){
+ const g=bySubject(subject),topics=cardsIn(subject);
+ const strands=[...new Set(topics.map(t=>t.strand))];
+ const active=id=>!!(progress(id)||fairData().drafts[id]||state.journey.tiles[id]||state.quiz?.id===id||
+   (state.engineering.session&&!state.engineering.session.done&&id==='eng'+state.engineering.session.unitId));
+ const recent=state.journey.id;
+ const underway=id=>active(id)||pathCount(id)>0&&pathCount(id)<4;
+ const next=(g.items.includes(recent)&&underway(recent)?recent:g.items.find(underway))||g.items.find(id=>!pathCount(id));
+ const rows=g.items.map((id,i)=>{
+  const {topic,project}=pathsById.get(id);
+  const status=active(id)?'In progress':pathCount(id)===4?'Complete':pathCount(id)?pathCount(id)+' of 4 steps':'';
+  return '<button class="map-path" data-path="'+id+'"><span class="map-index">'+(pathCount(id)===4?icon('tick'):i+1)+'</span><span><b>'+esc(topic.skill)+'</b><small>'+esc(project.title)+'</small>'+(status?'<em>'+status+'</em>':'')+'</span>'+icon('next')+'</button>';
  }).join('');
- transition('subject','<div class="narrow"><div class="actionbar"><button class="back" data-go="today">'+icon('back')+'All subjects</button><button class="textbtn" data-prep="'+g.id+'">'+icon('revise')+'Test prep</button></div>'+
-  '<section class="subject-heading arrive"><div><div class="eyebrow">Year 7 · '+g.items.length+' learning paths</div><h1>'+groupTitle(g)+'</h1><p>'+(done?done+' of '+g.items.length+' paths complete':'Explore, practise, create and review.')+'</p></div><img src="'+art[g.image]+'" alt=""></section>'+
-  '<div class="journey-tools">'+cardButton(g.id,'Browse '+cardsIn(g.id).length+' topics','textbtn')+(sciGroups.includes(g.id)?cardButton('combined','Combine all three sciences','textbtn'):'')+'<button class="textbtn" data-fair-group="'+g.id+'">'+icon('fair')+'My exhibits</button></div><div class="list">'+rows+'</div>'+localNote()+'</div>',g.name);
+ const blocks=strands.map((strand,i)=>{
+  const cards=topics.filter(t=>t.strand===strand).map(t=>{
+    const item=topicState(t);
+    const note=[item.pin?'On test list':'',item.status==='retry'?'Try again':item.status==='secure'?'Practised':item.answer?'Started':t.guided?'With teacher':''].filter(Boolean).join(' · ');
+    return '<button class="map-topic" data-topic="'+t.id+'"><span>'+esc(t.title)+(note?'<small>'+note+'</small>':'')+'</span>'+icon('next')+'</button>';
+  }).join('');
+  return '<section class="map-group"><h3 id="area-'+i+'" tabindex="-1">'+esc(strand)+'</h3>'+cards+'<button class="map-back" data-jump="map-topics">↑ Topic areas</button></section>';
+ }).join('');
+ const jump=(target,title)=>'<button data-jump="'+target+'">'+esc(title)+'</button>';
+ const pick=next?'<button class="btn primary" id="map-start">'+(underway(next)?'Continue':'Start here')+' · '+esc(subjects[next].skill)+icon('next')+'</button>':'<button class="btn primary" data-fair-group="'+subject+'">See my projects</button>';
+ transition('subject','<div class="subject-map"><div class="actionbar"><button class="back" data-go="today">'+icon('back')+'All subjects</button><button class="textbtn" data-prep="'+subject+'">'+icon('revise')+'Test prep</button></div>'+
+  '<section class="subject-heading map-head"><div><h1 id="map-title" tabindex="-1">'+groupTitle(g)+'</h1>'+pick+'</div><img src="'+art[g.image]+'" alt=""></section>'+
+  '<div class="map-links" aria-label="Jump to a section">'+jump('map-paths','Learning paths')+jump('map-topics','All '+topics.length+' topics')+'</div>'+
+  '<div class="map-columns"><section class="map-paths"><h2 id="map-paths" tabindex="-1">Learning paths ('+g.items.length+')</h2><p>Learn by making a project.</p>'+rows+
+  '<button class="textbtn" data-fair-group="'+subject+'">'+icon('fair')+'My exhibits</button></section>'+
+  '<section class="map-topics"><h2 id="map-topics" tabindex="-1">All topics ('+topics.length+')</h2><p>Choose a short task or jump to an area.</p>'+
+  '<div class="map-links">'+strands.map((s,i)=>jump('area-'+i,s)).join('')+'</div>'+blocks+
+  '<div class="journey-tools">'+cardButton(subject,'Search and filter','textbtn')+(sciGroups.includes(subject)?cardButton('combined','Combine all three sciences','textbtn'):'')+'</div></section></div>'+
+  '<div class="map-up">'+jump('map-title','↑ Back to top')+'</div>'+localNote()+'</div>',g.name);
+ const focusAt=(el,y)=>{
+  el.focus({preventScroll:true});
+  if(y!==undefined)window.scrollTo(0,y);else el.scrollIntoView({block:'start'});
+ };
+ main.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>focusAt(byId(b.dataset.jump)));
+ main.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.topic;
+  topicCard(id,{queue:[id],index:0,back:{subject,fromMap:true,y:scrollY}});
+ });
+ if(next)byId('map-start').onclick=()=>{
+  if(!underway(next))return openTopic(next);
+  const j=state.journey;
+  if(next===j.id&&active(next)){
+   if(j.part==='explore'&&progress(next))return openTopic(next);
+   if(j.part==='create'&&fairData().drafts[next])return openProject(next);
+   if(j.part==='practice'&&j.tiles[next])return sequenceGame(next);
+   if(j.part==='review'&&state.quiz?.id===next)return quiz(next);
+   if(j.part==='build'&&next==='eng'+state.engineering.session?.unitId)return engResume();
+  }
+  learningPath(next);
+ };
+ if(restore){
+  const row=[...main.querySelectorAll('[data-topic]')].find(b=>b.dataset.topic===restore.id);
+  if(row)focusAt(row,restore.y);
+ }
 }
 function learningPath(id){
  const {topic:t,group:g,project:m}=pathsById.get(id);

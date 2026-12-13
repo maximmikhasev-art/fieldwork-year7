@@ -130,9 +130,9 @@ def run(width):
                 fit(group)
                 assert not L('a[href*="maths.html"], .fp-engine, iframe').count()
                 names=pg.evaluate('g=>bySubject(g).items',group)
-                for action in ('study','quiz','play'):
-                    actual=L(f'main [data-{action}]').evaluate_all('(els,k)=>els.map(el=>el.dataset[k])',action)
-                    assert set(names)<=set(actual),(group,action,names,actual)
+                assert L('main [data-path]').evaluate_all('els=>els.map(el=>el.dataset.path)')==names
+                assert L('main [data-topic]:visible').count()==pg.evaluate('g=>cardsIn(g).length',group)
+                assert not L('main details,main select').count()
                 assert len(names)>=2,names
                 listed.extend(names)
                 act(f'[data-prep="{group}"]')
