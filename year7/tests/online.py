@@ -77,6 +77,13 @@ with sync_playwright() as pw:
     a=device();profile(a)
     assert not a.locator('#hc-enable').count()
     dismiss(a);make(a);setnote(a,'Local story')
+    # Store a completed survey and a partial filtration experiment.
+    a.locator('[data-bay=map]').first.click()
+    a.locator('[data-bay-chapter="0"]').click()
+    for k in ('0-1','1-1'): a.locator('[data-bay-pick="'+k+'"]').click()
+    a.locator('#bay-test').click()
+    a.locator('#bay-next').click()
+    a.locator('[data-bay-pick="0-2"]').click()
     profile(a);a.locator('#hc-enable').click()
     assert not requests and 'permission' in a.locator('#hc-alert').inner_text()
     a.locator('#hc-agree').check();a.locator('#hc-enable').click();ready(a)
@@ -93,6 +100,8 @@ with sync_playwright() as pw:
     b=device(width=390);profile(b);link(b,code)
     b.locator('#modal').wait_for(state='hidden');ready(b)
     assert note(b)=='Local story'
+    assert b.evaluate('state.bay.runs[0].solved')==[[1,1]]
+    assert b.evaluate('state.bay.runs[0].draft')==[2,0]
     setnote(b,'A fresh draft');ready(b);refresh(a)
     a.wait_for_function("state.notes.race==='A fresh draft'");ready(a);dismiss(a)
     a.reload();ready(a)

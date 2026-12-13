@@ -53,7 +53,7 @@ function renderStatus(){
 }
 function brief(data){
   const n=Object.values(data.checks||{}).reduce((s,r)=>s+r.length,0);
-  return Object.keys(data.completed||{}).length+' activities, '+n+' checks, '+Object.keys(data.study||{}).length+' topics opened';
+  return Object.keys(data.completed||{}).length+' activities, '+n+' checks, '+Object.keys(data.study||{}).length+' topics opened, '+(data.bay?.runs||[]).reduce((n,r)=>n+r.solved.length,0)+' bay stars';
 }
 function writeProgress(k,text){
   try{localStorage.setItem(savedKey+'.'+k,text);}

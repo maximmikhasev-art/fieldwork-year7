@@ -90,3 +90,29 @@ Each path holds 12 stars. Three are for the exploration steps, two for ordering 
 A short topic has one practice star for comparing work and choosing a self-assessment. Both responses count. Visiting all tasks and self-assessing them earns an area badge. Revisiting a topic and checking work on another day earns a return badge. These recognise participation. There are 67 areas across the nine core subjects. The journal also records completed first steps. Marks are derived from saved work and cannot be multiplied by pressing the same control again. Round stars still light the fair.
 
 Run year7/tests/subject_map.py and year7/tests/rewards.py against the web build to verify these behaviours.
+
+## Turtle Bay
+
+On **Today**, choose **Start adventure**. Pupils with a current learning path will see the adventure just below their existing activity. The bay is a fictional setting on the coast of Oman. Its archive, light readings and survey data are invented classroom examples. They have no role in school grading.
+
+| Investigation | How one decision leads to another |
+| --- | --- |
+| The wadi | Survey a downhill route in Geography. In Chemistry, separate the sand from the sample. The remaining silt changes the light available to plants in Biology. |
+| The beacon | Tilt a solar panel in Physics. Calculate the energy left for the lamp in Mathematics. Use that budget to programme a signal in ICT. |
+| The museum | Interpret a repair slip in History. Choose a chronological story or flashback in English. In Arabic, direct visitors to the first display in that story. |
+
+Start at any landmark. Each solved step changes the panorama and earns one star. The profile remembers control positions, clues and solutions. A replay keeps the previous result and its stars until the new investigation is complete. The new solution then becomes the record. The **Bay map** shows all three chapters and links to the subjects. A first topic or path star in a subject also adds a flag to the dhow, including stars earned before this release.
+
+Choose **Play scene** after each investigation. A fourth scene and crest unlock after all nine stages. Each scene lasts six seconds, with a stop control and a static before-and-after comparison. Focus view, Still scenes and the device setting for reduced motion keep films still. Gentle transitions separately enables short movement in models. The signal appears as a diagram, without flashing lights.
+
+To maintain the adventure, edit the stage definitions in year7/coastWater.js, coastBeacon.js and coastMuseum.js. Keep choice positions stable because profiles save indices. Each check receives the current choices and the preceding validated solutions. Update the save migration in year7/expedition.js before changing valid answers. The illustration and motion are in year7/coast.js and year7/coast.css. Both builds include all artwork without a network dependency.
+
+Build the web edition and run the additional checks from the repository root.
+
+```sh
+npm run build
+for suite in expedition subject_map discover rewards
+do
+  python3 "year7/tests/$suite.py" || exit 1
+done
+```

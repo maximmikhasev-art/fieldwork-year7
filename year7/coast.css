@@ -1,0 +1,42 @@
+.coast-art{width:100%;aspect-ratio:2.56;isolation:isolate;overflow:hidden;line-height:0}
+.coast-art>svg{display:block;width:100%;height:auto;max-width:none;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-focus]) .coast-playing{
+  --cv-plan:cv-bay;
+  --cv-x:510px;
+  --cv-y:200px
+ }
+ .coast-playing[data-film="0"]{--cv-lens:cv-spring}
+ .coast-playing[data-film="1"]{--cv-lens:cv-tower}
+ .coast-playing[data-film="2"]{--cv-lens:cv-port}
+ :root:not([data-focus]) .coast-playing .cv-camera{transform-origin:var(--cv-x) var(--cv-y);animation:var(--cv-lens,var(--cv-plan)) 6s ease-in-out both}
+ :root:not([data-focus]) .coast-playing .cv-flock{animation:cv-air 6s linear both}
+ :root:not([data-focus]) .coast-playing .cv-dhow{animation:cv-sail 6s ease-in-out both}
+ :root:not([data-focus]) .coast-playing:is([data-film="0"],[data-film="3"]) .cv-stream{animation:cv-fill 1.4s .6s ease-out both;transform-origin:164px 208px}
+ :root:not([data-focus]) .coast-playing:is([data-film="0"],[data-film="3"]) .cv-flow{stroke-dasharray:13 7;animation:cv-falls 4s linear 1s both}
+ :root:not([data-focus]) .coast-playing:is([data-film="0"],[data-film="3"]) .cv-grove{transform-origin:155px 269px;animation:cv-fill 1.8s 1.55s ease-out both}
+ :root:not([data-focus]) .coast-playing:is([data-film="0"],[data-film="3"]) .cv-reeds{transform-origin:210px 305px;animation:cv-fill 1.6s 1.8s ease-out both}
+ :root:not([data-focus]) .coast-playing:is([data-film="1"],[data-film="3"]) .cv-ignite{animation:cv-ignite 1.5s 1.9s ease-out both}
+ :root:not([data-focus]) .coast-playing:is([data-film="1"],[data-film="3"]) .cv-ray{transform-origin:503px 67px;animation:cv-light 3.5s 2.25s ease-in-out both}
+ :root:not([data-focus]) .coast-playing:is([data-film="1"],[data-film="3"]) .cv-charge{stroke-dasharray:158;animation:cv-line 1.6s .55s ease both}
+ :root:not([data-focus]) .coast-playing:is([data-film="1"],[data-film="3"]) .cv-stars{animation:cv-ignite 2s 2s ease both}
+ :root:not([data-focus]) .coast-playing:is([data-film="2"],[data-film="3"]) .cv-compass{transform-origin:865px 202px;animation:cv-north 2.3s 1.3s ease both}
+ :root:not([data-focus]) .coast-playing:is([data-film="2"],[data-film="3"]) .cv-festival{transform-origin:870px 240px;animation:cv-raise 1.6s 1.65s ease-out both}
+ :root:not([data-focus]) .coast-playing[data-film="3"] .cv-turtle{animation:cv-swim 6s ease-in-out both}
+ :root:not([data-focus]) .coast-playing[data-film="3"] .cv-fin{transform-origin:693px 365px;animation:cv-paddle 1.5s ease-in-out 4}
+}
+@keyframes cv-spring{0%,100%{transform:scale(1)}35%,68%{transform:translate(337px,-73px) scale(1.89)}}
+@keyframes cv-tower{0%,100%{transform:scale(1)}32%,63%{transform:translate(12px,143px) scale(1.85)}}
+@keyframes cv-port{0%,100%{transform:scale(1)}41%,73%{transform:translate(-326px,-64px) scale(1.88)}}
+@keyframes cv-bay{0%,100%{transform:scale(1)}22%{transform:translate(181px,-46px) scale(1.46)}50%{transform:translate(0,81px) scale(1.58)}70%{transform:translate(-168px,-67px) scale(1.42)}87%{transform:translate(-49px,-91px) scale(1.5)}}
+@keyframes cv-air{0%{transform:translate(-250px,19px)}55%{transform:translate(-113px,-25px)}100%{transform:translate(0)}}
+@keyframes cv-sail{0%{transform:translate(-143px,-5px)}45%{transform:translate(-70px,2px)}100%{transform:translate(0)}}
+@keyframes cv-fill{0%{transform:scaleY(.02);opacity:0}100%{transform:scaleY(1);opacity:1}}
+@keyframes cv-falls{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+@keyframes cv-ignite{0%{opacity:0}100%{opacity:1}}
+@keyframes cv-line{from{stroke-dashoffset:158}to{stroke-dashoffset:0}}
+@keyframes cv-light{0%{transform:rotate(-18deg) scaleX(.45)}60%{transform:rotate(14deg) scaleX(1.36)}100%{transform:rotate(0) scaleX(1)}}
+@keyframes cv-raise{0%{opacity:0;transform:translateY(25px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes cv-swim{0%{opacity:0;transform:translate(-290px,20px)}33%{opacity:1;transform:translate(-210px,8px)}100%{opacity:1;transform:translate(0)}}
+@keyframes cv-paddle{0%,100%{transform:rotate(0)}50%{transform:rotate(-23deg)}}
+@keyframes cv-north{0%{transform:rotate(-160deg)}60%{transform:rotate(17deg)}83%{transform:rotate(-8deg)}100%{transform:rotate(0)}}

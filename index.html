@@ -2416,6 +2416,151 @@ bdi.arabic-tag{margin-left:4px;font-size:1.01em;color:var(--accent)}
 .find-row button[aria-pressed=true]{background:var(--accent);color:var(--paper);text-decoration:underline}
 #discover .textbtn{white-space:normal;text-align:left;line-height:1.3}
 @media(max-width:640px){#discover{grid-template-columns:minmax(0,1fr);gap:10px}.find-scene{width:min(100%,210px);margin:auto}}
+
+.coast-art{width:100%;aspect-ratio:2.56;isolation:isolate;overflow:hidden;line-height:0}
+.coast-art>svg{display:block;width:100%;height:auto;max-width:none;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ :root:not([data-focus]) .coast-playing{
+  --cv-plan:cv-bay;
+  --cv-x:510px;
+  --cv-y:200px
+ }
+ .coast-playing[data-film="0"]{--cv-lens:cv-spring}
+ .coast-playing[data-film="1"]{--cv-lens:cv-tower}
+ .coast-playing[data-film="2"]{--cv-lens:cv-port}
+ :root:not([data-focus]) .coast-playing .cv-camera{transform-origin:var(--cv-x) var(--cv-y);animation:var(--cv-lens,var(--cv-plan)) 6s ease-in-out both}
+ :root:not([data-focus]) .coast-playing .cv-flock{animation:cv-air 6s linear both}
+ :root:not([data-focus]) .coast-playing .cv-dhow{animation:cv-sail 6s ease-in-out both}
+ :root:not([data-focus]) .coast-playing:is([data-film="0"],[data-film="3"]) .cv-stream{animation:cv-fill 1.4s .6s ease-out both;transform-origin:164px 208px}
+ :root:not([data-focus]) .coast-playing:is([data-film="0"],[data-film="3"]) .cv-flow{stroke-dasharray:13 7;animation:cv-falls 4s linear 1s both}
+ :root:not([data-focus]) .coast-playing:is([data-film="0"],[data-film="3"]) .cv-grove{transform-origin:155px 269px;animation:cv-fill 1.8s 1.55s ease-out both}
+ :root:not([data-focus]) .coast-playing:is([data-film="0"],[data-film="3"]) .cv-reeds{transform-origin:210px 305px;animation:cv-fill 1.6s 1.8s ease-out both}
+ :root:not([data-focus]) .coast-playing:is([data-film="1"],[data-film="3"]) .cv-ignite{animation:cv-ignite 1.5s 1.9s ease-out both}
+ :root:not([data-focus]) .coast-playing:is([data-film="1"],[data-film="3"]) .cv-ray{transform-origin:503px 67px;animation:cv-light 3.5s 2.25s ease-in-out both}
+ :root:not([data-focus]) .coast-playing:is([data-film="1"],[data-film="3"]) .cv-charge{stroke-dasharray:158;animation:cv-line 1.6s .55s ease both}
+ :root:not([data-focus]) .coast-playing:is([data-film="1"],[data-film="3"]) .cv-stars{animation:cv-ignite 2s 2s ease both}
+ :root:not([data-focus]) .coast-playing:is([data-film="2"],[data-film="3"]) .cv-compass{transform-origin:865px 202px;animation:cv-north 2.3s 1.3s ease both}
+ :root:not([data-focus]) .coast-playing:is([data-film="2"],[data-film="3"]) .cv-festival{transform-origin:870px 240px;animation:cv-raise 1.6s 1.65s ease-out both}
+ :root:not([data-focus]) .coast-playing[data-film="3"] .cv-turtle{animation:cv-swim 6s ease-in-out both}
+ :root:not([data-focus]) .coast-playing[data-film="3"] .cv-fin{transform-origin:693px 365px;animation:cv-paddle 1.5s ease-in-out 4}
+}
+@keyframes cv-spring{0%,100%{transform:scale(1)}35%,68%{transform:translate(337px,-73px) scale(1.89)}}
+@keyframes cv-tower{0%,100%{transform:scale(1)}32%,63%{transform:translate(12px,143px) scale(1.85)}}
+@keyframes cv-port{0%,100%{transform:scale(1)}41%,73%{transform:translate(-326px,-64px) scale(1.88)}}
+@keyframes cv-bay{0%,100%{transform:scale(1)}22%{transform:translate(181px,-46px) scale(1.46)}50%{transform:translate(0,81px) scale(1.58)}70%{transform:translate(-168px,-67px) scale(1.42)}87%{transform:translate(-49px,-91px) scale(1.5)}}
+@keyframes cv-air{0%{transform:translate(-250px,19px)}55%{transform:translate(-113px,-25px)}100%{transform:translate(0)}}
+@keyframes cv-sail{0%{transform:translate(-143px,-5px)}45%{transform:translate(-70px,2px)}100%{transform:translate(0)}}
+@keyframes cv-fill{0%{transform:scaleY(.02);opacity:0}100%{transform:scaleY(1);opacity:1}}
+@keyframes cv-falls{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+@keyframes cv-ignite{0%{opacity:0}100%{opacity:1}}
+@keyframes cv-line{from{stroke-dashoffset:158}to{stroke-dashoffset:0}}
+@keyframes cv-light{0%{transform:rotate(-18deg) scaleX(.45)}60%{transform:rotate(14deg) scaleX(1.36)}100%{transform:rotate(0) scaleX(1)}}
+@keyframes cv-raise{0%{opacity:0;transform:translateY(25px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes cv-swim{0%{opacity:0;transform:translate(-290px,20px)}33%{opacity:1;transform:translate(-210px,8px)}100%{opacity:1;transform:translate(0)}}
+@keyframes cv-paddle{0%,100%{transform:rotate(0)}50%{transform:rotate(-23deg)}}
+@keyframes cv-north{0%{transform:rotate(-160deg)}60%{transform:rotate(17deg)}83%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
+
+/* Turtle Bay shares the hub's focus, type, spacing and high contrast tokens. */
+.bay-hero,.bay-strip{display:grid;align-items:center;overflow:hidden;background:#103844;color:#fff;border-radius:18px}
+.bay-hero{grid-template-columns:minmax(0,38%) minmax(0,62%)}
+.bay-hero>div:first-child{padding:clamp(18px,2.4vw,34px)}
+.bay-hero .eyebrow,.bay-hero .textbtn,.bay-strip .textbtn{color:#ffdf97}
+.bay-hero h1{margin:9px 0;font-size:clamp(2.2rem,3.6vw,3rem)}
+.bay-hero p{max-width:36ch}
+.bay-hero .coast-art{align-self:stretch;aspect-ratio:auto;display:grid;align-content:center;background:#0e2c39}
+.bay-hero .coast-art>svg{height:100%;width:100%;min-width:0}
+.bay-actions,.bay-intro,.bay-hook,.bay-count,.bay-stagehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bay-actions{margin-top:14px}
+.bay-strip{grid-template-columns:195px 1fr auto;gap:15px;margin-top:12px;padding-right:16px}
+.bay-strip .bay-actions{margin:0}
+.bay-strip p{font-size:.94rem}
+.bay-strip .btn.yellow{min-width:unset;padding:10px 15px;font-size:1rem}
+.bay-hook{margin:-4px 0 12px;color:var(--muted);font-size:.92rem;gap:4px 14px}
+.bay-intro,.bay-count,.bay-stagehead{justify-content:space-between}
+.bay-intro p,.bay-question{margin-top:7px;font-size:1.08rem;max-width:74ch}
+.bay-wide,.bay-preview,#bay-screen{border-radius:16px;overflow:hidden;margin:16px auto}
+.bay-wide{max-width:875px}
+.bay-map,.bay-film{max-width:1000px;margin:auto}
+.bay-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bay-card,.bay-board,.bay-evidence,.bay-evidence-log{background:var(--paper);border-radius:16px;border:1px solid var(--line);padding:clamp(16px,2vw,26px)}
+.bay-card{display:flex;flex-direction:column;align-items:flex-start}
+.bay-card h2{margin:12px 0 5px}
+.bay-card p,.bay-hook span,.bay-evidence-log p{color:var(--muted)}
+.bay-card ol{padding:0;list-style:none;margin:12px 0 16px}
+.bay-card li{display:flex;align-items:center;gap:8px;min-height:30px}
+.bay-card li span{border-radius:50%;width:1.6rem;height:1.6rem;display:grid;place-items:center;background:var(--mist);font-size:.88rem}
+.bay-card li[aria-current]{color:var(--accent);font-weight:700}
+.bay-card li[aria-current] span{background:var(--accent);color:white}
+.bay-card .btn{margin-top:auto;width:100%;padding-inline:9px}
+.bay-count{width:100%;font-size:.88rem;color:var(--accent)}
+.bay-trail{display:flex;gap:4px}
+.bay-trail i{width:22px;height:7px;border-radius:8px;background:var(--line)}
+.bay-trail .won{background:var(--accent)}
+.bay-lab{max-width:1020px;margin:auto}
+.bay-lab h1{font-size:clamp(1.85rem,3.4vw,2.55rem);margin:8px 0}
+.bay-work{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px;margin-top:20px}
+.bay-stagehead{margin-top:16px}
+.bay-work>*{min-width:0}
+.bay-board fieldset{margin:0 0 17px;padding:0;border:0;min-width:0}
+.bay-board legend{font-weight:700;padding:0;overflow-wrap:anywhere}
+.bay-board .bay-actions{margin-top:7px;gap:8px}
+.bay-pick{min-height:46px;padding:9px 14px;border:1px solid #849c99;border-radius:10px;background:var(--paper);line-height:1.4}
+.bay-pick[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.bay-pick[lang=ar]{font-size:1.3em;line-height:1.5}
+.bay-pick:hover{box-shadow:inset 0 0 0 2px currentColor}
+#bay-model p{margin-top:12px}
+#bay-model svg{margin:auto}
+.bay-note{margin-top:12px;background:var(--mist);padding:10px 14px;border-radius:10px;line-height:1.5}
+#bay-result .bay-note,#bay-hint{background:#fff3d6;color:#45350d;border-left:4px solid #bb681b}
+#bay-result,#bay-hint{scroll-margin-block:14px}
+.bay-prize{display:inline-flex;align-items:center;gap:7px;color:#57390b;background:#ffefc7;border:1px solid #efc96d;padding:5px 11px;border-radius:11px;font-weight:bold;overflow-wrap:anywhere}
+.bay-prize span{color:#895007;font-size:1.2em}
+.bay-success p{margin-top:10px}
+.bay-preview{max-width:420px}
+.bay-film .bay-intro>div{flex:1;min-width:min(100%,230px)}
+.bay-crest{width:80px}
+.bay-deck{margin:14px 0}
+.bay-evidence-log,.bay-record{margin-block:22px}
+.bay-evidence-log article{display:grid;grid-template-columns:minmax(0,30%) 1fr;align-items:start;gap:15px;border-top:1px solid var(--line);margin-top:15px;padding-top:16px}
+.bay-record>div{border-bottom:1px solid var(--line);padding:6px 0 12px}
+.bay-record .bay-actions{margin:0}
+[data-focus] .bay-hero,[data-focus] .bay-strip{display:block;max-width:850px;margin-inline:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+[data-focus] .bay-strip{padding:15px}
+[data-focus] .bay-hero .eyebrow,[data-focus] .bay-hero .textbtn,[data-focus] .bay-strip .textbtn{color:var(--accent)}
+[data-focus] .bay-hero .coast-art,[data-focus] .bay-strip .coast-art{display:none}
+[data-contrast] :is(.bay-board,.bay-card,.bay-evidence,.bay-prize,.bay-pick){border-width:2px;border-color:var(--ink)}
+@media(max-width:950px){
+ .bay-hero{grid-template-columns:minmax(0,43%) minmax(0,57%)}
+ .bay-strip{grid-template-columns:1fr auto;padding:13px 18px}
+ .bay-strip .coast-art{display:none}
+ .bay-card{padding:14px}
+ .bay-cards{gap:10px}
+}
+@media(max-width:760px){
+ .bay-hero,.bay-cards,.bay-work,.bay-strip,.bay-evidence-log article{grid-template-columns:minmax(0,1fr)}
+ .bay-hero .coast-art{grid-row:1;aspect-ratio:2.56}
+ .bay-hero h1{margin:5px 0}
+ .bay-hero p{max-width:100%}
+ .bay-hero .bay-actions{margin-top:10px}
+ .bay-card ol{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:.92rem}
+ .bay-card li{gap:4px}
+ .bay-evidence,.bay-board{padding:13px}
+ .bay-work{gap:10px;margin-top:13px}
+ .bay-pick{padding:8px 11px}
+ .bay-card .btn{width:auto}
+ .bay-evidence-log article{justify-items:start}
+ .bay-card h2{margin-top:8px}
+ .bay-strip{gap:8px}
+}
+.bay-flags{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.bay-flags p{margin-top:7px;color:var(--muted)}
+.bay-flags .btn{padding-inline:12px}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-motion]:not([data-focus]) .bay-current{animation:bay-stream 1.6s linear}
+ :root[data-motion]:not([data-focus]) .bay-fish{animation:bay-swim 1.2s ease-out}
+}
+@keyframes bay-stream{from{stroke-dashoffset:108}to{stroke-dashoffset:0}}
+@keyframes bay-swim{from{transform:translate(0,115px)}to{transform:translate(49px,111px)}}
 </style>
 </head>
 <body>
@@ -9249,6 +9394,7 @@ function readProgress(raw){
     }
   }
   p.journey=cleanJourney(p.journey);
+  p.bay=expedition.clean(p.bay);
   p.engineering=p.engineering?cleanEngineering(p.engineering):modules.engine.freshState();
   p.engCopied=p.engCopied===true;
   p.study=studyRecords(p.study);p.practice=practiceState(p.practice);p.fair=cleanFair(p.fair);
@@ -12272,7 +12418,8 @@ function labelForStage(id,w){
 function home(focus=true){
  const test=upcoming()[0];
  const dates=test?'<button class="textbtn" data-prep="'+parentOf(test).id+'">'+icon('calendar')+esc(subjects[test].skill)+' · '+formatDate(state.tests[test])+'</button>':'';
- transition('today',spotlight()+pickedSummary('today')+dates+
+ const ongoing=!!(state.featured||state.journey.id);
+ transition('today',(ongoing?spotlight():'')+expedition.homeCard(ongoing)+pickedSummary('today')+dates+
   '<div class="gridhead"><h2>My subjects</h2><div class="sc-nav">'+cardButton('all','All topics','textbtn')+'<button class="textbtn" id="mix">'+icon('shuffle')+'Surprise me</button></div></div>'+
   '<div class="shelf">'+catalogue.map(groupCard).join('')+'</div>'+localNote(),'Today',focus);
  const previous=state.featured;
@@ -12310,7 +12457,7 @@ function subjectPage(subject,restore=null){
  transition('subject','<div class="subject-map"><div class="actionbar"><button class="back" data-go="today">'+icon('back')+'All subjects</button><button class="textbtn" data-prep="'+subject+'">'+icon('revise')+'Test prep</button></div>'+
   '<section class="subject-heading map-head"><div><h1 id="map-title" tabindex="-1">'+groupTitle(g)+'</h1>'+pick+'</div><img src="'+art[g.image]+'" alt=""></section>'+
   '<div class="map-links" aria-label="Jump to a section">'+jump('map-paths','Learning paths')+jump('map-topics','All '+topics.length+' topics')+'</div>'+
-  '<section id="discover" aria-label="Try an experiment"></section><div class="map-columns"><section class="map-paths"><h2 id="map-paths" tabindex="-1">Learning paths ('+g.items.length+')</h2><p>Learn by making a project.</p>'+rows+
+  '<section id="discover" aria-label="Try an experiment"></section>'+expedition.subjectLink(subject)+'<div class="map-columns"><section class="map-paths"><h2 id="map-paths" tabindex="-1">Learning paths ('+g.items.length+')</h2><p>Learn by making a project.</p>'+rows+
   '<button class="textbtn" data-fair-group="'+subject+'">'+icon('fair')+'My exhibits</button></section>'+
   '<section class="map-topics"><h2 id="map-topics" tabindex="-1">All topics ('+topics.length+')</h2><p>Choose a short task or jump to an area.</p>'+
   '<div class="map-links">'+strands.map((s,i)=>jump('area-'+i,s)).join('')+'</div>'+blocks+
@@ -12505,6 +12652,851 @@ function rewardBook(){
  }).join('');
  return rows?'<section class="panel fw-book"><h2>My stars and badges</h2><p>Stars record practice. Quick checks show what you can answer on your own.</p>'+rows+'</section>':'';
 }
+
+// One landscape, assembled from each pupil's three chapter records.
+// The same view is used as an illustration and as a replayable story.
+const coastArt=(()=>{
+ let instance=0;
+ return ([water,solar,museum],film=-1,flags=[])=>{
+  const uid='cv'+(++instance)+'-';
+  const lit=solar===3, green=water===3, open=museum===3;
+  const loop=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const fill=c=>c[0]==='@'?'url(#'+uid+c.slice(1)+')':c;
+  const p=(c,d,a='')=>`<path d="${d}" fill="${fill(c)}" ${a}/>`;
+  const line=(c,d,w=1,a='')=>p('none',d,`stroke="${c}" stroke-width="${w}" ${a}`);
+  const dot=(x,y,r,c,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill(c)}" ${a}/>`;
+  const use=(id,x,y,s=1)=>`<use href="#${uid+id}" transform="translate(${x} ${y}) scale(${s})"/>`;
+  const grad=(id,colors,radial=false)=>`<${radial?'radialGradient':'linearGradient x1="0" y1="0" x2="0" y2="1"'} id="${uid+id}">${colors.split(' ').map((c,i,a)=>`<stop offset="${Math.round(100*i/(a.length-1))}%" stop-color="#${c.slice(0,6)}" stop-opacity="${c.length>6?c.slice(6):1}"/>`).join('')}</${radial?'radialGradient':'linearGradient'}>`;
+  const yellow='#ffe491',shadow='#1a3448';
+  const bunting=flags.some(Boolean)?
+   line('#4f322f','M442 229Q510 271 602 302',1.7)+flags.map((colour,i)=>{
+     const t=(i+.5)/9,x=442+136*t+24*t*t,y=229+84*t-11*t*t;
+     return colour?p(colour,`M${x-7} ${y-3}l14 6 -13 14Z`,'stroke="#492e39" stroke-width="1"'):'';
+   }).join(''):'';
+  const flagCount=flags.filter(Boolean).length;
+  const desc=[
+    ['Dry wadi','Spring found','Water flowing','Green pool and palm grove'][water],
+    ['Stone tower','Solar panels installed','Lantern fitted','Beacon lit'][solar],
+    ['Quiet harbour','Museum built','Compass exhibit in place','Museum open'][museum]
+  ].join('. ')+'.'+(bunting?' The dhow carries '+flagCount+' subject flag'+(flagCount===1?'':'s')+'.':'')+(green&&lit&&open?' A sea turtle swims alongside the dhow.':'');
+  const palm=(x,y,s=1,flip=false)=>`<g transform="translate(${x} ${y}) scale(${s*(flip?-1:1)} ${s})">${use('palm',0,0)}</g>`;
+  const windows=(x,y,count,gap,w,h,inside)=>loop(count,j=>{
+    const a=x+j*gap;
+    return p(inside,`M${a} ${y}v-${h}q0 -5 ${w/2} -8q${w/2} 3 ${w/2} 8v${h}Z`);
+  });
+  const sky=lit?'17294c 414b84 d0889e ffc48a':'3187aa 7fc7cc ffb775 ffd887';
+  const glow=lit?'fce9bb.6 ffb578.15 ffd0800':'fffed4.96 ffc372.7 ffb4680';
+  const scene=`
+  <defs>
+   ${grad('sky',sky)}${grad('halo',glow,true)}
+   ${grad('sun','fff8cf ffd681')}${grad('lamp','fffedf ffd04f.65 fca639.16 f6a4330',true)}
+   ${grad('water',lit?'6e7394 3d6892 185573 0c344c':'54bbbf 318dab 107698 123c59')}
+   ${grad('wall','fff3cf f1b670 d0844e')}${grad('stone','da8a57 84515b 343e57')}
+   ${grad('sail','fff5ce fff6d3 e9a665')}${grad('shade','40586a 203649')}
+   ${grad('mist','c7ffff0 ffffff.7')}
+   <g id="${uid}palm">
+     ${p('#492f32','M-5 0Q8 -46 2 -86H8Q13 -46 4 0Z')}
+     ${line('#e48b46','M3 -2Q13 -58 6 -84',2)}
+     ${loop(7,i=>line('#241e27','M'+(i>2?1:-1)+' '+(-9-i*10)+'l8 3',1.6))}
+     <g transform="translate(5 -79)">
+     ${loop(10,i=>`<g transform="scale(${i%2?1:-1} 1) rotate(${-48+Math.floor(i/2)*23+(i%2)*6}) scale(${[.55,.89,1,.86,.7][Math.floor(i/2)]} 1)">
+      ${p(['#6d9347','#236256','#133f40','#446f35','#123d3c'][Math.floor(i/2)],'M0 0C12 -24 41 -18 52 6L42 1 39 -5 40 0 30 -3 27 -10 28 -3 21 -4 17 -9 18 -3Z')}
+      ${line('#eac55c','M0 0Q28 -29 52 6',1.3)}
+     </g>`)}
+     ${dot(7,2,4,'#bd703a')}${dot(-1,5,5,'#984521')}
+     </g>
+   </g>
+   <g id="${uid}bird">${p('#233548','M-16 -5Q-7 -6 0 0Q6 -9 14 -8Q5 -4 1 3L-2 3Q-7 -2 -16 -5Z')}</g>
+   <g id="${uid}skiff">
+    ${p('#993f29','M-24 -8Q-4 -3 26 -12L17 -1H-16Z')}
+    ${line('#ffe49d','M-24 -8Q-4 -3 26 -12',2)}
+    ${p('#fef6cf','M-7 -11V-44L17 -14Z')}
+    ${line('#5a3530','M-7 -5V-44',1.5)}
+   </g>
+   <g id="${uid}pot">${p('#d97d39','M-6 0L-10 -9Q-11 -15 -4 -17V-21H4V-17Q11 -15 10 -9L6 0Z')}${line('#ffda8b','M-10 -10H10M-4 -20H4',2)}</g>
+  </defs>
+  <g class="cv-camera">
+   <path fill="url(#${uid}sky)" d="M0 0H1024V229H0Z"/>
+   ${dot(697,139,214,'@halo')}
+   <g class="cv-sun">${dot(697,lit?72:141,lit?20:39,lit?'#fff8ea':'@sun')}
+    ${lit?dot(689,65,19,'#6c6190'):''}</g>
+   ${lit?`<g class="cv-stars">${loop(49,i=>dot((i*181+10)%1024,(i*67+i*i)%92,(i%3+1)*.46,'#fff6d8'))}</g>`:''}
+   <g opacity="${lit?.23:.67}">
+    ${p('#ffe2b1','M0 32L171 46 78 42 111 49 220 58 0 50Z M203 75L327 71 302 65 421 79Z M850 29L1024 17V27L924 32 956 27Z M554 108L634 99 661 98 636 103 793 102Z M650 152L793 139 719 149 740 151Z')}
+   </g>
+   ${p(lit?'#76658a':'#e4a07a','M0 100L109 68 174 116 213 107 303 164 381 142 414 145 463 172 498 149 550 153 602 174 676 157 699 164 796 99 827 102 889 65 915 82 971 54 1024 61V234H0Z')}
+   ${p(lit?'#564f78':'#bf7466','M0 92L87 95 120 124 171 117 201 165 213 154 240 154 302 181 342 153 368 157 387 144 393 159 456 191 578 163 629 175 688 195 796 136 839 123 894 85 917 108 1024 70V228H0Z')}
+   ${p('#fbc482','M300 183L342 153 368 157 386 145 360 170 345 160Z M749 163L796 136 839 123 893 86 848 127 859 131 821 133Z')}
+   ${p(lit?'#3d476c':'#8a5764','M0 47L64 66 106 126 150 99 203 127 242 174 279 173 345 214 409 189 459 181 643 211 699 215 750 185 811 156 875 105 961 119 1024 82V227H0Z')}
+   ${p('#44546a','M0 116L121 150 208 187 262 190 323 214 354 217 428 192 623 213 687 220 776 201 834 143 867 147 946 91 1000 104 1024 89V225H0Z')}
+   ${p('#bc7063','M842 139L947 91 927 107 900 124 871 152 887 129Z M982 122L1024 89V112Z M68 71L105 126 151 99 202 127 147 108 173 144 128 123 112 140Z')}
+   ${line('#e5a170','M0 46L64 65 105 126 150 99 203 128M899 116L946 91 986 101M511 216H794',1.4)}
+   <g class="cv-flock">${use('bird',291,97,.8)}${use('bird',323,84,1.1)}${use('bird',338,101,.56)}${use('bird',280,121,.48)}</g>
+   <path fill="url(#${uid}water)" d="M0 223H1024V400H0Z"/>
+   ${loop(48,i=>p(lit?'#e9b0bd':'#fff0b9',`M${691+Math.round(Math.sin(i*6.74)*i)-i*.5} ${223+i*3.2}l${35+i%7*6} -2 -17 3 -40 1Z`,`opacity="${.72-i*.013}"`))}
+   ${loop(92,i=>p(i%3?'#89f2ef':'#053e5d',`M${(i*271)%1024} ${231+(i*47)%166}l${15+i%6*9} -1 -14 2 -25 .5Z`,'opacity=".38"'))}
+   ${use('skiff',352,250,.53)}${use('skiff',787,255,.65)}
+   <!-- Beacon headland -->
+   ${p('#1a4862','M296 254L590 241 686 250 609 257 625 263 541 261 562 267 396 264 426 259Z')}
+   ${p('@stone','M309 253L347 236 391 187 459 168 530 165 572 175 619 222 648 235 658 249 506 257Z')}
+   ${p('#473950','M322 250L397 188 460 168 510 196 497 211 529 241 514 257Z')}
+   ${p('#9b5b4b','M400 198L465 172 440 196 458 194 386 235Z M489 230L513 196 525 223Z M335 248L377 213 358 245Z')}
+   ${p('#f0a064','M490 170L573 176 620 222 588 205 598 218 570 191 523 191Z M640 243L600 224 583 218 591 230Z')}
+   ${line('#edb475','M623 238L610 226 578 217 565 207 532 202 544 196 515 190',3)}
+   ${p('#b7784d','M427 184V150H493V182Z')}
+   ${p('#ffd188','M427 154V147H498V155Z M426 150v-9h9v9h12v-9h9v9h12v-9h9v9Z')}
+   ${windows(436,173,3,19,6,7,shadow)}
+   ${p('@wall','M464 169L475 94H532L543 169Z')}
+   ${p('#af6249','M464 169L475 94H508L504 169Z')}
+   ${p('#653e3b','M475 99H532L534 109H473Z')}
+   ${p('#ffcc83','M467 92H540V101H467Z M467 92V82H477V92H488V82H498V92H509V82H519V92H530V82H540V92Z')}
+   ${windows(484,133,3,17,5,11,shadow)}
+   ${solar>=2?`<path fill="#273746" d="M483 83V53L503 38 524 53V83Z"/>
+    <path fill="${lit?'#ffd355':'#8bbec8'}" d="M486 57H521V79H486Z"/>
+    ${line('#374a55','M495 56V80M512 56V80M479 54H528M503 38V29',3)}
+    ${dot(503,29,3,yellow)}`:''}
+   ${solar>=1?`<g transform="translate(417 165)">
+     ${line('#43353c','M-14 37L-10 8M49 20V42',4)}
+     ${p('#114c7d','M-48 28L-26 -6 61 -6 38 28Z','stroke="#ffc987" stroke-width="3"')}
+     ${loop(5,i=>line('#89e3ef','M'+(-12+i*15)+' -5l-21 32',1.3))}
+     ${line('#b2d9e0','M-33 5H53M-40 16H45',1.5)}
+     ${lit?line('#fffa91','M-4 29V35H47V10L64 5V-27L73 -36',2,'class="cv-charge"'):''}
+    </g>`:''}
+   ${lit?`<g class="cv-ignite">
+    <g class="cv-ray">${p('#ffdc7e','M503 67L904 37 898 137Z','opacity=".18"')}${p('#ffefab','M503 67L837 76 856 101Z','opacity=".3"')}</g>
+    ${dot(503,67,64,'@lamp')}${dot(503,67,9,'#fffade')}
+    ${loop(6,i=>dot(543+i*17,193+i*8,3,yellow))}</g>`:''}
+   ${p('#183449','M292 254L354 232 373 234 401 223 436 231 473 230 512 251 560 237 589 242 662 239 686 249 494 258Z')}
+   <!-- Spring -->
+   ${p('@stone','M0 107L66 144 103 135 167 156 192 174 207 214 270 225 296 267 322 291 282 316 0 330Z')}
+   ${p('#512e3b','M0 97L58 145 91 140 51 171 82 162 61 238 155 172 147 203 183 192 176 219 135 255 0 285Z')}
+   ${p('#d78451','M0 98L59 142 100 134 168 157 190 174 113 147 152 180 89 148 53 158Z M186 193L206 214 270 226 197 229Z')}
+   ${p('#182f3c','M-1 219L72 211 115 237 94 245 172 268 218 252 278 277 319 304 180 323 -1 316Z')}
+   ${water?`<ellipse cx="162" cy="208" rx="28" ry="7" fill="#84efdc"/>${dot(160,202,22,'@mist')}`:''}
+   ${water>=2?`<g class="cv-stream">
+    ${p('#55ceca','M147 208Q152 229 119 252L141 264Q185 238 181 208Z M119 248Q100 264 145 270L200 276 204 299H242Q239 269 221 266L155 254Z')}
+    ${line('#c4fff9','M170 210Q164 243 138 255L209 271Q223 275 224 300',3)}
+    ${line('#a0eee8','M154 209Q154 226 123 252L206 276 214 300',2,'class="cv-flow"')}
+    ${p(green?'#63cfa7':'#47c3b9','M105 313L186 289 257 290 348 312 267 316 308 319 167 320Z')}
+    ${loop(10,i=>dot(191+i*7,295+i%3*3,6-i%3,'#aaf7ee'))}</g>`:''}
+   ${green?`<g class="cv-grove">
+    ${loop(22,i=>dot(4+i*8+(i>=13?136:0),265+Math.floor(Math.sin(i*2)*9),13+i%6,i%2?'#307858':'#a2be56'))}
+    ${palm(54,277,1.39,true)}${palm(93,269,.83)}${palm(232,260,.64,true)}${palm(268,278,.83)}
+   </g>`:''}
+   ${p('#173846','M0 247L107 266 161 278 195 299 0 321Z M237 277L280 269 344 295 251 301Z')}
+   ${green?`<g class="cv-reeds">
+    ${loop(10,i=>`<g transform="translate(${130+i*7+(i>4?104:0)} ${306+i%3*3}) scale(${.48+i%4*.16})">
+     ${p('#6fb442','M0 0Q-10 -1 -18 -19L-6 -8 -4 -32 3 -7 15 -21Q9 -2 0 0Z')}
+     ${line('#c8da4b','M1 0L3 -17',2)}${dot(3,-19,3,'#ee9852')}
+    </g>`)}
+    ${line('#b7ffe0','M144 313h34m-6 4h11m73 -11h54m-40 7h12',2)}
+   </g>`:''}
+   <!-- Waterfront museum -->
+   ${p('#193342','M700 292L819 255 1024 263V329L838 324 884 313 728 309 790 296Z')}
+   ${p('#e09855','M700 292L758 269H1024V287L789 290Z')}
+   ${p('#93524a','M700 292H1024V304L702 300Z')}
+   ${palm(980,263,1.18)}${palm(761,272,.68,true)}
+   ${museum?`<g>
+    ${p('@wall','M777 271V207H955V271Z M824 216V175H908V216Z')}
+    ${p('#b4684a','M777 207L789 201V272H777Z M904 176L915 185V204H904Z M944 204L960 215V272H944Z')}
+    ${p('#ffe2a0','M771 212V202H960V212Z M817 172H914V181H817Z')}
+    ${loop(9,i=>p('#ffcf87','M'+(820+10*i)+' 172v-6h8v6Z'))}
+    ${windows(838,199,4,16,8,8,open?yellow:shadow)}
+    ${windows(790,271,6,26,19,31,shadow)}
+    ${p('#e0a05e','M841 271V213H890V271Z')}
+    ${windows(849,271,1,34,33,37,open?'@sun':shadow)}
+    ${line('#ffdf9d','M770 217H956M775 271H955',3)}
+    ${museum>=2?[799,825,903,929].map(x=>use('pot',x,269,.72)).join(''):''}
+    ${museum>=2?`<g class="cv-compass">
+     ${dot(865,202,18,'#d79039')}${dot(865,202,16,'#ffe39c')}${dot(865,202,14,shadow)}
+     ${p('#ffe7a3','M852 202L865 199 878 202 865 205Z')}
+     ${p('#f57646','M859 190L869 200 862 204Z')}${p('#ffdef1','M869 200L871 214 862 204Z')}
+     ${dot(865,202,2,yellow)}
+    </g>`:''}
+    ${open?`<g class="cv-festival">
+     ${line('#452837','M748 195Q806 247 864 151Q926 240 988 182',1.6)}
+     ${loop(19,i=>p(['#e44c41','#ffe69c','#18a992'][i%3],'M'+(748+Math.min(i,9)*116/9+Math.max(0,i-9)*124/9)+' '+Math.round(i<9?195+104*i/9-148*(i/9)**2:151+178*(i-9)/9-147*((i-9)/9)**2)+'l9 -1 -5 12Z'))}
+     ${[792,842,890,938].map(x=>dot(x,231,22,'@lamp')+dot(x,231,3,yellow)).join('')}
+     ${dot(865,246,41,'@lamp')}
+    </g>`:''}
+   </g>`:p('#8a5551','M782 267V232L820 239 838 253V267Z M856 268V252L900 239 924 249 935 268Z')}
+   ${loop(7,i=>p('#432f35','M'+(735+i*44)+' 303v-20h6v20Z'))}
+   ${open?loop(7,i=>dot(738+i*44,282,3,yellow)+line(yellow,'M'+(733+i*44)+' 310h12l-17 6h10',1.5)):''}
+   ${use('skiff',923,338,.95)}
+   <!-- Sewn dhow, foredeck and lateen sail -->
+   <g class="cv-dhow">
+   ${p('#0b4053','M379 344L560 326 619 338 571 346 596 350 493 359 425 352Z')}
+   ${line('#a1e3df','M335 340L459 335 511 341 595 332 643 332M437 350L514 353 574 348',2)}
+   ${line('#4f322f','M507 238V324M442 229L575 307',4)}
+   ${p('@sail','M450 237Q434 286 456 307Q506 308 566 305Z')}
+   ${p('#ffd781','M521 273L580 305 536 295Z')}
+   ${line('#bc7555','M449 243L536 306M448 261L513 307M447 278L478 307',1.1)}
+   ${line('#733631','M411 316L442 230 506 244 602 302M472 310L507 270',1.2)}
+   ${p('#ab3d2f','M507 235L480 232 488 240 482 244 507 246Z')}
+   ${bunting}
+   ${p('#ffb555','M432 302H473V319H432Z M431 297H469L480 304H423Z')}
+   ${windows(440,317,3,10,6,4,shadow)}
+   ${p('#67312a','M400 309Q548 332 610 295L578 331Q522 356 429 338Z')}
+   ${p('#ae5234','M414 316Q523 346 604 304L593 313Q531 348 425 328Z')}
+   ${line('#ffd37b','M397 307Q540 334 611 294M414 322Q520 350 599 309',3)}
+   ${loop(9,i=>dot(438+16*i,334-Math.pow(i-3.5,2)*.46,1.9,'#fcba5f'))}
+   </g>
+   ${p('#142f3d','M0 276L65 293 91 321 154 337 183 371 250 384 275 400H0Z M733 400L780 382 819 388 856 372 904 387 969 341 1024 349V400Z')}
+   ${p('#8f5350','M0 290L62 294 87 320 46 300Z M64 331L153 336 183 370 104 345Z M838 388L855 372 905 386 865 384Z M896 378L969 340 1024 348 956 351Z')}
+   ${green&&lit&&open?`<g class="cv-turtle">
+    ${line('#99dbdb','M671 370q-46 4 -85 -1M749 365l-16 3M661 360l-48 -1',2)}
+    ${p('#147b78','M698 357Q666 344 660 352L678 360Z')}
+    ${p('#65c796','M702 366Q714 348 725 351Q736 355 731 363L718 366Z')}
+    ${dot(724,356,2,'#113554')}
+    ${p('#eec579','M647 364Q676 330 714 365Q687 373 647 364Z')}
+    ${p('#328a72','M651 363Q676 334 710 364Z')}
+    ${line('#9db04e','M675 347l-3 9 8 7 9 -7 -5 -8 M672 356l-11 1 -2 6 M689 356l8 -1 4 8',2)}
+    ${p('#46af93','M702 366Q690 388 659 382L687 365Z','class="cv-fin"')}
+    ${line('#90efdd','M645 365l30 1M700 367l38 -2M658 383l20 1',2)}
+   </g>`:''}
+   ${palm(3,377,1.34)}${palm(1018,397,.93,true)}
+  </g>`;
+  return `<div class="coast-art" data-film="${film}"><svg viewBox="0 0 1024 400" role="img" aria-label="${desc}" xmlns="http://www.w3.org/2000/svg">${scene}</svg></div>`;
+ };
+})();
+
+// Survey a fictional wadi, analyse its suspended sediment and restore a pool.
+// The small samples and light readings are classroom model data. A different
+// downhill route changes the sample, so later stages use the saved evidence.
+const coastWater=(()=>{
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const circle=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ const line=(d,c,w=2,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+ const shape=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+ const tag=(x,y,label,w=60)=>`<rect x="${x-w/2}" y="${y-16}" width="${w}" height="24" rx="6" fill="#123245"/><text x="${x}" y="${y+1}" fill="#fff8e4" font-size="15" font-weight="700" text-anchor="middle">${label}</text>`;
+ const scene=(body,note)=>`<svg viewBox="0 0 400 190" width="100%" style="display:block;max-height:240px;border-radius:12px" aria-hidden="true">${body}</svg><p>${note}</p>`;
+ const sky='<rect width="400" height="190" fill="#afe2ed"/>'+circle(341,33,24,'#fff7c5')+
+   shape('M0 47L46 14 98 39 133 28 184 51 228 19 263 32 286 11 346 53 400 32V190H0Z','#9da8ac')+
+   shape('M0 51L23 41 74 58 140 40 216 56 298 36 325 55 376 27 400 41V190H0Z','#dc9563');
+ const verdict=(ok,message)=>({ok,message});
+
+ // All paths share a source and a destination. No pipes or pumps are modelled.
+ const upper=[26,18,13],lower=[20,15,11];
+ const heights=([a,b])=>[24,upper[a],lower[b],10];
+ const barrier=h=>h.findIndex((z,i)=>i>0&&z>=h[i-1]);
+ function profile(v){
+   const h=heights(v),stop=barrier(h);
+   const p=h.map((z,i)=>[40+i*106,177-z*5]);
+   const ridge='M0 '+p[0][1]+'L'+p.map(pt=>pt.join(' ')).join(' ')+ 'H400V190H0Z';
+   const tracks=p.slice(1).map(([x,y],i)=>{
+     const [a,b]=p[i],flow=stop<0||i+1<stop;
+     const d=`M${a} ${b}L${x} ${y}`;
+     return line(d,'#5e493e',12)+line(d,flow?'#23c4dc':'#ffda91',7)+
+       (flow?line(d,'#d9fbff',2,'class="bay-current" stroke-dasharray="7 11"'):line(d,'#643e37',2,'stroke-dasharray="5 7"'));
+   }).join('');
+   const marks=p.map(([x,y],i)=>circle(x,y,8,'#14394a')+
+     circle(x,y,5,stop<0||i<stop?'#88f6f6':'#ffce74')+
+     tag(x,y-20,h[i]+' m')+tag(x,173,['Spring','Upper','Lower','Pool'][i],74)).join('');
+   const water=stop<0?'#32c9da':'#c99163';
+   return scene(sky+shape(ridge,'#efbb80')+
+     '<g transform="translate(0 14)">'+shape(ridge,'#bd714c')+'</g>'+
+     '<g transform="translate(0 39)">'+shape(ridge,'#8d5140')+'</g>'+
+     shape('M0 57Q17 32 40 57Z','#42cbe1')+
+     shape('M340 128H400V142Q359 154 340 128Z',water)+tracks+marks,
+     'Heights along your route are '+h.join(' m → ')+' m. '+
+     (stop<0?'Water reaches the pool.':'Flow stops before the '+['','upper bend','lower bend','pool'][stop]+'.'));
+ }
+
+ // Drainage survey samples contain 1 mm sand and 0.02 mm silt, plus dissolved salt.
+ const sample=([a,b]=[1,1])=>({sand:a===2?7:5,silt:b===2?8:6});
+ const filters=['Open pipe','Coarse screen','Fine filter'];
+ function grain(x,y){return shape(`M${x-5} ${y}l4 -5 6 2 1 6 -5 2 -6 -2Z`,'#895327')+circle(x,y-1,2,'#f2bd73');}
+ function speck(x,y){return circle(x,y,2.7,'#68492d');}
+ function sediment([f],prior){
+   const {sand,silt}=sample(prior?.[0]);
+   const left=f===2?0:silt,grains=f===0?sand:0;
+   const water=left?'#dfc78b':'#8ad8e7';
+   const jar=(x,colour,count,small)=>`<g transform="translate(${x} 0)">
+    <path d="M0 75H100V159Q100 170 89 170H11Q0 170 0 159Z" fill="${colour}"/>
+    ${line('M-4 46H0V159Q0 170 11 170H89Q100 170 100 159V46H104','#d5eff2',3)}
+    ${line('M7 55V152','#fff',2)}
+    ${repeat(small,i=>speck(15+i*43%73,85+i*23%56))}
+    ${repeat(count,i=>grain(15+i*12,156-i%2*5))}
+    ${repeat(4,i=>line(`M${85-4*i} ${65+16*i}h${9+4*i}`,'#1f6174',1.5))}
+   </g>`;
+   const screen=f===0?'':line('M147 111H251','#efcc8e',6)+
+      line('M147 111H251','#725335',3,f===1?'stroke-dasharray="4 7"':'stroke-dasharray="2 2"');
+   return scene('<rect width="400" height="190" fill="#255063"/>'+
+     tag(65,26,'Stream',94)+tag(200,26,filters[f],136)+tag(335,26,'Outflow',94)+
+     jar(15,'#dfc78b',sand,silt)+jar(285,water,grains,left)+
+     line('M115 63H199V150H271','#a6dae5',7)+line('M263 142L271 150 263 158','#a6dae5',4)+
+     shape('M134 79H264L225 132H173Z','#c0e5e8')+
+     shape('M140 87H258L234 110H165Z','#dfc78b')+
+     line('M134 79L173 132H225L264 79','#f4f9fa',3)+screen+
+     (f>0?repeat(sand,i=>grain(158+i*13,102)): '')+
+     (f===2?repeat(silt,i=>speck(155+i*12,91)):''),
+     'Your channel carried '+sand+' sand grains and '+silt+' silt particles. The outflow has '+grains+' sand and '+left+' silt. Only solid particles are shown.');
+ }
+
+ // The meter uses a simplified light transmission model with rounded readings.
+ function light([depth,shade],prior){
+   const count=prior?.[1]?.[0]===2?0:sample(prior?.[0]).silt;
+   const transmission=100-3*count;
+   const reading=Math.round(transmission*[.4,.9,.6][depth]*(1-.25*shade));
+   return {count,reading};
+ }
+ function pond(v,prior){
+   const [depth,shade]=v,{count,reading}=light(v,prior);
+   const bed=[169,99,138][depth],leaves=reading>=45;
+   const canopy=shade*100,ray=reading>55?'#fee698':'#c6edd9';
+   const weed=(x,h,green)=>`<g transform="translate(${x} ${bed}) scale(${h})">
+    ${line('M0 0Q-6 -10 1 -22',green,3)}
+    ${shape('M0 -8Q-1 -20 -17 -16Q-13 -7 0 -8M-1 -12Q0 -24 16 -23Q13 -14 -1 -12M0 -20Q-3 -25 3 -31Q10 -25 0 -20',green)}
+    </g>`;
+   const fish=shade?'<g transform="translate(49 111)" class="bay-fish">'+shape('M-13 0Q2 -17 21 0Q3 17 -13 0L-25 10V-10Z','#ffb660')+
+     circle(12,-1,2,'#20334a')+shape('M-4 -8L4 -14 6 -7Z','#ffb660')+'</g>':'';
+   return scene(sky+shape('M0 53H400V190H0Z',count?'#50989d':'#197e99')+
+     '<g opacity=".38">'+repeat(5,i=>shape(`M${210+41*i} 54h25l-57 120h-42Z`,ray))+'</g>'+
+     (shade?shape(`M0 54H${canopy}L${canopy-26} 190H0Z`,'#195569')+
+     shape(`M0 37H${canopy}V51H0Z`,'#25554b')+
+     repeat(shade*6,i=>line(`M${5+i*16} 39l5 9`,'#6dac71',6)):'')+
+     line('M0 54H400','#efffff',2)+
+     repeat(count,i=>speck(24+i*107%365,66+i*23%78))+
+     shape(`M0 162L42 147 112 166H171L218 ${bed}H400V190H0Z`,'#cd9966')+
+     repeat(9,i=>circle(220+i*21,bed+4+i%2*6,3+i%4,'#a66548'))+
+     repeat(4,i=>weed(236+36*i,leaves?1.1:.62,leaves?'#affa94':'#e4ce8d'))+
+     fish+tag(295,26,reading+' light units',152)+tag(66,26,shade*25+'% shade',111),
+     (count?count+' silt particles remain. ':'The fine filter caught all the silt. ')+
+     'The plant gets '+reading+' light units. '+shade*25+'% of the pool is shaded.');
+ }
+ return [
+   {
+     subject:'geography',title:'Follow the spring',reward:'Channel map',
+     question:'The wadi pool is dry. Can you choose two bends so the water runs downhill all the way from the spring?',
+     clue:'Read the heights from left to right. Each height must be lower than the one before it.',
+     finding:'Water flowed downhill at every bend. It also carried sand and fine mud called silt.',
+     controls:[{label:'Upper bend',choices:['26 m','18 m','13 m']},{label:'Lower bend',choices:['20 m','15 m','11 m']}],
+     render:profile,
+     check(v){
+       const h=heights(v),i=barrier(h);
+       return i<0?verdict(true,'Your stream reached the pool. What made the water cloudy?'):
+         verdict(false,'Water would have to climb from '+h[i-1]+' m to '+h[i]+' m. Choose a smaller height at the '+(i===1?'upper':'lower')+' bend.');
+     }
+   },
+   {
+     subject:'chemistry',title:'The invisible passenger',reward:'Sediment sample',
+     question:'The stream carries sand, silt and salt. Catch all the sand. What can pass through both filters without being seen?',
+     clue:'Sand grains are larger than silt. Neither filter can trap salt dissolved in water. Clear water can still be unsafe to drink.',
+     finding:'A filter can trap solid grains while dissolved salt passes through. Silt left in the stream blocks some sunlight.',
+     controls:[{label:'Test a filter',choices:filters},{label:'Dissolved substance in the outflow',choices:['Sand','Silt','Salt']}],
+     render:sediment,
+     check([f,answer]){
+       if(f===0)return verdict(false,'Count the large grains in the outflow. Try a screen to trap them.');
+       if(answer!==2)return verdict(false,answer===0?'The filter caught the sand as solid grains. What can dissolve in water?':'Silt is made of tiny solid particles. Look for a substance you cannot see.');
+       return verdict(true,f===1?'The screen trapped the sand. Silt and dissolved salt passed through. Will the pool get enough light?':'Both kinds of solid were trapped. Dissolved salt passed through. How will clearer water affect the plants?');
+     }
+   },
+   {
+     subject:'biology',title:'Bring the pool to life',reward:'Living pool',
+     question:'Our model plant needs at least 45 light units for growth. Can you give it enough light and shade at least 25% of the pool for fish?',
+     clue:'Plants use light for photosynthesis. Try a shallower planting shelf. The shade panels also reduce the light reaching the plant in this model.',
+     finding:'The plant got enough light for growth and the fish gained shelter. Depth, silt and shade all affect light in this model.',
+     controls:[{label:'Planting depth',choices:['Deep','Shallow','Middle']},{label:'Shade for fish',choices:['None','25%','50%']}],
+     render:pond,
+     check(v,prior){
+       const {reading}=light(v,prior);
+       if(!v[1])return verdict(false,'The fish still need shelter. Cover at least a quarter of the pool.');
+       if(reading<45)return verdict(false,'The plant needs '+(45-reading)+' more light units. '+(v[0]!==1?'Move it closer to the surface.':'Keep some shade but reduce the cover.'));
+       return verdict(true,'The plant gets '+reading+' light units and the fish have '+v[1]*25+'% shade. The wadi pool is back!');
+     }
+   }
+ ];
+})();
+
+// One model beacon test. We assume steady light, an ideal battery and a
+// fixed energy cost per pulse. The signal is drawn as a trace, never strobed.
+const coastBeacon=(()=>{
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const label=(x,y,text,colour='#fff8e4',size=16,anchor='middle')=>
+  `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" font-weight="700" fill="${colour}">${text}</text>`;
+ const svg=(body,reading)=>`<svg viewBox="0 0 400 190" aria-hidden="true" width="100%" style="display:block;max-height:240px;border-radius:12px" xmlns="http://www.w3.org/2000/svg">${body}</svg><p style="margin-top:8px">${reading}</p>`;
+ // The same headland seen at three times of day.
+ function bay(scene,lit=false){
+  const day=scene===0,sky=['#419eb7','#485582','#102243'][scene],haze=['#ffde91','#ffaf75','#805587'][scene];
+  const path=(d,fill,opacity=1)=>`<path d="${d}" fill="${fill}" opacity="${opacity}"/>`;
+  return `<defs>
+   <linearGradient id="cbSky${scene}" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="${haze}"/></linearGradient>
+   <linearGradient id="cbBeam${scene}"><stop stop-color="#ffe58b" stop-opacity=".04"/><stop offset="1" stop-color="#ffefad" stop-opacity=".92"/></linearGradient>
+  </defs>
+  <rect width="400" height="122" fill="url(#cbSky${scene})"/>
+  ${day?`<circle cx="66" cy="29" r="34" fill="#fff9c0" opacity=".2"/><circle cx="66" cy="29" r="24" fill="#fff2bf" opacity=".4"/><circle cx="66" cy="29" r="17" fill="#fffddd"/>`:repeat(23,i=>`<circle cx="${(31*i)%400}" cy="${(63*i)%97}" r="${i%3===0?1.1:.6}" fill="#ffeab9"/>`)}
+  ${path('M0 96L27 86 47 90 80 69 124 102 144 94 156 97 225 65 249 77 266 72 334 104 400 70V130H0Z',day?'#567985':'#414567',.6)}
+  ${path('M225 65L213 87 233 84 226 99 253 82 249 77Z',day?'#e3b67f':'#967483',.7)}
+  ${path('M0 108L32 97 69 111 129 120 159 105 193 108 226 95 238 99 274 83 292 87 365 103 400 93V130H0Z',day?'#375f6b':'#323B5A')}
+  <rect y="119" width="400" height="71" fill="${['#147587','#1f526a','#163851'][scene]}"/>
+  ${repeat(33,i=>`<rect x="${(47*i)%400}" y="${120+(i*17)%67}" width="${5+(i*11)%36}" height="${i%3===0?1.7:.9}" fill="#99e4db" opacity=".43"/>`)}
+  ${path('M235 148L275 128 293 103 325 95 344 100 364 90 400 83V190H247Z',day?'#b07752':'#534965')}
+  ${path('M260 145L290 119 318 101 304 122 347 103 324 132 400 107V190H260Z',day?'#614c48':'#292E47')}
+  <g transform="translate(337 0)">
+   ${lit?path('M-10 47L-300 7V88L-10 52Z','url(#cbBeam'+scene+')'):''}
+   ${path('M-16 101L-10 57H10L16 101Z','#ffe6b7')}
+   ${path('M3 57H10L16 101H3Z','#bb8e87')}
+   ${path('M-12 69H12L13 78H-13Z','#d2603f')}
+   ${path('M-9 56V42H9V56Z',lit?'#fff5a1':'#9acbd2')}
+   ${path('M-14 42L0 30 14 42ZM-16 55H16V59H-16ZM-7 101V88H-1V101Z','#202f44')}
+   <path d="M0 30V22M-9 42V55M9 42V55M-14 55V49H-9M14 55V49H9" stroke="#243347" stroke-width="2"/>
+   ${lit?'<circle cy="48" r="16" fill="#ffe477" opacity=".33"/><circle cy="48" r="5" fill="#fffdea"/>':''}
+  </g>`;
+ }
+ const tilt=[0,45,90];
+ // Rounded output follows the projected illuminated panel area.
+ function watts([angle,clear]){
+  return Math.round(12*Math.cos((45-tilt[angle])*Math.PI/180)*(clear?1:.5));
+ }
+ const energy=[12,24,36],budget=[4,6,8];
+ const source=prior=>watts(prior?.[0]||[1,1]);
+ const allowance=prior=>budget[prior?.[1]?.[1]??1];
+ const loops=[2,3,4],patterns=['100','1010','10100'];
+ const project=(pattern,n)=>patterns[pattern].repeat(loops[n]);
+ const flashes=code=>code.split('1').length-1;
+ const stages=[
+  {
+   subject:'physics',title:'Catch the sunlight',
+   question:'Sunlight comes down at 45°. Can you get 12 watts (W) from the panel?',
+   clue:'Check the whole panel is in sunlight. Turn it until the rays meet its surface at a right angle.',
+   reward:'Solar panel',finding:'In this model the clear panel gives 12 joules each second when the rays hit it at a right angle.',
+   controls:[{label:'Panel tilt',choices:['Flat','45°','Vertical']},{label:'Shade screen',choices:['Half covered','Clear']}],
+   render(v){
+    const [angle,clear]=v,theta=tilt[angle]*Math.PI/180;
+    const rays=repeat(5,i=>{
+     const x=156+(i-2)*24*Math.cos(theta)-9*Math.sin(theta),y=98-(i-2)*24*Math.sin(theta)-9*Math.cos(theta);
+     return `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)})"><path d="M-150 -150L0 0" stroke="#fff0a1" stroke-width="2.6"/><path d="M-14 -22L-10 -10 -22 -14Z" fill="#fff9d9"/></g>`;
+    });
+    return svg(`${bay(0)}
+     <path d="M0 161L41 155 57 161 88 153 166 151 192 159 216 158 256 183V190H0Z" fill="#bc8656"/>
+     <path d="M0 168L47 177 67 165 120 184 176 159 203 175 240 178 264 190H0Z" fill="#6c4c44"/>
+     <path d="M126 155L156 98 186 155M115 155H197" stroke="#1c354e" stroke-width="8" fill="none"/>
+     <g class="bay-panel" transform="translate(156 98) rotate(-${tilt[angle]})">
+      <rect x="-60" y="-7" width="120" height="14" rx="3" fill="#182b42" stroke="#d6e5dc" stroke-width="2"/>
+      ${repeat(10,i=>`<rect x="${i*12-59}" y="-5" width="10" height="8" fill="#3c82bb" stroke="#90e5ea" stroke-width=".6"/>`)}
+      ${clear?'':'<rect x="-60" y="-9" width="60" height="15" fill="#322f48"/><path d="M-60 -10H0" stroke="#f28d4f" stroke-width="4"/>'}
+     </g>${rays}
+     <rect x="245" y="126" width="145" height="54" rx="8" fill="#0d293c"/>
+     ${label(318,150,watts(v)+' W','#fff6bc',21)}
+     ${repeat(12,i=>`<rect x="${256+i*10.5}" y="159" width="8" height="10" rx="1" fill="${i<watts(v)?'#87edd4':'#4d6774'}"/>`)}`,
+     `${clear?'The whole panel is exposed':'Half the panel is shaded'}. The meter reads <b>${watts(v)} W</b>.`);
+   },
+   check(v){
+    if(!v[1])return {ok:false,message:'The screen blocks half the panel. Move it away and watch the meter.'};
+    if(watts(v)<12)return {ok:false,message:'Light is hitting the panel at a slant. Try a tilt between flat and vertical.'};
+    return {ok:true,message:'Full power! Each watt means one joule of energy per second. Take the meter reading to the battery.'};
+   }
+  },
+  {
+   subject:'mathematics',title:'Share the battery charge',
+   question:'Charge for 2 seconds. Set the total energy, then save 6 joules (J) for the clock. How many 3 J flashes can you afford?',
+   clue:'Multiply the joules per second by 2. Subtract 6 for the clock. Divide what remains by 3.',
+   reward:'Charged battery',finding:'The panel supplies 24 J. After the clock takes 6 J, the remaining 18 J pays for six flashes.',
+   controls:[{label:'Total energy collected',choices:energy.map(n=>n+' J')},{label:'Flashes to send',choices:budget.map(n=>n+' flashes')}],
+   render([e,f],prior){
+    const total=energy[e],used=6+budget[f]*3,balance=total-used;
+    const cells=repeat(12,i=>{
+     const full=i*3<total,needed=i*3<used;
+     const fill=!full?(needed?'#a83926':'#233e53'):i<2?'#8bcbff':needed?'#ffda71':'#7dead0';
+     const symbol=!full?(needed?'×':''):i<2?'C':needed?'✦':'+';
+     return `<rect x="${24+i*28}" y="86" width="24" height="43" rx="4" fill="${fill}"/>${label(36+i*28,114,symbol,full?'#123347':'white',18)}`;
+    });
+    return svg(`${bay(1)}
+     <rect x="11" y="13" width="276" height="40" rx="9" fill="#142e45"/>
+     ${label(149,39,source(prior)+' J per second × 2 seconds','#fff9dc',17)}
+     <rect x="13" y="75" width="357" height="65" rx="9" fill="#102738" stroke="#dce7dc" stroke-width="3"/>
+     <rect x="370" y="94" width="10" height="27" rx="2" fill="#dce7dc"/>
+     ${cells}
+     <rect x="13" y="150" width="357" height="31" rx="7" fill="#102738"/>
+     ${label(191,171,'C  Clock       ✦  Flash       1 cell = 3 J')}`,
+     `Panel reading <b>${source(prior)} J per second</b>. With your estimate of ${total} J, the clock and ${budget[f]} flashes ${balance===0?'use it all':balance>0?'leave '+balance+' J spare':'need '+(-balance)+' J more'}.`);
+   },
+   check([e,f],prior){
+    if(energy[e]!==source(prior)*2)return {ok:false,message:'Start with the panel. It supplies '+source(prior)+' J in the first second and the same again in the next.'};
+    const left=energy[e]-6-budget[f]*3;
+    if(left)return {ok:false,message:left>0?'There are '+left+' J left. How many more flashes can you fit?':'You need '+(-left)+' J more than you collected. Reduce the number of flashes.'};
+    return {ok:true,message:'The clock is powered and the lamp has energy for '+budget[f]+' flashes. Can you turn them into a signal?'};
+   }
+  },
+  {
+   subject:'ict',title:'Write the harbour signal',
+   question:'Program three pairs of flashes. Leave one dark beat inside each pair and two dark beats after it. Each 1 is a flash and each 0 is a dark beat.',
+   clue:'Start with 1, then 0, then 1. Add two zeros to end the pair. Repeat the whole pattern once per pair.',
+   reward:'Beacon signal',finding:'A loop repeats a block of instructions. Three runs of 10100 send six flashes in 15 beats.',
+   controls:[{label:'Code for one loop',choices:patterns},{label:'Repeat the loop',choices:loops.map(n=>n+' times')}],
+   render([p,n],prior){
+    const code=project(p,n),cap=allowance(prior),count=flashes(code),len=patterns[p].length;
+    let sent=0;
+    const strip=repeat(code.length,i=>{
+     const on=code[i]==='1',ok=!on||++sent<=cap,x=19+i*18;
+     const fill=on?(ok?'#ffda73':'#c44538'):'#345469';
+     return `<rect x="${x}" y="${on?113:132}" width="15" height="${on?39:20}" rx="3" fill="${fill}"/>${label(x+7.5,147,ok?code[i]:'×',on&&ok?'#112839':'white',14)}`;
+    });
+    return svg(`${bay(2,count<=cap)}
+     <rect x="11" y="15" width="217" height="38" rx="9" fill="#0d243a"/>
+     ${label(119,40,'Repeat '+loops[n]+' × [ '+patterns[p]+' ]','#ffde8b',17)}
+     <rect x="10" y="101" width="380" height="80" rx="9" fill="#0d243a"/>
+     ${strip}
+     ${repeat(loops[n],i=>`<path d="M${19+i*18*len} 158v6h${18*len-3}v-6" stroke="#94e2d0" fill="none" stroke-width="2"/>`)}`,
+     `Your battery allows <b>${cap} flashes</b>. The program asks for ${count} in ${code.length} beats. ${count>cap?'The last '+(count-cap)+' cannot light.':''}`);
+   },
+   check([p,n],prior){
+    if(p===0)return {ok:false,message:'Each run sends a single flash. Use a block with two ones to make a pair.'};
+    if(p===1)return {ok:false,message:'There is just one dark beat after the second flash. Add one more zero at the end.'};
+    if(flashes(project(p,n))!==allowance(prior))return {ok:false,message:n===0?'Two pairs sent. The battery has room for one more pair.':'The last pair exceeds your battery budget. Try fewer repeats.'};
+    return {ok:true,message:'Three pairs sent. The harbour now has a working solar beacon!'};
+   }
+  }
+ ];
+ return stages;
+})();
+
+// The archive, people and dates are fictional. Each caption is also the
+// accessible text equivalent of the drawings. Both story orders are valid.
+const coastMuseum = (() => {
+  const ink='#123243', paper='#fff1ca', gold='#ffce70', coral='#ff885c';
+  const many=(n,paint)=>Array.from({length:n},(_,i)=>paint(i)).join('');
+  const rect=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`;
+  const disc=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  const line=(d,c,w=1)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const label=(x,y,s,size=16,colour=ink)=>`<text text-anchor="middle" fill="${colour}" font-size="${size}" font-weight="700" x="${x}" y="${y}">${s}</text>`;
+  const at=(x,y,scale,art)=>`<g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`;
+  const scene=(art,caption)=>`<svg viewBox="0 0 400 190" aria-hidden="true" focusable="false" style="display:block;width:100%;height:auto;max-height:240px;border-radius:14px">${art}</svg><p style="margin-top:.65em">${caption}</p>`;
+  const result=(ok,message)=>({ok,message});
+  const wave='<path d="M-23 3Q-17 -4 -10 1T3 1T17 1L23 3M-23 9Q-17 2 -10 7T3 7T17 7L23 9" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"/>';
+  const sun=disc(0,3,7,ink)+many(8,i=>`<path transform="rotate(${i*45} 0 3)" d="M0 -7V-11" stroke="${ink}" stroke-width="2.5"/>`);
+  const compass=disc(0,4,64,'#071b2b')+disc(0,-67,11,'#d08837')+disc(0,-67,7,ink)+
+    disc(0,0,64,'#c67c36')+disc(0,-2,62,'#ffe29a')+disc(0,-1,58,'#a45c2c')+disc(0,0,55,ink)+
+    many(48,i=>`<path transform="rotate(${i*7.5})" d="M0 -52V${i%3?-48:-44}" stroke="${i%3?'#9dccca':gold}" stroke-width="1.6"/>`)+
+    many(8,i=>`<g transform="rotate(${i*45}) scale(${i%2?.69:1})"><path d="M0 -38L8 0H-8Z" fill="#70b9b4"/><path d="M0 -38L8 0H0Z" fill="#e7eed7"/></g>`)+
+    '<g transform="rotate(-27)"><path d="M0 -49L6 0L0 48L-6 0Z" fill="#ff8050"/><path d="M6 0L0 48L-6 0Z" fill="#f7d391"/></g>'+
+    disc(0,0,7,'#713d26')+disc(0,0,4.5,gold)+line('M-55 -16Q-43 -50 -11 -55','#fff1c2',3);
+  const tag=rect(-40,-12,80,25,gold,7)+at(-16,-2,.65,wave)+label(16,7,'17',20);
+  const chart='<path d="M-55 -40H66V42H-55Z" fill="#a6d5c4"/><path d="M-55 -40H-20L-13 -25L9 -20L-2 -8L-33 0L-20 13L-40 20L-55 14ZM66 -6L48 0L32 19L0 25L-5 42H66Z" fill="#edbc6e"/><path d="M-42 30Q7 22 15 -4T54 -20" stroke-dasharray="4 3" stroke="#904023" fill="none" stroke-width="2"/>'+disc(54,-20,4,ink);
+  const cards=[
+    {mark:'wave',number:71,person:'Ali'},
+    {mark:'sun',number:17,person:'Salma'},
+    {mark:'wave',number:17,person:'Noor'}
+  ];
+  const desk=(card,claim)=>{
+    const slip=rect(0,0,400,190,ink)+rect(0,0,400,153,'#185254')+
+      '<g transform="translate(66 82) rotate(-17) scale(1.65)" opacity=".3">'+chart+'</g>'+
+      at(89,79,.93,compass)+at(89,134,1,'<g color="#123243">'+tag+'</g>')+
+      rect(187,13,202,137,'#082435',5)+rect(183,9,202,137,paper,5)+
+      rect(195,18,178,27,'#f0ce92',3)+label(284,38,'6 May 1932',17)+
+      at(252,67,1,'<g color="#123243">'+(card.mark==='wave'?wave:sun)+'</g>')+label(311,77,card.number,24)+
+      line('M196 90H372','#ba8957')+label(284,111,'Repair signed by',16)+label(284,134,card.person,22)+
+      label(200,178,card.person+' '+claim+' this compass.',17,paper);
+    return scene(slip,`<strong>Compass</strong> · wave 17<br><strong>Slip</strong> · ${card.mark} ${card.number} · ${card.person} signed for a repair on 6 May 1932.<br><strong>Your label</strong> · ${card.person} ${claim} this compass.`);
+  };
+  const claims=['made','repaired','owned'];
+  // Both pictures can become the first frame of the story.
+  const workshop=rect(0,0,178,125,'#205454')+
+    many(10,i=>line(`M${12+i*18} 0v125`,'#276462',1))+
+    rect(0,91,178,34,'#9d532c')+rect(0,91,178,5,'#e9a359')+
+    '<g transform="translate(31 65) rotate(27)">'+rect(-2,-32,4,66,'#e7e0bf')+rect(-6,-31,12,34,coral,4)+rect(-5,-21,10,4,ink)+'</g>'+
+    at(88,66,.62,compass)+at(88,104,.64,'<g color="#123243">'+tag+'</g>')+
+    disc(142,48,18,'#fdcf77')+disc(142,48,15,'#87c5be')+line('M148 36Q137 32 131 43',paper,2)+line('M151 63L164 87',gold,7);
+  const dhow='<path d="M-53 -5Q-10 8 54 -7L34 10H-35Z" fill="#573326"/><path d="M-47 -1Q-10 10 46 -2" stroke="#f9b76c" stroke-width="3" fill="none"/><path d="M-9 -2L-12 -60M-24 -63L40 -13" stroke="#523632" stroke-width="3"/><path d="M-21 -59L33 -16L-5 -7Z" fill="#fff8dd"/><path d="M-18 -50Q-35 -24 -40 -11L-18 -9Z" fill="#ffd48e"/>';
+  const harbour=rect(0,0,178,125,'#8ad6d3')+disc(129,42,21,'#ffe0a1')+
+    '<path d="M0 55L35 35L94 64L125 49L178 77V119H0Z" fill="#648996"/><path d="M0 41L53 73L113 65L178 45V89H0Z" fill="#496178"/>'+
+    rect(0,78,178,47,'#108889')+many(11,i=>line(`M${i*53%149} ${81+i*31%42}h${7+i%4*4}`,'#71d9bf',2))+
+    at(87,91,1.05,dhow);
+  const panels=[workshop,harbour];
+  const events=['Noor repaired the compass.','A boat captain collected it.'];
+  const joins=['That evening','The day before','The next day'];
+  const destinations=['map','compass','boat'];
+  const words=['الخريطة','البوصلة','القارب'];
+  const directions=['إلى اليسار','إلى الأمام','إلى اليمين'];
+  const ar=s=>`<bdi dir="rtl" lang="ar" style="font:700 1.25em 'Noto Naskh Arabic',serif">${s}</bdi>`;
+  const caption=(order,join,prior)=>{
+    const frame=(x,k)=>at(x,12,1,panels[k]+rect(0,0,80,24,ink)+label(40,18,(6+k)+' May',16,paper));
+    const board=rect(0,0,400,190,ink)+frame(12,order)+frame(210,1-order)+
+       disc(200,76,16,gold)+line('M192 76h16m-7 -7l7 7 -7 7',ink,3)+
+       label(200,169,joins[join],19,paper);
+    const name=cards[prior?.[0]?.[0]]?.person||'Noor';
+    const lead=order?'A boat captain collected the compass.':events[0];
+    const end=order?name+' repaired it.':'a boat captain collected it.';
+    return scene(board,`6 May · ${name} repaired the compass.<br>7 May · A boat captain collected it.<br><strong>Your caption</strong> · ${lead} ${joins[join]}, ${end}`);
+  };
+  const halls=[0,2,1]; // Map to the left, boat ahead, compass to the right.
+  const gallery=(object,turn,prior)=>{
+    const start=prior?.[1]?.[0]===1?2:1;
+    const sign=rect(0,0,400,190,'#edd3a0')+
+      '<path d="M0 0L129 22V108L0 166ZM400 0L271 22V108L400 166Z" fill="#cb844e"/>'+
+      '<path d="M0 142L129 105H271L400 142V190H0Z" fill="#a6d8c7"/>'+
+      many(7,i=>line(`M${137+21*i} 105L${-46+82*i} 190`,'#6caea2'))+
+      line('M0 150H400M57 126H343M101 114H299','#6caea2')+
+      [1,0,2].map((k)=>{
+        const x=[65,200,335][k],y=k===1?53:74;
+        const exhibit=[at(0,0,.62,chart),at(0,24,.74,dhow),at(0,0,.49,compass)][k];
+        return at(x,y,1,'<path d="M-48 43V-7Q-48 -38 0 -48Q48 -38 48 -7V43Z" fill="#183e50" stroke="#ffdf9b" stroke-width="5"/>'+exhibit+
+          rect(-54,38,108,7,gold,2)+rect(-47,45,94,4,'#744128'));
+      }).join('')+
+      '<path d="M200 170L'+[65,200,335][turn]+' '+[135,109,135][turn]+'" fill="none" stroke="#164152" stroke-width="6" stroke-dasharray="3 10" stroke-linecap="round"/>'+
+      at([65,200,335][turn],[135,109,135][turn],1,disc(0,0,12,ink)+disc(0,0,7,gold))+
+      rect(111,152,178,33,ink,7)+label(200,175,['←','↑','→'][turn]+'  '+destinations[object],19,paper);
+    return scene(sign,`<strong>First stop</strong> · ${start===1?'Noor’s repair, at the compass case.':'The captain’s collection, at the boat.'}<br>Map on the left · boat ahead · compass on the right.<br><strong>Your sign</strong> · ${ar(words[object]+' '+directions[turn])} · The visitor reaches the ${destinations[halls[turn]]}.`);
+  };
+  return [
+    {
+      subject:'history',title:'The compass with no label',
+      question:'Three repair slips survived in our imaginary harbour archive. Match both marks on the compass, then choose what the slip proves.',
+      clue:'Read the symbol and the number together. A person can fix a compass without making or owning it.',
+      reward:'Matched repair slip',finding:'A wave and the number 17 link this compass to Noor’s repair on 6 May 1932.',
+      controls:[{label:'Inspect a slip',choices:['Slip A','Slip B','Slip C']},{label:'What did the signer do?',choices:claims}],
+      render:([slip,claim])=>desk(cards[slip],claims[claim]),
+      check:([slip,claim])=>{
+        if(slip===0)return result(false,'The wave matches. Check the order of the two digits.');
+        if(slip===1)return result(false,'The number matches. Compare the sun with the symbol on the compass.');
+        if(claim!==1)return result(false,'Both marks match. What job did Noor actually sign for?');
+        return result(true,'You linked the right record to the compass. Noor signed for the repair.');
+      }
+    },
+    {
+      subject:'english',title:'Tell the story in two frames',
+      question:'A new receipt shows that a boat captain collected the compass on 7 May. Start with either scene. Choose the time phrase that keeps both dates true.',
+      clue:'Read from left to right. From 6 to 7 May you move forward one day. From 7 to 6 May you go back one day.',
+      reward:'Illustrated exhibit',finding:'The same two events can be told in either order if the time phrase shows which happened first.',
+      controls:[{label:'Open your story with',choices:['The repair','The collection']},{label:'Link the two scenes',choices:joins}],
+      render:([order,join],prior)=>caption(order,join,prior),
+      check:([order,join])=>{
+        if(join===0)return result(false,'“That evening” keeps both events on the same date. Check the two dates.');
+        if(join!==(order?1:2))return result(false,order?'You opened on 7 May. Which phrase takes the reader back to 6 May?':'You opened on 6 May. Which phrase moves the reader forward to 7 May?');
+        return result(true,order?'Your flashback takes the reader from the collection back to the repair.':'Your caption takes the reader from the repair to the collection one day later.');
+      }
+    },
+    {
+      subject:'arabic',title:'Open the gallery',
+      question:'Visitors face the boat. Make an Arabic sign that names the first exhibit in your story and points to it.',
+      clue:'الخريطة = map · البوصلة = compass · القارب = boat. اليسار = left · الأمام = ahead · اليمين = right.',
+      reward:'Gallery guide',finding:'An exhibit name and a direction help visitors find where your story begins.',
+      controls:[{label:'Name the exhibit',choices:words},{label:'Choose a direction',choices:directions}],
+      render:([object,turn],prior)=>gallery(object,turn,prior),
+      check:([object,turn],prior)=>{
+        const start=prior?.[1]?.[0]===1?2:1;
+        if(object!==start)return result(false,`Your sign names the ${destinations[object]}. Which word names the ${destinations[start]}?`);
+        if(halls[turn]!==start)return result(false,`The name matches. Your visitor reached the ${destinations[halls[turn]]}. Try a different direction.`);
+        return result(true,'Your visitor found the '+destinations[start]+'. The gallery is ready to open.');
+      }
+    }
+  ];
+})();
+
+// Each chapter can be investigated independently. The pupil's actual results
+// feed the next model. Never accept a badge or a progress count from a file.
+const expedition=(()=>{
+ const chapters=[
+  {name:'The wadi',verb:'Restore the pool',question:'Can a dry pool support life again?',end:'Water reaches the pool and plants can grow again.',stages:coastWater},
+  {name:'The beacon',verb:'Light the beacon',question:'Can sunlight send a message after dark?',end:'A signal shines across the bay after sunset.',stages:coastBeacon},
+  {name:'The museum',verb:'Open the museum',question:'Who repaired the compass, and where did it go?',end:'The compass has a story, and visitors can find it.',stages:coastMuseum}
+ ];
+ const total=()=>levels().reduce((a,b)=>a+b,0);
+ const levels=()=>state.bay.runs.map(r=>r.solved.length);
+ const activeRun=i=>state.bay.runs[i].replay||state.bay.runs[i];
+ const subject=s=>bySubject(s.subject).name;
+ const nextIndex=()=>chapters.findIndex((_,i)=>activeRun(i).solved.length<3);
+ // The dhow records participation in ordinary lessons as well as the expedition.
+ const colours=['#fa7854','#78daf7','#ffc040','#7dde85','#ec7f9a','#32d6bf','#be9eff','#f8d944','#e5574c'];
+ const flags=()=>catalogue.map((g,i)=>g.items.some(id=>pathStars(id)>0)||cardsIn(g.id).some(t=>topicState(t).status)?colours[i]:null);
+ const landscape=(a,i)=>coastArt(a,i,flags());
+ function flagShelf(){
+  const f=flags(),n=f.filter(Boolean).length;
+  return '<section class="bay-flags"><h2>Flags on my dhow · '+n+' of 9</h2><p>Earn a topic star or a path star in a subject to fly its flag on the sailing boat.</p><div class="bay-actions">'+catalogue.map((g,i)=>
+    '<button class="btn soft" data-subject="'+g.id+'">'+(f[i]?'<svg aria-hidden="true" width="19" height="22" viewBox="0 0 19 22"><path fill="'+f[i]+'" stroke="#173648" d="M2 21V2L17 8 2 14Z"/></svg>':'')+esc(g.name)+(f[i]?' ✓':'')+'</button>').join('')+'</div></section>';
+ }
+ const valid=(s,v)=>Array.isArray(v)&&v.length===s.controls.length&&s.controls.every((c,k)=>Number.isInteger(v[k])&&v[k]>=0&&v[k]<c.choices.length);
+ function readRun(ch,raw){
+  const solved=[];
+  for(const s of ch.stages){
+   const v=raw?.solved?.[solved.length];
+   if(!valid(s,v)||!s.check(v,solved).ok)break;
+   solved.push(v.slice());
+  }
+  const step=ch.stages[solved.length];
+  const draft=step&&valid(step,raw?.draft)?raw.draft.slice():[];
+  return {solved,draft,hint:!!step&&raw?.hint===true};
+ }
+ function clean(raw){
+  const runs=chapters.map((ch,i)=>{
+   const data=raw?.runs?.[i],run=readRun(ch,data);
+   // Replaying a chapter leaves the original award visible in the world.
+   if(run.solved.length===3&&data?.replay){
+    const rerun=readRun(ch,data.replay);
+    if(rerun.solved.length<3)run.replay=rerun;
+   }
+   return run;
+  });
+  const last=Number.isInteger(raw?.last)&&chapters[raw.last]?raw.last:-1;
+  return {last,runs};
+ }
+ const trail=(n,max=3)=>'<span class="bay-trail" aria-hidden="true">'+Array.from({length:max},(_,k)=>'<i class="'+(k<n?'won':'')+'"></i>').join('')+'</span>';
+ const mapLink=(label='Bay map',cls='textbtn')=>'<button class="'+cls+'" data-bay="map">'+label+icon('next')+'</button>';
+ const chapterLink=(i,label,cls='btn primary')=>'<button class="'+cls+'" data-bay-chapter="'+i+'">'+esc(label)+icon('next')+'</button>';
+ const back=()=>'<div class="actionbar"><button class="back" data-bay="map">'+icon('back')+'Bay map</button><button class="textbtn" data-go="today">'+icon('pause')+'Pause</button></div>';
+ const badge=(s)=>'<span class="bay-prize"><span aria-hidden="true">★</span> '+esc(s.reward)+'</span>';
+ const head=(text,n)=>'<div class="eyebrow">'+esc(text)+' · '+n+' of 9 stars</div>';
+ const heroName='Turtle Bay';
+ function homeCard(compact){
+  const n=total(),last=state.bay.last;
+  const i=last>=0&&activeRun(last).solved.length<3?last:chapters.findIndex((_,j)=>activeRun(j).draft.length||activeRun(j).solved.length===1||activeRun(j).solved.length===2);
+  const run=i>=0?activeRun(i):null,active=run&&run.solved.length<3;
+  const title=active?chapters[i].verb:heroName;
+  const line=active?subject(chapters[i].stages[run.solved.length])+' · '+chapters[i].stages[run.solved.length].title:
+   n===9?'Your bay is alive again. Look for the turtle in the water.':'Bring a pool back to life, send a signal at sea and solve a museum mystery.';
+  const label=active?'Continue':n===9?'See the restored bay':n?'Explore the bay':'Start adventure';
+  const action=active?chapterLink(i,label,'btn yellow')+mapLink():mapLink(label,'btn yellow');
+  if(compact)return '<section class="bay-strip">'+landscape(levels())+'<div><b>Turtle Bay · '+n+' of 9 stars</b><p>'+esc(active?line:'Three adventures across nine subjects')+'</p></div><div class="bay-actions">'+action+'</div></section>';
+  return '<section class="bay-hero"><div>'+head(active?'Turtle Bay':'Coastal adventure',n)+'<h1>'+esc(title)+'</h1><p>'+esc(line)+'</p><div class="bay-actions">'+action+'</div></div>'+landscape(levels())+'</section>';
+ }
+ function subjectLink(id){
+  const i=chapters.findIndex(ch=>ch.stages.some(s=>s.subject===id));
+  if(i<0)return '';
+  const ch=chapters[i],r=activeRun(i),k=r.solved.length,s=ch.stages[k];
+  return '<div class="bay-hook">'+chapterLink(i,'Turtle Bay · '+ch.verb,'textbtn')+'<span>'+esc(s?(k?'Continue with ':'Starts with ')+subject(s):'Restored · See the result')+'</span></div>';
+ }
+ function journalCard(){
+  if(!total())return '';
+  return '<section class="panel bay-record"><h2>Turtle Bay · '+total()+' of 9 stars</h2>'+(total()===9?'<button class="textbtn" data-bay-film="3">'+crest()+'View my finale</button>':'')+chapters.map((ch,i)=>{
+   const n=levels()[i];
+   return n?'<div>'+chapterLink(i,ch.name+' · '+n+' of 3','textbtn')+
+    '<div class="bay-actions">'+ch.stages.slice(0,n).map(badge).join('')+'</div></div>':'';
+  }).join('')+mapLink('Visit my bay')+'</section>';
+ }
+ function map(){
+  const n=total();
+  const cards=chapters.map((ch,i)=>{
+   const run=activeRun(i),k=run.solved.length;
+   return '<article class="bay-card">'+
+    '<div class="bay-count">'+trail(k)+'<b>'+(k===3?'Restored':(k+' of 3'+(k||run.draft.length?' · In progress':'')))+'</b></div>'+
+    '<h2>'+ch.name+'</h2><p>'+esc(k===3?ch.end:ch.question)+'</p><ol>'+
+     ch.stages.map((s,j)=>'<li'+(j===k?' aria-current="step"':'')+'><span>'+(j<k?'★':j+1)+'</span>'+esc(subject(s))+'</li>').join('')+
+     '</ol>'+chapterLink(i,k===3?'See the result':k||run.draft.length?'Continue · '+subject(ch.stages[k]):ch.verb,k===3?'btn soft':'btn primary')+
+     (run!==state.bay.runs[i]?'<button class="textbtn" data-bay-film="'+i+'">View original result</button>':'')+'</article>';
+  }).join('');
+  transition('bay','<div class="bay-map"><div class="actionbar"><button class="back" data-go="today">'+icon('back')+'All subjects</button>'+head('My bay',n)+'</div>'+
+   '<div class="bay-intro"><div><h1>Turtle Bay</h1><p>'+(n===9?'All three landmarks restored. You earned the Turtle Bay crest.':'Choose any investigation. Every solved step changes this fictional bay in Oman.')+'</p></div>'+
+   (n===9?'<button class="btn primary" data-bay-film="3">See the finale '+icon('next')+'</button>':'')+'</div>'+
+   '<div class="bay-wide">'+landscape(levels())+'</div><div class="bay-cards">'+cards+'</div>'+flagShelf()+localNote()+'</div>',heroName);
+ }
+ const actionNote=(s,v)=>s.controls.map((c,j)=>c.label+' · '+c.choices[v[j]]).join(' / ');
+ function stage(i){
+  const ch=chapters[i],r=activeRun(i),k=r.solved.length;
+  if(k===3)return film(i);
+  state.bay.last=i;
+  const s=ch.stages[k],prev=ch.stages[k-1];
+  if(!r.draft.length)r.draft=s.controls.map(()=>0);
+  const v=r.draft;
+  save();
+  const controls=s.controls.map((c,j)=>'<fieldset><legend>'+esc(c.label)+'</legend><div class="bay-actions">'+
+   c.choices.map((choice,b)=>'<button type="button" class="bay-pick" data-bay-pick="'+j+'-'+b+'"'+(/[\u0600-\u06FF]/.test(choice)?' lang="ar" dir="rtl"':'')+' aria-pressed="'+(v[j]===b)+'">'+esc(choice)+'</button>').join('')+'</div></fieldset>').join('');
+  transition('bay','<div class="bay-lab">'+back()+
+   '<div class="bay-stagehead"><div class="eyebrow">'+esc(ch.name)+' · '+esc(subject(s))+' · Step '+(k+1)+' of 3'+(r!==state.bay.runs[i]?' · Replay':'')+'</div>'+trail(k)+'</div>'+
+   '<h1>'+esc(s.title)+'</h1><p class="bay-question">'+esc(s.question)+'</p>'+
+   '<div class="bay-work"><div class="bay-evidence"><div id="bay-model" aria-live="polite" aria-atomic="true"></div>'+
+   (prev?'<p class="bay-note"><b>From '+esc(subject(prev))+'</b> · '+esc(prev.finding)+'<br>'+esc(actionNote(prev,r.solved[k-1]))+'</p>':'')+'</div>'+
+   '<div class="bay-board"><div id="bay-options">'+controls+'<div class="bay-actions"><button class="btn primary" id="bay-test">Check my solution '+icon('tick')+'</button>'+
+   '<button class="textbtn" id="bay-clue" aria-expanded="'+r.hint+'" aria-controls="bay-hint">'+icon('idea')+'Clue</button></div>'+
+   '<p class="bay-note" id="bay-hint"'+(r.hint?'':' hidden')+'>'+esc(s.clue)+'</p></div>'+
+   '<div id="bay-result" role="status" tabindex="-1"></div></div></div>'+localNote()+'</div>',s.title);
+  const feedback=byId('bay-result');
+  function refresh(){
+   const model=byId('bay-model');
+   const oldPanel=model.querySelector('.bay-panel')?.getAttribute('transform');
+   model.innerHTML=s.render(v,r.solved);
+   const panel=model.querySelector('.bay-panel');
+   if(oldPanel&&panel&&motionEnabled()&&!state.options.focus){
+    const angle=Number(oldPanel.match(/rotate\((-?\d+)/)[1]);
+    panel.animate([{transform:'translate(156px,98px) rotate('+angle+'deg)'},{transform:'translate(156px,98px) rotate('+(-45*v[0])+'deg)'}],{duration:380,easing:'ease-out'});
+   }
+  }
+  refresh();
+  main.querySelectorAll('[data-bay-pick]').forEach(b=>b.onclick=()=>{
+   const [j,index]=b.dataset.bayPick.split('-').map(Number);
+   v[j]=index;
+   b.parentElement.querySelectorAll('button').forEach((a,n)=>a.setAttribute('aria-pressed',String(n===index)));
+   feedback.innerHTML='';refresh();save();
+  });
+  byId('bay-clue').onclick=e=>{
+   r.hint=!r.hint;byId('bay-hint').hidden=!r.hint;
+   e.currentTarget.setAttribute('aria-expanded',String(r.hint));save();
+   if(r.hint)byId('bay-hint').scrollIntoView({block:'nearest'});
+  };
+  byId('bay-test').onclick=()=>{
+   const answer=s.check(v,r.solved);
+   if(!answer.ok){
+    feedback.innerHTML='<p class="bay-note">'+esc(answer.message)+'</p>';
+    feedback.scrollIntoView({block:'nearest'});
+    return;
+   }
+   const replay=r!==state.bay.runs[i];
+   r.solved.push(v.slice());r.draft=[];r.hint=false;
+   if(replay&&k===2)state.bay.runs[i]=r;
+   save();
+   byId('bay-options').hidden=true;
+   const next=ch.stages[k+1];
+   feedback.innerHTML='<div class="bay-success">'+badge(s)+'<p>'+esc(answer.message)+'</p>'+
+    (answer.message!==s.finding?'<p>'+esc(s.finding)+'</p>':'')+
+    '<div class="bay-preview">'+landscape(levels())+'</div><button class="btn primary" id="bay-next">'+(next?'Next · '+esc(subject(next)):'See '+esc(ch.name.toLowerCase())+' come to life')+icon('next')+'</button></div>';
+   main.querySelector('.bay-stagehead .bay-trail').outerHTML=trail(k+1);
+   byId('bay-next').onclick=()=>stage(i);
+   feedback.focus({preventScroll:true});
+   feedback.scrollIntoView({block:'nearest'});
+  };
+ }
+ const crest=()=>'<svg class="bay-crest" viewBox="0 0 88 92" role="img" aria-label="Turtle Bay crest"><path fill="#136b66" stroke="#ebb35b" stroke-width="4" d="M44 3 83 16V49Q80 74 44 89Q8 74 5 49V16Z"/><path fill="#86e1bd" d="M34 37Q8 20 15 53L35 45M54 37Q80 20 73 53L53 45M32 54 25 68 41 62M56 54 63 68 47 62"/><circle cx="44" cy="26" r="7" fill="#86e1bd"/><path fill="#133e48" stroke="#ffdc88" stroke-width="3" d="M44 30Q23 31 31 55L44 66 57 55Q65 31 44 30Z"/><path stroke="#ffdc88" fill="none" d="m44 37 9 7-3 10H38L35 44ZM44 37V30M35 44 30 42M53 44 58 42M38 54 35 59M50 54 53 59"/></svg>';
+ function film(i){
+  const finale=i===3,ch=chapters[i],next=nextIndex();
+  if(finale?total()!==9:!ch||levels()[i]!==3)return map();
+  const nextButton=finale?mapLink('Explore the bay','btn primary'):total()===9?'<button class="btn primary" data-bay-film="3">See the finale '+icon('next')+'</button>':next>=0?chapterLink(next,'Next · '+chapters[next].verb):'';
+  const result=finale?'Turtle Bay restored':ch.name+' restored';
+  const story=finale?'The pool is green, the beacon shines and the museum is open. Can you spot a turtle in the water?':ch.end;
+  const recap=finale?chapters.map((a,j)=>'<button class="btn soft" data-bay-film="'+j+'">'+a.name+'</button>').join(''):
+   '<button class="btn soft" id="bay-revisit">'+(state.bay.runs[i].replay?'Resume replay':'Try this investigation again')+'</button>';
+  const record=finale?'':'<section class="bay-evidence-log"><h2>Your discoveries</h2>'+ch.stages.map((s,j)=>'<article>'+badge(s)+'<div><b>'+esc(subject(s))+'</b> · '+esc(actionNote(s,state.bay.runs[i].solved[j]))+'<p>'+esc(s.finding)+'</p></div></article>').join('')+'</section>';
+  transition('bay','<div class="bay-film">'+back()+'<div class="bay-intro"><div><h1>'+result+'</h1><p>'+story+'</p></div>'+(finale?crest():trail(3))+'</div>'+
+    '<div id="bay-screen">'+landscape(levels(),i)+'</div><div class="bay-actions bay-deck"><button id="bay-play" class="btn yellow">Play scene · 6 seconds</button><button class="btn soft" id="bay-compare">Show before</button>'+nextButton+'</div>'+
+    '<p class="fineprint" id="bay-static" hidden>Still pictures are on. Use “Show before” to compare the two scenes.</p><div class="bay-actions">'+recap+'</div>'+record+localNote()+'</div>',result);
+  if(!finale)byId('bay-revisit').onclick=()=>{
+   state.bay.runs[i].replay??=readRun(ch,null);stage(i);
+  };
+  const play=byId('bay-play'),compare=byId('bay-compare'),screen=byId('bay-screen');
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  let timer,before=false;
+  function stop(){
+   clearTimeout(timer);screen.firstElementChild.classList.remove('coast-playing');
+   play.textContent='Replay scene · 6 seconds';
+  }
+  function update(){
+   const still=media.matches||state.options.focus||state.options.stills;
+   if(still)stop();
+   play.hidden=!!still;byId('bay-static').hidden=!still;
+  }
+  function frame(old){
+   before=old;
+   const a=levels().map((n,j)=>old&&(finale||i===j)?0:n);
+   screen.innerHTML=landscape(a,i);
+   compare.textContent=old?'Show after':'Show before';
+  }
+  compare.onclick=()=>{stop();frame(!before);};
+  play.onclick=()=>{
+   if(screen.firstElementChild.classList.contains('coast-playing'))return stop();
+   frame(false);
+   screen.firstElementChild.classList.add('coast-playing');
+   play.textContent='Stop scene';timer=setTimeout(stop,6100);
+  };
+  const obs=new MutationObserver(update);
+  obs.observe(document.documentElement,{attributes:true,attributeFilter:['data-stills','data-focus']});
+  media.addEventListener('change',update);update();
+  cleanup=()=>{stop();obs.disconnect();media.removeEventListener('change',update);};
+ }
+ function handle(d){
+  if(d.bay==='map')map();
+  if(d.bayChapter!==undefined)stage(Number(d.bayChapter));
+  if(d.bayFilm!==undefined)film(Number(d.bayFilm));
+ }
+ return {clean,homeCard,subjectLink,journalCard,handle,total};
+})();
 
 ;(()=>{
 // Allow sync only on the hosted game. An offline HTML copy keeps data locally.
@@ -12789,7 +13781,7 @@ function renderStatus(){
 }
 function brief(data){
   const n=Object.values(data.checks||{}).reduce((s,r)=>s+r.length,0);
-  return Object.keys(data.completed||{}).length+' activities, '+n+' checks, '+Object.keys(data.study||{}).length+' topics opened';
+  return Object.keys(data.completed||{}).length+' activities, '+n+' checks, '+Object.keys(data.study||{}).length+' topics opened, '+(data.bay?.runs||[]).reduce((n,r)=>n+r.solved.length,0)+' bay stars';
 }
 function writeProgress(k,text){
   try{localStorage.setItem(savedKey+'.'+k,text);}
@@ -13024,6 +14016,7 @@ const options = {
   large:['Larger text','Make instructions and labels bigger.'],
   contrast:['High contrast','Darken the text and outlines.'],
   sound:['Sound','Let me play the notes in the rhythm studio.'],
+  stills:['Still scenes','Keep Turtle Bay pictures still and hide the play button.'],
   motion:['Gentle transitions','Fade between pages when my device allows it.']
 };
 let storageOK = true;
@@ -13051,7 +14044,7 @@ function keepData(){
 }
 
 function restore() {
-  const empty = {options:{}, current:'race', work:{}, notes:{}, completed:{}, checks:{}, tests:{}, featured:null, study:{}, cardRecent:'',fair:cleanFair(null),practice:practiceState(null),previous:{},engineering:modules.engine.freshState(),journey:cleanJourney()};
+  const empty = {bay:expedition.clean(), options:{}, current:'race', work:{}, notes:{}, completed:{}, checks:{}, tests:{}, featured:null, study:{}, cardRecent:'',fair:cleanFair(null),practice:practiceState(null),previous:{},engineering:modules.engine.freshState(),journey:cleanJourney()};
   try {
     const raw = loadData();
     if (!raw || typeof raw !== 'object') return empty;
@@ -13060,6 +14053,7 @@ function restore() {
     }
     empty.study=studyRecords(raw.study);
     empty.journey=cleanJourney(raw.journey);
+    empty.bay=expedition.clean(raw.bay);
     if(raw.engCopied===true)empty.engCopied=true;
     if(raw.engineering)empty.engineering=cleanEngineering(raw.engineering);
     empty.practice=practiceState(raw.practice);empty.fair=cleanFair(raw.fair);
@@ -13106,7 +14100,7 @@ function appearance(){
 function transition(view,html,title,focus=true) {
   release();
   mode=view;
-  const tab = view==='quiz' ? 'revise' : view==='entry' ? 'journal' : (view==='lesson'||view==='subject'||view==='topic'||view==='browse') ? 'today' : view;
+  const tab = view==='quiz' ? 'revise' : view==='entry' ? 'journal' : (view==='bay'||view==='lesson'||view==='subject'||view==='topic'||view==='browse') ? 'today' : view;
   document.querySelectorAll('.nav-tab').forEach(button=>{
     if(button.dataset.go===tab)button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
@@ -13345,10 +14339,10 @@ function journal() {
    '<p class="fineprint">'+(id==='english'?'Self-reviewed writing · ':'')+esc(reviewStatus(id))+'</p></div>'+
    '<button class="textbtn" data-entry="'+id+'" aria-label="Open '+esc(lessons[id].souvenir)+'">Open '+icon('next')+'</button></div>').join('');
   const running=ids.filter(i=>progress(i) && !(progress(i).passed && progress(i).step===2)).map(id=>topicRow(id,'study','Resume',label(id))).join('');
-  transition('journal','<div class="narrow"><h1>My journal</h1>'+pickedSummary('journal')+rewardBook()+stampBook()+journeyRecord()+fairPanel()+achievements()+
+  transition('journal','<div class="narrow"><h1>My journal</h1>'+pickedSummary('journal')+expedition.journalCard()+rewardBook()+stampBook()+journeyRecord()+fairPanel()+achievements()+
     (cards?'<p class="lead">Revisit your work or add a new idea.</p><div class="list">'+cards+'</div>':'')+
     (running?'<div class="gridhead"><h2>In progress</h2></div>'+running:'')+
-    (cards||running||journeyRecord()||ids.some(made)||Object.keys(state.fair.drafts).length||Object.keys(state.study).length?'':'<section class="panel empty"><h2>What will you make first?</h2><p>Finish a challenge to keep your model, story or music here.</p><div class="button-line"><button class="btn primary" data-study="science">Make an eclipse</button><button class="btn" data-go="today">Browse activities</button></div></section>')+
+    (cards||running||expedition.total()||journeyRecord()||ids.some(made)||Object.keys(state.fair.drafts).length||Object.keys(state.study).length?'':'<section class="panel empty"><h2>What will you make first?</h2><p>Finish a challenge to keep your model, story or music here.</p><div class="button-line"><button class="btn primary" data-study="science">Make an eclipse</button><button class="btn" data-go="today">Browse activities</button></div></section>')+
     localNote()+'</div>','My journal');
 }
 function historyOf(id) { return state.checks[id] || []; }
@@ -13407,6 +14401,7 @@ document.addEventListener('click',event=>{
     const w=progress(current());
     if(w?.step===2 && w.passed){delete state.work[current()];save();}
   }
+  expedition.handle(d);
   if(d.path)learningPath(d.path);
   if(d.sequence)sequenceGame(d.sequence);
   if(d.album)engGallery(d.album,Number(d.stage||0));

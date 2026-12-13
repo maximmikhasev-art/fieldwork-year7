@@ -49,6 +49,7 @@ function readProgress(raw){
     }
   }
   p.journey=cleanJourney(p.journey);
+  p.bay=expedition.clean(p.bay);
   p.engineering=p.engineering?cleanEngineering(p.engineering):modules.engine.freshState();
   p.engCopied=p.engCopied===true;
   p.study=studyRecords(p.study);p.practice=practiceState(p.practice);p.fair=cleanFair(p.fair);

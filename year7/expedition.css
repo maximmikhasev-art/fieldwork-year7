@@ -1,0 +1,101 @@
+/* Turtle Bay shares the hub's focus, type, spacing and high contrast tokens. */
+.bay-hero,.bay-strip{display:grid;align-items:center;overflow:hidden;background:#103844;color:#fff;border-radius:18px}
+.bay-hero{grid-template-columns:minmax(0,38%) minmax(0,62%)}
+.bay-hero>div:first-child{padding:clamp(18px,2.4vw,34px)}
+.bay-hero .eyebrow,.bay-hero .textbtn,.bay-strip .textbtn{color:#ffdf97}
+.bay-hero h1{margin:9px 0;font-size:clamp(2.2rem,3.6vw,3rem)}
+.bay-hero p{max-width:36ch}
+.bay-hero .coast-art{align-self:stretch;aspect-ratio:auto;display:grid;align-content:center;background:#0e2c39}
+.bay-hero .coast-art>svg{height:100%;width:100%;min-width:0}
+.bay-actions,.bay-intro,.bay-hook,.bay-count,.bay-stagehead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bay-actions{margin-top:14px}
+.bay-strip{grid-template-columns:195px 1fr auto;gap:15px;margin-top:12px;padding-right:16px}
+.bay-strip .bay-actions{margin:0}
+.bay-strip p{font-size:.94rem}
+.bay-strip .btn.yellow{min-width:unset;padding:10px 15px;font-size:1rem}
+.bay-hook{margin:-4px 0 12px;color:var(--muted);font-size:.92rem;gap:4px 14px}
+.bay-intro,.bay-count,.bay-stagehead{justify-content:space-between}
+.bay-intro p,.bay-question{margin-top:7px;font-size:1.08rem;max-width:74ch}
+.bay-wide,.bay-preview,#bay-screen{border-radius:16px;overflow:hidden;margin:16px auto}
+.bay-wide{max-width:875px}
+.bay-map,.bay-film{max-width:1000px;margin:auto}
+.bay-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bay-card,.bay-board,.bay-evidence,.bay-evidence-log{background:var(--paper);border-radius:16px;border:1px solid var(--line);padding:clamp(16px,2vw,26px)}
+.bay-card{display:flex;flex-direction:column;align-items:flex-start}
+.bay-card h2{margin:12px 0 5px}
+.bay-card p,.bay-hook span,.bay-evidence-log p{color:var(--muted)}
+.bay-card ol{padding:0;list-style:none;margin:12px 0 16px}
+.bay-card li{display:flex;align-items:center;gap:8px;min-height:30px}
+.bay-card li span{border-radius:50%;width:1.6rem;height:1.6rem;display:grid;place-items:center;background:var(--mist);font-size:.88rem}
+.bay-card li[aria-current]{color:var(--accent);font-weight:700}
+.bay-card li[aria-current] span{background:var(--accent);color:white}
+.bay-card .btn{margin-top:auto;width:100%;padding-inline:9px}
+.bay-count{width:100%;font-size:.88rem;color:var(--accent)}
+.bay-trail{display:flex;gap:4px}
+.bay-trail i{width:22px;height:7px;border-radius:8px;background:var(--line)}
+.bay-trail .won{background:var(--accent)}
+.bay-lab{max-width:1020px;margin:auto}
+.bay-lab h1{font-size:clamp(1.85rem,3.4vw,2.55rem);margin:8px 0}
+.bay-work{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:16px;margin-top:20px}
+.bay-stagehead{margin-top:16px}
+.bay-work>*{min-width:0}
+.bay-board fieldset{margin:0 0 17px;padding:0;border:0;min-width:0}
+.bay-board legend{font-weight:700;padding:0;overflow-wrap:anywhere}
+.bay-board .bay-actions{margin-top:7px;gap:8px}
+.bay-pick{min-height:46px;padding:9px 14px;border:1px solid #849c99;border-radius:10px;background:var(--paper);line-height:1.4}
+.bay-pick[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.bay-pick[lang=ar]{font-size:1.3em;line-height:1.5}
+.bay-pick:hover{box-shadow:inset 0 0 0 2px currentColor}
+#bay-model p{margin-top:12px}
+#bay-model svg{margin:auto}
+.bay-note{margin-top:12px;background:var(--mist);padding:10px 14px;border-radius:10px;line-height:1.5}
+#bay-result .bay-note,#bay-hint{background:#fff3d6;color:#45350d;border-left:4px solid #bb681b}
+#bay-result,#bay-hint{scroll-margin-block:14px}
+.bay-prize{display:inline-flex;align-items:center;gap:7px;color:#57390b;background:#ffefc7;border:1px solid #efc96d;padding:5px 11px;border-radius:11px;font-weight:bold;overflow-wrap:anywhere}
+.bay-prize span{color:#895007;font-size:1.2em}
+.bay-success p{margin-top:10px}
+.bay-preview{max-width:420px}
+.bay-film .bay-intro>div{flex:1;min-width:min(100%,230px)}
+.bay-crest{width:80px}
+.bay-deck{margin:14px 0}
+.bay-evidence-log,.bay-record{margin-block:22px}
+.bay-evidence-log article{display:grid;grid-template-columns:minmax(0,30%) 1fr;align-items:start;gap:15px;border-top:1px solid var(--line);margin-top:15px;padding-top:16px}
+.bay-record>div{border-bottom:1px solid var(--line);padding:6px 0 12px}
+.bay-record .bay-actions{margin:0}
+[data-focus] .bay-hero,[data-focus] .bay-strip{display:block;max-width:850px;margin-inline:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+[data-focus] .bay-strip{padding:15px}
+[data-focus] .bay-hero .eyebrow,[data-focus] .bay-hero .textbtn,[data-focus] .bay-strip .textbtn{color:var(--accent)}
+[data-focus] .bay-hero .coast-art,[data-focus] .bay-strip .coast-art{display:none}
+[data-contrast] :is(.bay-board,.bay-card,.bay-evidence,.bay-prize,.bay-pick){border-width:2px;border-color:var(--ink)}
+@media(max-width:950px){
+ .bay-hero{grid-template-columns:minmax(0,43%) minmax(0,57%)}
+ .bay-strip{grid-template-columns:1fr auto;padding:13px 18px}
+ .bay-strip .coast-art{display:none}
+ .bay-card{padding:14px}
+ .bay-cards{gap:10px}
+}
+@media(max-width:760px){
+ .bay-hero,.bay-cards,.bay-work,.bay-strip,.bay-evidence-log article{grid-template-columns:minmax(0,1fr)}
+ .bay-hero .coast-art{grid-row:1;aspect-ratio:2.56}
+ .bay-hero h1{margin:5px 0}
+ .bay-hero p{max-width:100%}
+ .bay-hero .bay-actions{margin-top:10px}
+ .bay-card ol{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:.92rem}
+ .bay-card li{gap:4px}
+ .bay-evidence,.bay-board{padding:13px}
+ .bay-work{gap:10px;margin-top:13px}
+ .bay-pick{padding:8px 11px}
+ .bay-card .btn{width:auto}
+ .bay-evidence-log article{justify-items:start}
+ .bay-card h2{margin-top:8px}
+ .bay-strip{gap:8px}
+}
+.bay-flags{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.bay-flags p{margin-top:7px;color:var(--muted)}
+.bay-flags .btn{padding-inline:12px}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-motion]:not([data-focus]) .bay-current{animation:bay-stream 1.6s linear}
+ :root[data-motion]:not([data-focus]) .bay-fish{animation:bay-swim 1.2s ease-out}
+}
+@keyframes bay-stream{from{stroke-dashoffset:108}to{stroke-dashoffset:0}}
+@keyframes bay-swim{from{transform:translate(0,115px)}to{transform:translate(49px,111px)}}

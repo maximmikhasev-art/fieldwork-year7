@@ -8,6 +8,7 @@ const options = {
   large:['Larger text','Make instructions and labels bigger.'],
   contrast:['High contrast','Darken the text and outlines.'],
   sound:['Sound','Let me play the notes in the rhythm studio.'],
+  stills:['Still scenes','Keep Turtle Bay pictures still and hide the play button.'],
   motion:['Gentle transitions','Fade between pages when my device allows it.']
 };
 let storageOK = true;
@@ -35,7 +36,7 @@ function keepData(){
 }
 
 function restore() {
-  const empty = {options:{}, current:'race', work:{}, notes:{}, completed:{}, checks:{}, tests:{}, featured:null, study:{}, cardRecent:'',fair:cleanFair(null),practice:practiceState(null),previous:{},engineering:modules.engine.freshState(),journey:cleanJourney()};
+  const empty = {bay:expedition.clean(), options:{}, current:'race', work:{}, notes:{}, completed:{}, checks:{}, tests:{}, featured:null, study:{}, cardRecent:'',fair:cleanFair(null),practice:practiceState(null),previous:{},engineering:modules.engine.freshState(),journey:cleanJourney()};
   try {
     const raw = loadData();
     if (!raw || typeof raw !== 'object') return empty;
@@ -44,6 +45,7 @@ function restore() {
     }
     empty.study=studyRecords(raw.study);
     empty.journey=cleanJourney(raw.journey);
+    empty.bay=expedition.clean(raw.bay);
     if(raw.engCopied===true)empty.engCopied=true;
     if(raw.engineering)empty.engineering=cleanEngineering(raw.engineering);
     empty.practice=practiceState(raw.practice);empty.fair=cleanFair(raw.fair);
@@ -90,7 +92,7 @@ function appearance(){
 function transition(view,html,title,focus=true) {
   release();
   mode=view;
-  const tab = view==='quiz' ? 'revise' : view==='entry' ? 'journal' : (view==='lesson'||view==='subject'||view==='topic'||view==='browse') ? 'today' : view;
+  const tab = view==='quiz' ? 'revise' : view==='entry' ? 'journal' : (view==='bay'||view==='lesson'||view==='subject'||view==='topic'||view==='browse') ? 'today' : view;
   document.querySelectorAll('.nav-tab').forEach(button=>{
     if(button.dataset.go===tab)button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
@@ -329,10 +331,10 @@ function journal() {
    '<p class="fineprint">'+(id==='english'?'Self-reviewed writing · ':'')+esc(reviewStatus(id))+'</p></div>'+
    '<button class="textbtn" data-entry="'+id+'" aria-label="Open '+esc(lessons[id].souvenir)+'">Open '+icon('next')+'</button></div>').join('');
   const running=ids.filter(i=>progress(i) && !(progress(i).passed && progress(i).step===2)).map(id=>topicRow(id,'study','Resume',label(id))).join('');
-  transition('journal','<div class="narrow"><h1>My journal</h1>'+pickedSummary('journal')+rewardBook()+stampBook()+journeyRecord()+fairPanel()+achievements()+
+  transition('journal','<div class="narrow"><h1>My journal</h1>'+pickedSummary('journal')+expedition.journalCard()+rewardBook()+stampBook()+journeyRecord()+fairPanel()+achievements()+
     (cards?'<p class="lead">Revisit your work or add a new idea.</p><div class="list">'+cards+'</div>':'')+
     (running?'<div class="gridhead"><h2>In progress</h2></div>'+running:'')+
-    (cards||running||journeyRecord()||ids.some(made)||Object.keys(state.fair.drafts).length||Object.keys(state.study).length?'':'<section class="panel empty"><h2>What will you make first?</h2><p>Finish a challenge to keep your model, story or music here.</p><div class="button-line"><button class="btn primary" data-study="science">Make an eclipse</button><button class="btn" data-go="today">Browse activities</button></div></section>')+
+    (cards||running||expedition.total()||journeyRecord()||ids.some(made)||Object.keys(state.fair.drafts).length||Object.keys(state.study).length?'':'<section class="panel empty"><h2>What will you make first?</h2><p>Finish a challenge to keep your model, story or music here.</p><div class="button-line"><button class="btn primary" data-study="science">Make an eclipse</button><button class="btn" data-go="today">Browse activities</button></div></section>')+
     localNote()+'</div>','My journal');
 }
 function historyOf(id) { return state.checks[id] || []; }
@@ -391,6 +393,7 @@ document.addEventListener('click',event=>{
     const w=progress(current());
     if(w?.step===2 && w.passed){delete state.work[current()];save();}
   }
+  expedition.handle(d);
   if(d.path)learningPath(d.path);
   if(d.sequence)sequenceGame(d.sequence);
   if(d.album)engGallery(d.album,Number(d.stage||0));
