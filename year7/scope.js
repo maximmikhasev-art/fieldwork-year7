@@ -113,29 +113,8 @@ function beginPracticeCard(queue,index,back){
 }
 
 function relatedProject(t){
- if(pathForCard.has(t.id))return pathForCard.get(t.id);
- const {subject:s,strand:a,title:b}=t;
- switch(s){
-  case 'mathematics':
-   if(/Fractions|Ratio/.test(a))return 'rhythm';
-   if(/coordinate|graph|quadrant|midpoint/i.test(b))return 'eng5';
-   if(/algebra|equation|expression|formula|substitut/i.test(a+' '+b))return 'eng4';
-   if(/multiple|factor|cube|square number|prime|root|divisib/i.test(b))return 'eng2';
-   if(/ordering|place value|standard form|rounding|powers of|decimal place/i.test(b))return 'eng1';
-   if(/area|perimeter|triangle|parallelogram/i.test(b))return 'eng6';
-   if(/speed|decimal|time/i.test(b))return 'race';
-   if(/number|arithmetic|operation|integer/i.test(a+' '+b))return 'eng3';
-   return 'maths';
-  case 'physics':return /space|shadow|light|spectrum|lenses/i.test(a+' '+b)?'science':'physics2';
-  case 'chemistry':return /Particles|Earth/.test(a)?'chemistry':'chemistry2';
-  case 'biology':return /Ecology|Working scientifically|Life and/.test(a)?'biology2':'biology';
-  case 'english':return /Reading|Fiction/.test(a)?'english2':'english';
-  case 'geography':return /Weather|water cycle|rainfall|population|sustainability/i.test(a+' '+b)?'geography2':'geography';
-  case 'history':return /Medieval Britain|centur|cause|timeline|Church/i.test(a+' '+b)?'history2':'history';
-  case 'ict':return /Data and/.test(a)?'ict2':/digital|citizen|Network/i.test(a)?'safety':'computing';
-  case 'arabic':return /^Foundation/.test(a)?'arabic':'arabic2';
-  default:return /Music/.test(a)?'rhythm':/Drama|languages/i.test(a)?'english':/art/i.test(a)?'safety':/physical|design and/i.test(a)?'physics2':'english2';
- }
+ // Only a project's own reviewed card in links.js can recommend it.
+ return t&&!t.guided?pathForCard.get(t.id)||'':'';
 }
 
 function cardButton(group,text,cls='btn soft',filter='any'){
@@ -202,8 +181,10 @@ function topicBrowse(subject='all',filter='any',back=null){
    const data=topicState(t), f=kind.value;
    if(strand.value&&t.strand!==strand.value||frame.value&&!t.framework.includes(frame.value))return false;
    if(f==='picked'?!data.pin:f==='past'?!pastTopic(t,today):f==='retry'?data.status!=='retry':f==='rated'?!data.status:f!=='any'&&t.level!==f)return false;
-   const haystack=normal([t.name,t.strand,t.title,t.idea,t.task].join(' '));
-   return words.every(word=>haystack.includes(word));
+   const haystack=normal([t.name,t.strand,t.title,t.idea,t.task,topicLinks.terms(t)].join(' '));
+   // Match Excel names exactly. For example MIN should not find "minutes".
+   return words.every(word=>word==='if'?topicLinks.terms(t).split(' ').includes(word):
+     /^(min|max|sum|average|product|vlookup)$/.test(word)?haystack.split(/[^a-z]+/).includes(word):haystack.includes(word));
   });
   const past=kind.value==='past',isPlan=past||kind.value==='picked', run=byId('sc-run');
   byId('sc-count').textContent=rows.length+' '+(rows.length===1?'topic':'topics')+' · '+viewName();
@@ -352,9 +333,10 @@ function topicCard(id,context){
    byId('sc-retry').setAttribute('aria-pressed',String(status==='retry'));
    byId('sc-got').setAttribute('aria-pressed',String(status==='secure'));
    const msg=status==='retry'?'Saved to Practise again in My journal.':data.status==='retry'?'You revisited this idea and now feel more confident.':'Self-check saved in My journal.';
+   const project=batch?'':relatedProject(t);
    byId('sc-end').innerHTML=topicReward(t)+'<p>'+msg+'</p><button id="sc-next" class="btn primary">'+
     (atEnd?(batch?'Finish session':'Back to topics'):'Next question')+icon('next')+'</button>'+
-    (!batch&&!t.guided?'<div class="sc-match">'+projectLink(relatedProject(t))+'</div>':'');
+    (project?'<div class="sc-match">'+projectLink(project)+'</div>':'');
    byId('sc-next').onclick=()=>{
      if(batch){
        if(atEnd)roundEnd(ctx);
@@ -381,12 +363,12 @@ function roundEnd(ctx){
  p.active=null;p.last=ctx.queue.slice();p.turn=(p.turn+1)%10000000;
  state.cardRecent='';
  logRound(ctx.queue.slice());save();
- const suggestion=relatedProject(toRepeat[0]||set[0]);
+ const suggestion=(toRepeat.length?toRepeat:set).map(relatedProject).find(Boolean);
  const msg=toRepeat.length?'You chose '+toRepeat.length+' to revisit. Next time, try the first step with help.':'Your self-checks are saved. Try these ideas another day.';
  transition('topic','<div class="reading"><section class="panel"><div class="eyebrow">'+icon('tick')+'Session saved</div><h1 class="shorttitle">You tried '+set.length+(set.length===1?' topic':' topics')+'</h1><p class="lead">'+msg+'</p>'+
    roundPrize(ctx.queue.slice())+
    '<div class="list">'+set.map(t=>'<button class="btn soft sc-review" data-reopen="'+t.id+'">'+esc(t.title)+' · '+(topicState(t).status==='retry'?'Practise again':'I got it')+'</button>').join('')+'</div>'+
-   '<div class="sc-play"><b>Try a project</b>'+projectLink(suggestion)+'</div>'+
+   (suggestion?'<div class="sc-play"><b>Try a project</b>'+projectLink(suggestion)+'</div>':'')+
    '<div class="button-line"><button class="btn primary" id="sc-return">Back to topics</button><button class="btn" data-go="today">Done for now</button></div></section>'+localNote()+'</div>','Session saved');
  byId('sc-return').onclick=()=>topicBrowse(ctx.back.subject,ctx.back.filter,ctx.back);
 }

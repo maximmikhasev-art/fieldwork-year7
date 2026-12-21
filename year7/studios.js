@@ -2,11 +2,12 @@
 // Persist indices and compact drawings only. Never store generated markup or keys.
 const studios=(()=>{
  const subjects=[...catalogue,{id:'art',name:'Art & Design'},{id:'drama',name:'Drama'}];
- const skills={mathematics:'Algebra & substitution',physics:'Forces, speed & graphs',chemistry:'Elements & compounds',biology:'Life & classification',english:'Reading & redrafting',geography:'Changing cities',history:'China & the Silk Roads',ict:'Spreadsheets & digital skills',arabic:'Language in daily life',art:'Cubism & composition',drama:'Silent cinema'};
+ const skills={mathematics:'Algebra & substitution',physics:'Forces, speed & graphs',chemistry:'Elements & compounds',biology:'Life & classification',english:'Reading & redrafting',geography:'Changing cities',history:'China & the Silk Roads',ict:'Computing · Excel & Sheets',arabic:'Language in daily life',art:'Cubism & composition',drama:'Silent cinema'};
  const byIdMap=new Map(studioPacks.map(s=>[s.id,s]));
  const find=id=>byIdMap.get(id);
- const packs=g=>studioPacks.filter(s=>s.subject===g);
- const name=g=>subjects.find(x=>x.id===g)?.name||'All subjects';
+ const packs=g=>[...term.pool(g),...studioPacks.filter(s=>s.subject===g&&!term.includes(s))];
+ const name=g=>g==='term-ict'?'Spreadsheet check':g.startsWith('term-')?'Term 1 · '+name(g.slice(5)):g==='ict'?'Computing':subjects.find(x=>x.id===g)?.name||'All subjects';
+ let returnTo=null;
  const phases=['Experiment','Worked example','Practise','Create'];
  const palette=['#193847','#b14134','#08776c','#d38917','#5d51a1','#e98474','#1478ab'];
  const safe=(x,high=1000000)=>Number.isSafeInteger(x)&&x>=0&&x<=high?x:0;
@@ -23,11 +24,14 @@ const studios=(()=>{
   if(!Array.isArray(raw?.items)||raw.items.length!==3||!raw.items.every(q=>find(q?.id)&&(!only||q.id===only)&&safe(q.n)===q.n))return null;
   const items=raw.items.map(q=>({id:q.id,n:q.n}));
   const pos=safe(raw.pos,3);
-  return {items,pos,group:subjects.some(g=>g.id===raw.group)?raw.group:'all',solo:safe(raw.solo,Math.min(3,pos+Number(!!raw.won))),won:pos<3&&raw.won===true,attempts:safe(raw.attempts),answer:clip(raw.answer,50),hint:!!raw.hint,reveal:!!raw.reveal};
+  if(pos<3&&!raw.revision&&items[pos].id.startsWith('ict-')){
+   raw={...raw,answer:'',hint:false,reveal:false,attempts:0,won:false};
+  }
+  return {items,pos,revision:2,group:subjects.some(g=>g.id===raw.group||'term-'+g.id===raw.group)||raw.group==='term-all'?raw.group:'all',solo:safe(raw.solo,Math.min(3,pos+Number(!!raw.won))),won:pos<3&&raw.won===true,attempts:safe(raw.attempts),answer:clip(raw.answer,100),hint:!!raw.hint,reveal:!!raw.reveal};
  }
  function cleanRecord(s,r){
   const val=s.controls.map((c,j)=>safe(r?.val?.[j],c.choices.length-1));
-  return {val,tools:Array.isArray(r?.tools)?r.tools.slice(0,8).map(x=>clip(x,60)):[],phase:safe(r?.phase,3),step:safe(r?.step,s.steps.length-1),changed:!!r?.changed,read:!!r?.read,
+  return {val,opened:r?.opened===true||r?.opened==null&&!!r?.val,sheet:ownSheet.clean(r?.sheet),project:ownSheet.clean(r?.project),tools:Array.isArray(r?.tools)?r.tools.slice(0,8).map(x=>clip(x,60)):[],phase:safe(r?.phase,3),step:safe(r?.step,s.steps.length-1),changed:!!r?.changed,read:!!r?.read,
    n:safe(r?.n),sets:safe(r?.sets),points:safe(r?.points),solo:safe(r?.solo),help:safe(r?.help),seen:safe(r?.seen),
    draft:clip(r?.draft,900),first:clip(r?.first,900),marked:s.criteria.map((_,j)=>!!r?.marked?.[j]),made:!!r?.made,
    lines:ownArt(s)&&Array.isArray(r?.lines)?r.lines.slice(0,90).filter(v=>typeof v==='string'&&/^[0-6](?:[0-9a-f]{4}){1,100}$/.test(v)):[],
@@ -53,10 +57,20 @@ const studios=(()=>{
  const patch=g=>'<span class="st-medal" aria-hidden="true">'+symbol(g)+'</span>';
  const award=s=>get(s.id).sets?'★ '+get(s.id).sets+(get(s.id).sets===1?' round':' rounds'):get(s.id).points?get(s.id).points+' correct':get(s.id).val?'Resume':'';
  const list=(g,heading=true)=>{
-  const rows=packs(g);
-  return '<section class="st-index">'+(heading?'<div class="st-line"><h2 id="st-subtitle" tabindex="-1">Learning studios</h2>'+mixButton(g,'Mix 3 questions')+'</div>':'')+
-   '<div class="st-rows">'+rows.map((s,j)=>'<button data-lab="'+s.id+'" class="st-row"><span class="st-num">'+(done(s.id)?'★':String(j+1).padStart(2,'0'))+'</span><span><b>'+esc(s.title)+'</b><small>'+esc(s.goal)+'</small>'+(award(s)?'<em>'+esc(award(s))+'</em>':'')+'</span>'+icon('next')+'</button>').join('')+'</div></section>';
+  const core=term.pool(g),more=packs(g).filter(s=>!term.includes(s)).sort((a,b)=>Number(b.id==='ict-copy')-Number(a.id==='ict-copy'));
+  const block=(rows,start=1)=>'<div class="st-rows">'+rows.map((s,j)=>'<button data-lab="'+s.id+'" class="st-row"><span class="st-num">'+(done(s.id)?'★':String(j+start).padStart(2,'0'))+'</span><span><b>'+esc(s.title)+'</b><small>'+esc(s.goal)+'</small>'+(award(s)?'<em>'+esc(award(s))+'</em>':'')+'</span>'+icon('next')+'</button>').join('')+'</div>';
+  const content=g==='ict'?block(core.slice(0,4))+'<p class="term-divider">Next in the class plan</p>'+block(core.slice(4),5):block(core);
+  return '<section class="st-index"><div class="st-line"><h2 '+(heading?'id="st-subtitle" tabindex="-1"':'')+'>'+term.title(g)+'</h2>'+mixButton(core.length?'term-'+g:g,g==='ict'?'3 questions on skills 1–4':'Practise 3 questions')+'</div>'+
+   '<p class="term-lead">'+esc(term.lines[g])+'</p>'+(core.length?content:'')+
+   (g==='ict'?'<div class="term-download">'+term.download()+'<span>Six tabs with exercises and worked answers</span></div>':'')+
+   (more.length?(core.length?'<h3 class="term-divider">'+(g==='ict'?'Optional · further digital skills':'Further practice')+'</h3>':'')+block(more):'')+'</section>';
  };
+ function primary(g){
+  const rows=term.pool(g),last=active().last;
+  const next=rows.find(s=>s.id===last&&(!done(s.id)||get(s.id).phase===3&&!get(s.id).made))||rows.find(s=>!done(s.id))||rows[0];
+  if(!next)return button(packs(g).find(s=>s.id===last)?.id||packs(g)[0].id,rows.length?'Start here':'Open language practice');
+  return button(next.id,(get(next.id).opened?'Continue · ':'Start · ')+next.title);
+ }
  const cover=g=>{
   const clip=g==='drama';
   const picture=clip?'<rect width="370" height="230" fill="#192d44"/><path fill="#f4c067" d="M175 0 85 230H300L202 0Z"/><path fill="#8f2b40" d="M0 0H159Q127 94 55 115L113 230H0ZM370 0H211Q243 94 315 115L257 230H370Z"/><g stroke="#ef9875" stroke-width="8" fill="none"><path d="M53 0Q36 85 14 115M96 0Q90 85 36 115M317 0Q334 85 356 115M274 0Q280 85 334 115"/></g><g transform="rotate(-10 185 115)"><rect x="108" y="87" width="154" height="94" rx="9" fill="#132638"/><path d="M110 94H260M110 74L254 34" fill="none" stroke="#14273b" stroke-width="24"/><path d="M110 94H260M110 74L254 34" fill="none" stroke="#ffefd7" stroke-width="18" stroke-dasharray="21 16"/><path d="M164 120V163L204 141Z" fill="#fff5c7"/></g>':
@@ -67,9 +81,9 @@ const studios=(()=>{
  function index(g='all'){
   const single=g!=='all';
   const links=subjects.map(x=>'<button class="btn soft" data-stroll="'+x.id+'">'+symbol(x.id)+esc(x.name)+'</button>').join('');
-  const rows=subjects.filter(x=>!single||x.id===g).map(x=>'<section class="st-set"><div class="st-line"><h2 id="st-g-'+x.id+'" tabindex="-1">'+esc(x.name)+'</h2>'+mixButton(x.id,'Mix 3 questions')+'</div>'+list(x.id,false)+'</section>').join('');
+  const rows=subjects.filter(x=>!single||x.id===g).map(x=>'<section class="st-set"><div class="st-line"><h2 id="st-g-'+x.id+'" tabindex="-1">'+esc(x.name)+'</h2></div>'+list(x.id,false)+'</section>').join('');
   transition('subject','<div class="actionbar"><button class="back" data-go="today">'+icon('back')+'Today</button>'+(single?allBtn():mixButton('all','Mix all subjects'))+'</div>'+
-   (single?'<section class="subject-heading map-head"><div><h1>'+esc(name(g))+'</h1>'+button(packs(g)[0].id,'Start here')+'</div><img alt="" src="'+cover(g)+'"></section>':
+   (single?'<section class="subject-heading map-head"><div><h1>'+esc(name(g))+'</h1>'+primary(g)+'</div><img alt="" src="'+cover(g)+'"></section>':
     '<h1>Learning studios</h1>'+search()+'<p class="lead">Try a model, see the method, practise and make something of your own.</p><div class="st-jumps">'+links+'</div>')+
    rows+(single?'<div class="st-line"><h2>More to try</h2>'+cardButton('more','Other subjects','textbtn')+'</div>':'')+localNote(),'Learning studios');attachSearch();
  }
@@ -87,20 +101,19 @@ const studios=(()=>{
   'art-viewfinder':'cubism sketch cup perspectives','art-collage':'cubism cubist sketch','art-gallery':'cubism artists','drama-mime':'silent movies film PIGES','drama-placards':'silent movies film comedy','drama-film':'silent movies film comedy',
   'crossing-town':'urbanisation industrial revolution','urban-share':'urbanisation population','green-city':'urbanisation sustainability sustainable cities','services-city':'urbanisation informal settlements',
   'english-redraft':'war horse imaginative writing diary feedback reflection','english-focus':'war horse imaginative writing paragraphs zoom','english-images':'war horse metaphor sensory devices','english-clauses':'tense punctuation',
-  'ict-cells':'spreadsheet excel references','ict-functions':'spreadsheet excel graph average','ict-formulas':'spreadsheet excel sum formula','ict-lookup':'spreadsheet excel if vlookup','ict-design':'presentation document formatting powerpoint',
+  'ict-copy':'excel sheets copy formula absolute relative reference fill down fixed cost','ict-cells':'cell reference row column value labels','ict-functions':'sum min max minimum maximum average mean total basic functions range','ict-formulas':'add plus addition subtract subtraction minus division divide multiplication multiply product power exponent indices operators arithmetic formulas modelling copy duplicate','ict-lookup':'vlookup exact lookup','ict-if':'if condition threshold comparison','ict-charts':'charts column line bars graph',
+  'ar-evidence':'fluent Arabic inference evidence قراءة استنتاج','algebra-area':'perimeter area rectangle expand single bracket distributive law factorise','algebra-table':'functions coordinates input output table gradient graphs substitution','algebra-compare':'substitution two variables decimal greatest value compare division directed numbers','megacity-growth':'megacity growth migration births natural increase population boundary','voyage-evidence':'voyage Columbus Spain Genoa 1492 Lepanto Taíno exploration silk trade banking','species-key':'classification dichotomous key','flight-forces':'lift thrust drag weight flight','substance-change':'properties chemical change mixture','art-research':'cubism artists evidence picasso braque musicians sketchbook','drama-rehearsal':'silent movies mime drama rehearsal poor wretch disastrous waiter tableau tableaux placards PIGES','ict-design':'presentation document formatting powerpoint',
   'polo-record':'marco polo silk roads','invention-film':'chinese inventions technology printing paper','life-signs':'living organisms characteristics mrs gren'
  };
  const normal=t=>t.toLowerCase().replace(/[-–·]/g,' ').trim();
- const keywords=s=>normal([s.title,s.goal,name(s.subject),s.id,extrasById[s.id]||''].join(' '));
+ const keywords=s=>normal([s.title,s.goal,name(s.subject),s.id,extrasById[s.id]||'',s.subject==='ict'&&term.includes(s)?'spreadsheet spreadsheets excel google sheets':''].join(' '));
  function locate(t){
-  const pool=studioPacks.filter(s=>s.subject===t.subject||t.subject==='more'&&['art','drama'].includes(s.subject));
-  const terms=normal(t.title).split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!['your','this','that','from','with','find','work','name','when','what','show','into','read','using','change','make','between','about','write','identify','tell','given','first','word','which','choose','describe','explain','them','each','different','their','know','have','does','more','understand','calculate'].includes(w));
-  const match=pool.map(s=>[s,terms.filter(w=>keywords(s).split(/[^a-z0-9]+/).includes(w)).length]).sort((a,b)=>b[1]-a[1])[0];
-  return match&&match[1]?'<div class="st-link">'+button(match[0].id,'See the method · '+match[0].title,1,'textbtn')+'</div>':'';
+  const s=find(topicLinks.studio(t));
+  return s?'<div class="st-link">'+button(s.id,'See the method · '+s.title,1,'textbtn')+'</div>':'';
  }
  const shelf=()=>'<button class="s-card" data-scope="more"><img alt="" src="'+art.rhythm+'"><span class="s-content"><strong>More subjects</strong><span class="st-feature">Music, design & more</span><span>'+cardsIn('more').length+' extra topics</span></span>'+icon('next')+'</button>';
  function search(){
-  return '<section class="st-finder"><div class="st-search"><label for="st-search">Find a lesson</label><input class="line-input" type="search" id="st-search" autocomplete="off" maxlength="90" placeholder="Try like terms, speed, Cubism…" aria-controls="st-matches"><button id="st-clear" class="textbtn" hidden>Clear</button></div><div aria-live="polite" id="st-matches"></div></section>';
+  return '<section class="st-finder"><div class="st-search"><label for="st-search">Find a lesson</label><input class="line-input" type="search" id="st-search" autocomplete="off" maxlength="90" placeholder="Try SUM, speed, like terms…" aria-controls="st-matches"><button id="st-clear" class="textbtn" hidden>Clear</button></div><div aria-live="polite" id="st-matches"></div></section>';
  }
  function attachSearch(){
   const input=byId('st-search'),clear=byId('st-clear'),panel=byId('st-matches');
@@ -108,11 +121,14 @@ const studios=(()=>{
   function update(){
    const word=normal(input.value);clear.hidden=!word;
    if(!word){panel.innerHTML='';return;}
-   const terms=word.split(/\s+/).filter(Boolean);
-   const ok=str=>terms.every(w=>str.includes(w));
-   const labs=studioPacks.filter(s=>ok(keywords(s)));
-   const tasks=allCards.filter(t=>ok(normal(t.title+' '+t.name+' '+t.strand)));
-   panel.innerHTML='<b>'+labs.length+' studios · '+tasks.length+' short topics</b><div class="st-rows">'+
+   const terms=word.replace(/^=/,'').replace(/[()]/g,' ').split(/\s+/).filter(Boolean);
+   const ok=str=>{
+    const tokens=str.split(/[^\p{L}\p{N}]+/u);
+    return terms.length&&terms.every(w=>tokens.some(t=>t===w||w.length>3&&(t.startsWith(w)||t+'s'===w)));
+   };
+   const labs=subjects.flatMap(x=>packs(x.id)).filter(s=>ok(keywords(s))).sort((a,b)=>Number(term.includes(b))-Number(term.includes(a)));
+   const tasks=allCards.filter(t=>(!terms.includes('if')||topicLinks.terms(t).split(' ').includes('if'))&&ok(normal(t.title+' '+t.name+' '+t.strand+' '+topicLinks.terms(t))));
+   panel.innerHTML='<b>'+labs.length+(labs.length===1?' studio':' studios')+' · '+tasks.length+(tasks.length===1?' short topic':' short topics')+'</b><div class="st-rows">'+
     labs.map(s=>button(s.id,name(s.subject)+' · '+s.title,'','st-row')).join('')+
     tasks.map(t=>'<button class="st-row" data-reopen="'+t.id+'">'+esc(t.name+' · '+t.title)+icon('next')+'</button>').join('')+'</div>'+
     (labs.length||tasks.length?'':'<p>Try a shorter word or choose a subject below.</p>');
@@ -127,14 +143,18 @@ const studios=(()=>{
   return '<div class="st-cover" aria-hidden="true">'+s.model(v).split('</svg>')[0]+'</svg>'+'</div><div class="st-blurb"><div class="eyebrow">'+esc(name(s.subject))+' · Try today</div><h2>'+esc(s.title)+'</h2><p>'+esc(s.goal)+'</p><div class="st-actions">'+button(s.id,'Try the model',0)+'<button data-preview="'+(offset+1)+'" class="textbtn">'+icon('shuffle')+'Another idea</button></div></div>';
  }
  function home(ongoing){
-  const n=studioCount(),recent=resume(),bay=state.bay.last>=0;
-  const dashboard=ongoing||bay||recent?(recent+expedition.homeCard(ongoing||!!recent)):
-   '<div class="st-dashboard"><section id="st-highlight">'+feature()+'</section>'+expedition.homeCard(false)+'</div>';
-  return (recent&&!ongoing?'<h1 class="st-hidden-title">Today</h1>':'')+dashboard+'<section class="st-tools">'+search()+'<div class="st-actions">'+mixButton('all','Mix 3 questions')+'<button data-studios="index" class="btn primary">All '+studioPacks.length+' studios '+icon('next')+'</button></div></section>'+
-   (n?'<div class="st-track"><span>Studio badges · '+n+' of '+studioPacks.length+'</span><progress max="'+studioPacks.length+'" value="'+n+'"></progress><button class="textbtn" data-go="journal">My work '+icon('next')+'</button></div>':'');
+  const recent=resume();
+  return (ongoing?'':'<h1 class="st-hidden-title">Today</h1>')+
+   recent+'<section class="st-tools">'+search()+'<div class="st-actions">'+mixButton('term-all','Term 1 · 3 questions')+'<button data-studios="index" class="btn soft">All '+studioPacks.length+' studios '+icon('next')+'</button></div></section>';
+ }
+ function beyond(ongoing){
+  const n=studioCount(),bay=state.bay.last>=0;
+  const dashboard=ongoing||bay||resume()?expedition.homeCard(true):
+   '<div class="st-dashboard"><section id="st-highlight">'+feature()+'</section>'+expedition.homeCard(false).replace('<h1>','<h2>').replace('</h1>','</h2>')+'</div>';
+  return (n?'<div class="st-track"><span>Studio badges · '+n+' of '+studioPacks.length+'</span><progress max="'+studioPacks.length+'" value="'+n+'"></progress><button class="textbtn" data-go="journal">My work '+icon('next')+'</button></div>':'')+'<section class="term-extra">'+dashboard+'<div class="st-actions">'+mixButton('all','Mix all topics')+'<button class="textbtn" id="mix">'+icon('shuffle')+'Surprise me</button></div></section>';
  }
  function log(fair=false){
-  const rows=studioPacks.filter(s=>{const r=get(s.id);return fair?r.made||r.sets:r.val;});
+  const rows=studioPacks.filter(s=>{const r=get(s.id);return fair?r.made||r.sets:r.opened||r.points;});
   if(!rows.length)return '';
   return '<section class="panel st-log"><div class="st-line"><h2>'+(fair?'My studio collection':'My studio work')+'</h2>'+allBtn()+'</div><p>'+studioCount()+' badges · '+active().mixSets+' mixed rounds</p><div class="st-log-grid">'+rows.map(s=>{
    const r=get(s.id);return '<button data-lab="'+s.id+'" data-part="'+(fair&&r.made?3:'')+'">'+(r.sets?patch(s.subject):symbol(s.subject))+'<span><b>'+esc(s.title)+'</b><small>'+r.solo+' of '+r.points+' correct without help'+(r.made?' · Creation saved':'')+'</small></span></button>';
@@ -147,12 +167,13 @@ const studios=(()=>{
  }
  function steps(s,r){
   const end=r.step>=s.steps.length-1;
-  return '<div class="st-method"><div class="st-line"><h2>Worked example</h2><b>Step '+(r.step+1)+' of '+s.steps.length+'</b></div><ol>'+s.steps.slice(0,r.step+1).map(([title,body],j)=>'<li><b>'+esc(title)+'</b><p dir="auto">'+esc(body)+'</p></li>').join('')+'</ol><div class="st-actions">'+(end?button(s.id,'Try three questions',2):'<button id="st-more" class="btn primary">Show next step '+icon('next')+'</button>')+(r.step?'<button class="textbtn" id="st-restart">Start example again</button>':'')+(!end?'<button class="textbtn" id="st-all">Show all steps</button>':'')+'</div></div>';
+  return '<div class="st-method"><div class="st-line"><h2>Worked example</h2><b>Step '+(r.step+1)+' of '+s.steps.length+'</b></div><ol>'+s.steps.slice(0,r.step+1).map(([title,body],j)=>'<li><b>'+esc(title)+'</b><p dir="auto">'+esc(body)+'</p></li>').join('')+'</ol><div class="st-actions">'+(end?(r.set?.pos===3?'<button id="st-new-set" class="btn primary">Start a new round →</button>':button(s.id,r.set?.pos||r.set?.won?'Continue practice':'Try three questions',2)):'<button id="st-more" class="btn primary">Show next step '+icon('next')+'</button>')+(r.step?'<button class="textbtn" id="st-restart">Start example again</button>':'')+(!end?'<button class="textbtn" id="st-all">Show all steps</button>':'')+'</div></div>';
  }
  // Deterministic permutations survive a reload. Each example is reserved just
  // once, even when moving between a mixed round and an individual studio.
  function newRound(group,only=null){
-  let pool=only?[only]:group==='all'?studioPacks:packs(group);
+  let pool=only?[only]:group==='all'?studioPacks:group.startsWith('term-')?term.review(group.slice(5)):packs(group);
+  if(!pool.length)pool=packs(group.slice(5));
   const a=active(),turn=++a.turn;
   const order=pool.map((s,j)=>{
    const r=get(s.id);
@@ -161,7 +182,7 @@ const studios=(()=>{
   }).sort((a,b)=>b.score-a.score);
   const used=new Set(),items=[];
   for(let k=0;k<3;k++){
-   const idx=group==='all'&&!only?Math.max(0,order.findIndex(x=>!used.has(x.s.subject))):0;
+   const idx=(group==='all'||group==='term-all')&&!only?Math.max(0,order.findIndex(x=>!used.has(x.s.subject))):0;
    const {s}=order.splice(idx,1)[0]||{s:pool[k%pool.length]};
    used.add(s.subject);
    const r=ensure(s);r.seen=turn;
@@ -178,7 +199,9 @@ const studios=(()=>{
  const number=x=>{const t=x.trim().replace(/[−–]/g,'-').replace(/٫/g,'.').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632));return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(t)?Number(t):NaN;};
  function practice(set,studio){
   if(set.pos===3){
-   const next=studio?button(studio.id,'Create something',3):allBtn();
+   const rows=studio?term.pool(studio.subject):[],at=rows.indexOf(studio);
+   const following=at>=0?rows[at+1]:null;
+   const next=studio?button(studio.id,ownSheet.has(studio.id)||sheetProjects.has(studio.id)?'Make my sheet':'Create something',3)+(following?button(following.id,'Next lesson · '+following.title,'','btn soft'):''):allBtn();
    const goal=studio?'<p>You earned the '+esc(studio.title)+' badge. Replays keep it in your collection.</p>':'<p>Three skills revisited. You can practise each one in its studio.</p>';
    return '<section class="st-method st-done">'+(studio?patch(studio.subject):icon('tick'))+'<h2>Round complete</h2>'+goal+
     '<p><b>'+set.solo+' of 3</b> solved first time without a clue. Every correction counts as practice.</p>'+
@@ -186,11 +209,11 @@ const studios=(()=>{
     '<div class="st-actions">'+next+'<button class="btn soft" id="st-again">'+icon('shuffle')+'New round</button></div></section>';
   }
   const item=set.items[set.pos],s=find(item.id),q=s.make(item.n),answers=q.options;
-  const options=answers?permute(item.id,item.n,answers.length).map(j=>'<button type="button" class="st-opt" data-opt-index="'+j+'" aria-pressed="'+(set.answer===String(j))+'">'+esc(answers[j])+'</button>').join(''):
+  const options=q.formula?ownSheet.questions(q,set.answer):answers?permute(item.id,item.n,answers.length).map(j=>'<button type="button" class="st-opt" dir="auto" '+(/^[\u0600-\u06ff]/u.test(answers[j])?'lang="ar"':'')+' data-opt-index="'+j+'" aria-pressed="'+(set.answer===String(j))+'">'+esc(answers[j])+'</button>').join(''):
     '<label for="st-number">Your answer</label><div class="st-actions"><input type="text" class="line-input" id="st-number" inputmode="decimal" autocomplete="off" maxlength="44" value="'+esc(set.answer)+'"><button type="button" class="btn soft" id="st-minus" aria-label="Change sign">±</button></div>';
-  const answer=answers?answers[q.answer]:q.answer;
+  const answer=(q.formula&&set.won?set.answer:q.formula)||(answers?answers[q.answer]:q.answer);
   return '<section class="st-method"><div class="st-line"><div class="eyebrow">'+esc(name(s.subject))+' · '+(set.pos+1)+' of 3</div><b>'+('★'.repeat(set.pos+Number(set.won)))+'</b></div>'+
-   '<h2 class="st-q">'+esc(q.q)+'</h2>'+
+   '<h2 class="st-q" dir="auto" '+(/^[\u0600-\u06ff]/u.test(q.q)?'lang="ar"':'')+'>'+esc(q.q)+'</h2>'+
    (set.won?'<div class="st-correct"><b>★ '+esc(answer)+'</b><p>'+esc(q.why)+'</p></div><button class="btn primary" id="st-next">'+(set.pos===2?'See my results':'Next question')+icon('next')+'</button>':
     '<form id="st-form"><div class="st-options">'+options+'</div><div class="st-actions"><button class="btn primary" type="submit">Check answer '+icon('tick')+'</button><button type="button" class="textbtn" id="st-hint">'+icon('idea')+'Hint</button><button type="button" class="textbtn" id="st-explain">Show solution</button></div></form>'+
     '<div id="st-response" role="status"></div><p id="st-tip" class="st-note"'+(set.hint?'':' hidden')+'>'+esc(q.hint)+'</p>'+
@@ -217,6 +240,7 @@ const studios=(()=>{
   }
   const message=byId('st-response'),input=byId('st-number');
   const hold=value=>{set.answer=value;message.textContent='';save();};
+  if(q.formula){const f=byId('st-formula');f.oninput=()=>hold(f.value);ownSheet.keys(f);}
   if(input){
    input.oninput=()=>hold(input.value);
    byId('st-minus').onclick=()=>{input.value=input.value.startsWith('-')?input.value.slice(1):'-'+input.value;hold(input.value);input.focus();};
@@ -233,12 +257,17 @@ const studios=(()=>{
   byId('st-explain').onclick=()=>help('reveal','st-why');
   byId('st-form').onsubmit=e=>{
    e.preventDefault();
+   if(q.formula){
+    const error=ownSheet.check(q,set.answer);
+    if(error){if(set.answer.trim())set.attempts++;message.textContent=error;message.scrollIntoView({block:'nearest'});save();return;}
+   }else{
    const value=number(set.answer);
    if(!Number.isFinite(value)){message.textContent=q.options?'Choose an answer first.':'Enter a number. Use ± to change the sign.';return;}
    if(Math.abs(value-q.answer)>1e-8){
     set.attempts++;
     message.textContent=q.wrong?.[value]||q.hint;
     message.scrollIntoView({block:'nearest'});save();return;
+   }
    }
    const r=ensure(s),solo=!set.hint&&!set.reveal&&!set.attempts;
    r.points++;if(solo){r.solo++;set.solo++;r.help=Math.max(0,r.help-1);}else r.help=Math.min(r.help+1,3);
@@ -301,14 +330,16 @@ const studios=(()=>{
   undo.onclick=()=>{r.lines.pop();byId('st-tool').textContent='';render();save();};render();
  }
  function make(s,r){
-  return '<section class="st-method st-brief"><h2>Make it yours</h2><p>'+esc(s.apply)+'</p>'+sketch(s,r)+
+  return '<section class="st-method st-brief"><h2>Make it yours</h2><p>'+esc(s.apply)+'</p>'+(ownSheet.has(s.id)?ownSheet.worksheet(s,r,true):sheetProjects.has(s.id)?sheetProjects.html(s.id,r):sketch(s,r))+
    (r.first?'<div class="st-note"><b>My first draft</b><p dir="auto">'+esc(r.first)+'</p></div>':'')+
    '<label for="st-draft"><b>'+(r.first?'My redraft':'My work or plan')+'</b></label><textarea dir="auto" rows="5" class="line-input" id="st-draft" maxlength="900" placeholder="Write here or describe what you made on paper.">'+esc(r.draft)+'</textarea><p class="fineprint">Keep names and contact details out of your work.</p>'+
    (r.first?'':'<button class="textbtn" id="st-first">Keep this version and redraft</button>')+
    '<fieldset><legend>Check your own work</legend>'+s.criteria.map((c,j)=>'<label><input type="checkbox" data-st-criterion="'+j+'" '+(r.marked[j]?'checked':'')+'><span>'+esc(c)+'</span></label>').join('')+'</fieldset><div class="st-actions"><button class="btn primary" id="st-publish">'+(r.made?'View in my journal':'Add to my journal')+icon('next')+'</button><button class="btn soft" id="st-print">Print my work</button></div><p id="st-check" role="status"></p></section>';
  }
  function attachMake(s,r){
-  attachPad(r);
+  if(ownSheet.has(s.id))ownSheet.mount(s,r,()=>{});
+  else if(sheetProjects.has(s.id))sheetProjects.mount(s.id,r);
+  else attachPad(r);
   byId('st-draft').oninput=e=>{r.draft=e.target.value;save();};
   if(!r.first)byId('st-first').onclick=()=>{
    if(!r.draft.trim()){byId('st-check').textContent='Write your first version above.';return;}
@@ -317,6 +348,8 @@ const studios=(()=>{
   main.querySelectorAll('[data-st-criterion]').forEach(b=>b.onchange=()=>{r.marked[Number(b.dataset.stCriterion)]=b.checked;save();});
   byId('st-publish').onclick=()=>{
    const message=byId('st-check');
+   const problem=ownSheet.has(s.id)?ownSheet.valid(s,r):sheetProjects.has(s.id)?sheetProjects.valid(s.id,r):'';
+   if(problem){message.textContent=problem;message.scrollIntoView({block:'nearest'});return;}
    if(!r.lines.length&&!r.draft.trim()){message.textContent='First draw or write something to keep.';return;}
    if(!r.marked.every(Boolean)){message.textContent='Check each point above or keep working. Your draft is saved.';return;}
    r.made=true;save();journal();
@@ -327,18 +360,18 @@ const studios=(()=>{
   };
  }
  const instruments={
-  'algebra-negative':[ownNumbers,'Try your own numbers'],'algebra-grouping':[ownNumbers,'Try your own numbers'],'algebra-formulas':[ownNumbers,'Try your own numbers'],
-  'harbour-graph':[ownGraph,'Draw your own graph'],'survey-speed':[ownGraph,'Draw your own graph'],
-  'ict-functions':[ownSheet,'Edit your own sheet'],'ict-formulas':[ownSheet,'Edit your own sheet']
+  'algebra-negative':[ownNumbers.lesson('algebra-negative'),'Try your own numbers'],'algebra-grouping':[ownNumbers.lesson('algebra-grouping'),'Try your own numbers'],'algebra-formulas':[ownNumbers.lesson('algebra-formulas'),'Try your own numbers'],
+  'harbour-graph':[ownGraph,'Draw your own graph'],'survey-speed':[ownSpeed,'Try your own journey'],
+
  };
- function setupInstrument(kit,r){
+ function setupInstrument(kit,r,onChange){
   const box=byId('st-kit'),inputs=[...box.querySelectorAll('input')];
   if(r.tools.length===inputs.length+1)inputs.forEach((el,i)=>el.value=r.tools[i]);
   kit[0].mount();
   const formButtons=box.querySelectorAll('[data-own-form]');
   if(formButtons.length&&r.tools.length)formButtons[safe(Number(r.tools.at(-1)),5)].click();
   function remember(){
-   r.tools=[...inputs.map(el=>el.value.slice(0,60)),box.querySelector('[data-own-form][aria-pressed=true]')?.dataset.ownForm||''];
+   onChange();r.tools=[...inputs.map(el=>el.value.slice(0,60)),box.querySelector('[data-own-form][aria-pressed=true]')?.dataset.ownForm||''];
    save();
   }
   box.addEventListener('input',remember);
@@ -348,22 +381,25 @@ const studios=(()=>{
  }
  function open(id,part=''){
   const s=find(id);if(!s)return;
-  const r=ensure(s);active().last=s.id;
+  const r=ensure(s);r.opened=true;active().last=s.id;
   if(part!=='')r.phase=safe(Number(part),3);
   if(r.phase===2&&!r.set)r.set=newRound(s.subject,s);
-  const kit=r.phase===0?instruments[s.id]:null;
-  const body=[()=>draw(s,r),()=>steps(s,r),()=>practice(r.set,s),()=>make(s,r)][r.phase]();
+  const kit=r.phase===0?(s.id==='survey-speed'&&r.tools.length===7?[ownGraph,'Open my saved graph']:instruments[s.id]):null;
+  const body=[()=>ownSheet.has(s.id)?ownSheet.worksheet(s,r,false):draw(s,r),()=>steps(s,r),()=>practice(r.set,s),()=>make(s,r)][r.phase]();
   save();
   transition('subject','<div class="st-shell"><div class="actionbar">'+groupLink(s.subject)+allBtn()+'<button class="textbtn" data-go="today">'+icon('pause')+'Pause</button></div>'+
    '<div class="st-line"><h1>'+esc(s.title)+'</h1>'+(kit?'<button id="st-open-kit" class="btn soft">'+kit[1]+' ↓</button>':'')+(r.sets?patch(s.subject):'')+'</div><p class="lead">'+esc(s.goal)+'</p><div class="st-tabs" role="group" aria-label="Lesson sections">'+
-   phases.map((text,k)=>'<button data-lab="'+s.id+'" data-part="'+k+'" '+(r.phase===k?'aria-current="step"':'')+'><span>'+([r.changed,r.read,r.sets,r.made][k]?'✓':k+1)+'</span>'+text+'</button>').join('')+'</div><div id="st-content">'+body+'</div>'+(kit?'<div tabindex="-1" id="st-kit">'+kit[0].html()+'</div>':'')+localNote()+'</div>',s.title);
-  if(kit)setupInstrument(kit,r);
+   phases.map((text,k)=>'<button data-lab="'+s.id+'" data-part="'+k+'" '+(r.phase===k?'aria-current="step"':'')+'><span>'+([r.changed,r.read,r.sets,r.made][k]?'✓':k+1)+'</span>'+text+'</button>').join('')+'</div><div id="st-content">'+body+'</div>'+(kit?'<div tabindex="-1" id="st-kit">'+kit[0].html()+'<div class="st-actions">'+button(s.id,'See the method',1)+'</div></div>':'')+localNote()+'</div>',s.title);
+  function tick(i){const token=main.querySelectorAll('.st-tabs span')[i];if(token)token.textContent='✓';}
+  if(kit)setupInstrument(kit,r,()=>{r.changed=true;tick(0);});
+  if(r.phase===0&&ownSheet.has(s.id))ownSheet.mount(s,r,()=>{r.changed=true;tick(0);});
   function show(index){
    r.step=index;r.read||=index===s.steps.length-1;save();
-   byId('st-content').innerHTML=steps(s,r);wire();
-   const last=main.querySelector('.st-method li:last-child');last.tabIndex=-1;last.focus({preventScroll:true});last.scrollIntoView({block:'nearest'});
+   byId('st-content').innerHTML=steps(s,r);wire();if(r.read)tick(1);
+   const last=main.querySelector('.st-method li:last-child');last.tabIndex=-1;last.focus({preventScroll:true});last.scrollIntoView({block:'nearest'});main.querySelector('.st-method .st-actions').scrollIntoView({block:'nearest'});
   }
   function wire(){
+   if(byId('st-new-set'))byId('st-new-set').onclick=()=>{r.set=null;open(s.id,2);};
    if(byId('st-more'))byId('st-more').onclick=()=>show(r.step+1);
    if(byId('st-all'))byId('st-all').onclick=()=>show(s.steps.length-1);
    if(byId('st-restart'))byId('st-restart').onclick=()=>show(0);
@@ -371,7 +407,7 @@ const studios=(()=>{
   if(r.phase===0)main.querySelectorAll('[data-lab-change]').forEach(b=>b.onclick=()=>{
    const [j,k]=b.dataset.labChange.split('-').map(Number);
    if(k===r.val[j])return;
-   r.val[j]=k;r.changed=true;
+   r.val[j]=k;r.changed=true;tick(0);
    b.parentElement.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
    byId('st-visual').innerHTML=s.model(r.val);
    byId('st-effect').textContent='✓ You changed '+s.controls[j].label.toLowerCase()+'. What is different?';save();
@@ -382,16 +418,27 @@ const studios=(()=>{
  }
  function handle(d){
   if(d.preview){byId('st-highlight').innerHTML=feature(Number(d.preview));main.querySelector('[data-preview]').focus({preventScroll:true});}
-  if(d.studios==='index')index();
+  if(d.studios==='index'){returnTo=null;index();}
   if(d.studios==='mixed')mixed();
   if(d.studioMix)mixed(d.studioMix);
-  if(d.studioSub){if(bySubject(d.studioSub))subjectPage(d.studioSub);else index(d.studioSub);}
+  if(d.studioSub){
+   const previous=returnTo;
+   if(bySubject(d.studioSub))subjectPage(d.studioSub);else index(d.studioSub);
+   if(previous?.group===d.studioSub){
+    const btn=main.querySelector('.st-row[data-lab="'+previous.id+'"]');
+    if(btn){btn.focus({preventScroll:true});window.scrollTo(0,previous.y);}
+   }
+   returnTo=null;
+  }
   if(d.stroll){const el=byId('st-g-'+d.stroll);el.focus({preventScroll:true});el.scrollIntoView({block:'start'});}
-  if(d.lab)open(d.lab,d.part??'');
+  if(d.lab){
+   if(!byId('st-content'))returnTo=main.querySelector('.subject-map,.subject-heading')&&main.querySelector('.st-row[data-lab="'+d.lab+'"]')?{group:find(d.lab)?.subject,id:d.lab,y:scrollY}:null;
+   open(d.lab,d.part??'');
+  }
  }
  function prep(){
   const mix=active().mix;
-  return '<section class="st-revise">'+search()+'<h2>Three questions</h2><p>Mix your subjects or choose a studio to revise one skill. Questions change as you replay.</p><div class="st-actions">'+(mix&&mix.pos<3?'<button data-studios="mixed" class="btn primary">Continue · '+(mix.pos+1)+' of 3</button>':mixButton('all','Mix subjects'))+allBtn()+'</div></section>';
+  return '<section class="st-revise">'+search()+'<h2>Three questions</h2><p>Choose a subject or mix class topics. Try a hint if you get stuck.</p><div class="st-actions">'+(mix&&mix.pos<3?'<button data-studios="mixed" class="btn primary">Continue · '+(mix.pos+1)+' of 3</button>':mixButton('term-all','Mix Term 1'))+allBtn()+'</div><div class="st-jumps term-revision">'+subjects.map(g=>mixButton(term.pool(g.id).length?'term-'+g.id:g.id,g.id==='arabic'?'Arabic · extra':g.id==='ict'?'Spreadsheets 1–4':name(g.id))).join('')+'</div></section>';
  }
- return {clean,extras,home,list,handle,log,prep,skills,studioCount,allBtn,done,locate,shelf,attachSearch};
+ return {clean,extras,primary,home,beyond,list,handle,log,prep,skills,studioCount,allBtn,done,locate,shelf,attachSearch};
 })();

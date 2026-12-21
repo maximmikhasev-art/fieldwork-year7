@@ -60,7 +60,7 @@ function groupCard(g){
  const n=g.items.filter(id=>pathCount(id)===4).length;
  const last=g.items.includes(state.journey.id)?state.journey.id:null;
  const note=n?n+' of '+g.items.length+' paths complete':last?'Continue your path':cardsIn(g.id).length+' topics · '+g.items.length+' paths';
- return '<button class="s-card" data-subject="'+g.id+'"><img alt="" src="'+art[g.image]+'"><span class="s-content"><strong>'+groupTitle(g)+'</strong><span class="st-feature">'+esc(studios.skills[g.id])+'</span><span>'+esc(note)+'</span></span>'+icon('next')+'</button>';
+ return '<button class="s-card" data-subject="'+g.id+'"><img alt="" src="'+term.cover(g)+'"><span class="s-content"><strong>'+(g.id==='ict'?'Computing · ICT':groupTitle(g))+'</strong><span class="st-feature">'+esc(g.id==='ict'?'Excel & Google Sheets':studios.skills[g.id])+'</span><span>'+esc(note)+'</span></span>'+icon('next')+'</button>';
 }
 // Keep a single prominent return action. Recommendations rotate by subject on
 // a new school day, stay stable within that day and never reset saved work.
@@ -107,8 +107,8 @@ function home(focus=true){
  const dates=test?'<button class="textbtn" data-prep="'+parentOf(test).id+'">'+icon('calendar')+esc(subjects[test].skill)+' · '+formatDate(state.tests[test])+'</button>':'';
  const ongoing=!!(state.featured||state.journey.id);
  transition('today',(ongoing?spotlight():'')+studios.home(ongoing)+pickedSummary('today')+dates+
-  '<div class="gridhead"><h2>My subjects</h2><div class="sc-nav">'+cardButton('all','All topics','textbtn')+'<button class="textbtn" id="mix">'+icon('shuffle')+'Surprise me</button></div></div>'+
-  '<div class="shelf">'+catalogue.map(groupCard).join('')+studios.extras()+studios.shelf()+'</div>'+localNote(),'Today',focus);
+  '<div class="gridhead"><h2>My subjects</h2><div class="sc-nav">'+cardButton('all','All topics','textbtn')+'</div></div>'+
+  '<div class="shelf">'+catalogue.map(groupCard).join('')+studios.extras()+studios.shelf()+'</div>'+studios.beyond(ongoing)+localNote(),'Today',focus);
  studios.attachSearch();
  const previous=state.featured;
  byId('mix').onclick=()=>{
@@ -143,14 +143,14 @@ function subjectPage(subject,restore=null){
  const jump=(target,title)=>'<button data-jump="'+target+'">'+esc(title)+'</button>';
  const pick=next?'<button class="btn primary" id="map-start">'+(underway(next)?'Continue':'Guided path')+' · '+esc(subjects[next].skill)+icon('next')+'</button>':'<button class="btn primary" data-fair-group="'+subject+'">See my projects</button>';
  transition('subject','<div class="subject-map"><div class="actionbar"><button class="back" data-go="today">'+icon('back')+'All subjects</button><button class="textbtn" data-prep="'+subject+'">'+icon('revise')+'Test prep</button></div>'+
-  '<section class="subject-heading map-head"><div><h1 id="map-title" tabindex="-1">'+groupTitle(g)+'</h1>'+pick+'</div><img src="'+art[g.image]+'" alt=""></section>'+
-  '<div class="map-links" aria-label="Jump to a section">'+jump('st-subtitle','Learning studios')+jump('map-paths','Learning paths')+jump('map-topics','All '+topics.length+' topics')+'</div>'+
-  studios.list(g.id)+'<section id="discover" aria-label="Try an experiment"></section>'+expedition.subjectLink(subject)+'<div class="map-columns"><section class="map-paths"><h2 id="map-paths" tabindex="-1">Learning paths ('+g.items.length+')</h2><p>Learn by making a project.</p>'+rows+
+  '<section class="subject-heading map-head"><div><h1 id="map-title" tabindex="-1">'+(g.id==='ict'?'Computing · ICT':groupTitle(g))+'</h1>'+studios.primary(g.id)+'</div><img src="'+term.cover(g)+'" alt=""></section>'+
+  '<div class="map-links" aria-label="Jump to a section">'+jump('st-subtitle',subject==='arabic'?'Language practice':'Term 1')+jump('map-paths','Learning paths')+jump('map-topics','All '+topics.length+' topics')+'</div>'+
+  studios.list(g.id)+'<div class="map-columns"><section class="map-paths"><h2 id="map-paths" tabindex="-1">Learning paths ('+g.items.length+')</h2><p>Explore topics beyond this term.</p>'+pick+rows+
   '<button class="textbtn" data-fair-group="'+subject+'">'+icon('fair')+'My exhibits</button></section>'+
   '<section class="map-topics"><h2 id="map-topics" tabindex="-1">All topics ('+topics.length+')</h2><p>Choose a short task or jump to an area.</p>'+
   '<div class="map-links">'+strands.map((s,i)=>jump('area-'+i,s)).join('')+'</div>'+blocks+
   '<div class="journey-tools">'+cardButton(subject,'Search and filter','textbtn')+(sciGroups.includes(subject)?cardButton('combined','Combine all three sciences','textbtn'):'')+'</div></section></div>'+
-  '<div class="map-up">'+jump('map-title','↑ Back to top')+'</div>'+localNote()+'</div>',g.name);
+  '<section id="discover" aria-label="Try an experiment"></section>'+expedition.subjectLink(subject)+'<div class="map-up">'+jump('map-title','↑ Back to top')+'</div>'+localNote()+'</div>',g.name);
  discovery.mount(subject);
  const focusAt=(el,y)=>{
   el.focus({preventScroll:true});

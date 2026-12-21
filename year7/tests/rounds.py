@@ -96,7 +96,10 @@ with sync_playwright() as pw, TemporaryDirectory() as td:
         tap('#sc-next')
         assert ev('!state.practice.active && state.fair.rounds===2')
         assert l('.sc-review').count()==3
-        assert l('.sc-play [data-play]').count()==1
+        expected_project=ev('id=>pathForCard.get(id)||null',nxt[1])
+        assert l('.sc-play').count()==int(bool(expected_project))
+        if expected_project:
+            assert l('.sc-play [data-play]').get_attribute('data-play')==expected_project
         fit()
         tap('#sc-return')
         # Preserve the original filter even if an imported round was interrupted.
@@ -120,11 +123,31 @@ with sync_playwright() as pw, TemporaryDirectory() as td:
           byId('sc-run').click();
           return {today:state.practice.active.queue,past:planRound(old,true).map(t=>t.id),
              expected:oldIds,teacher:planRound(allCards.filter(t=>t.guided)).length,
-             valid:allCards.every(t=>ids.includes(relatedProject(t)))};
+             valid:allCards.every(t=>relatedProject(t)===(pathForCard.get(t.id)||'')) &&
+                   ids.every(id=>relatedProject(workedTopic.get(id))===id) &&
+                   allCards.every(t=>!topicLinks.studio(t)||studioPacks.some(s=>s.id===topicLinks.studio(t)))};
         }""")
         assert len(res['today'])==3 and all(k.startswith('physics-') for k in res['today'])
         assert set(res['past'])==set(res['expected'])
         assert res['teacher']==0 and res['valid']
+        # A word in common is insufficient evidence that a method or project fits.
+        for title in ('Brownian motion','Binary numbers and addition','Procedures and functions',
+                      'River processes and meanders','Make a manageable plan'):
+            ev('title=>topicCard(allCards.find(t=>t.title===title).id)',title)
+            assert not l('.st-link').count()
+            tap('#sc-reveal')
+            tap('#sc-got')
+            assert not l('.sc-match').count()
+        # Open an authored project and a worked method from the same card.
+        ev("topicCard(workedTopic.get('ict2').id)")
+        tap('#sc-reveal')
+        tap('#sc-got')
+        tap('.sc-match [data-play="ict2"]')
+        assert ev("state.fair.last==='ict2'")
+        ev("topicCard(workedTopic.get('ict2').id)")
+        tap('[data-lab="ict-formulas"]')
+        assert ev("state.studios.last==='ict-formulas' && state.studios.work['ict-formulas'].phase===1")
+        fit()
         # Reject unknown topic IDs and arbitrary state from portable backups.
         assert ev("""practiceState({active:{queue:['<bad>'],index:0}}).active===null""")
         assert ev("""practiceState({active:{queue:[allCards.find(t=>t.guided).id],index:0}}).active===null""")
@@ -132,7 +155,7 @@ with sync_playwright() as pw, TemporaryDirectory() as td:
         # Exercise every first step, including Arabic and enlarged text.
         count=ev("""async()=>{
             let n=0;
-            for(const t of allCards.filter(t=>t.move)){
+            for(const t of allCards.filter(t=>t.move&&!t.guided)){
                 state.study[t.id]={status:'retry'};
                 topicCard(t.id);await Promise.resolve();
                 if(!byId('sc-first').open)throw Error(t.title);
@@ -145,7 +168,7 @@ with sync_playwright() as pw, TemporaryDirectory() as td:
             }
             return n;
         }""")
-        assert count>=215
+        assert count==ev("allCards.filter(t=>!t.guided).length")==405
         assert ev("allCards.filter(t=>t.level==='start').every(t=>t.move)")
         assert ev("""()=>{
           const due=cardsIn('biology').slice(0,3),later=cardsIn('english').slice(0,3);

@@ -1,4 +1,4 @@
-// Turtle Bay media team. Only fictional records and pre-set choices are used.
+// Workbook lessons and two independent digital-literacy extensions.
 // Spreadsheet examples compute from the same cells shown in the visual model.
 ;(()=>{
  const ink='#132e41', sea='#10655f', marine='#276685', cloud='#e8f4f7', mint='#b5ead4', gold='#ffce76', coral='#ffa88c', white='#ffffff';
@@ -16,7 +16,7 @@
  const access=['Private','Team can edit','Anyone can edit'];
  const folderIcon=(x,y,active)=>group(x,y,path('M0 0V-9H17L24 -2H48V28H0Z',active?gold:'#88b2ca')+path('M0 3H52L48 28H0Z',active?'#ffdf9b':'#c3d9e7'));
  studio({
-  id:'ict-files',title:'Rescue the team files',goal:'Organise project files and decide who can change them.',
+  id:'ict-files',title:'Files, folders and versions',goal:'Organise project files and decide who can change them.',
   controls:[{label:'Work in progress',choices:packs},{label:'Save inside',choices:folders},{label:'Sharing',choices:access}],
   model([f,k,a]){
    const destination=f===k,who=['Only you can edit. The team still needs access.','The named team can edit together.','Anyone could change the work. Restrict access to the team.'][a];
@@ -33,7 +33,7 @@
    ['Plan a folder tree','Draw a bubble for the project. Connect it to Slides, Reports and Data. A table of bird counts belongs in Data.'],
    ['Give each file a job','Save the table as Bird-count-v1. Before changing the layout, duplicate it as Bird-count-v2. Keep the earlier copy.'],
    ['Check access','Suppose two teammates will enter data. Give them edit access. Give someone who only needs to read it view access.'],
-   ['Submit safely','Open the latest file, check the audience and attach it to the correct assignment. Confirm submission and sign out of a shared device.']
+   ['Check the version','Use a short file name with a version number. Open the new version to check it before you edit.']
   ],
   make(n){
    const i=n%3,title=packs[i],kind=['slide deck','written report','spreadsheet'][i],name=files[i].slice(0,-1),v=Math.floor(n/21)%8+1;
@@ -41,9 +41,9 @@
     case 0:return task('Where would the team look for the '+title+' '+kind+'?',[folders[i],folders[(i+1)%3],folders[(i+2)%3]],'Decide what kind of file you have.','The team files a '+kind+' in '+folders[i]+'.');
     case 1:return task('You have '+name+v+'. Which name shows the next version of this same file?',[name+(v+1),name+v,files[(i+1)%3].slice(0,-1)+(v+1)],'Keep the project name and advance the version number.','The next version is '+name+(v+1)+'. The previous version can stay intact.','This reuses the current version number.','This changes the project name.');
     case 2:return task('A visitor needs to read the '+title+' file. What is the least access that works?',['Give the visitor view access','Give the visitor edit access','Keep it private'],'What does this visitor actually need to do?','View access lets the visitor read the file and protects the shared original.','Editing allows extra changes.','A private file is inaccessible to the visitor.');
-    case 3:return task('A stranger asks for a class access code while you work on '+title+'. What should you do?',['Keep it private and tell a trusted adult','Send it directly','Post it to the team chat'],'Think about who is authorised to join.','A class code can open a restricted space. Ask a trusted adult for help without passing it on.');
-    case 4:return task('Your teammate receives repeated hurtful comments on '+title+'. Which action helps?',['Support them and report it privately','Forward the comments around','Reply with insults'],'Look for a response that protects your teammate.','Offer support, keep evidence privately if safe, and involve a trusted adult. Avoid spreading the messages.');
-    case 5:return task('The '+title+' file is saved on a shared laptop. What should happen before you leave?',['Check it has synced and sign out','Close the lid only','Delete the shared file'],'Consider both file safety and account privacy.','Check the work is saved and sign out so the next person cannot use your account.');
+    case 3:return task('The '+title+' '+kind+' is missing. Which file type would you look for first?',[['.pptx','.docx','.xlsx'][i],['.docx','.xlsx','.pptx'][i],['.xlsx','.pptx','.docx'][i]],'Match the file ending to the kind of work.','The standard Microsoft Office file ending for a '+kind+' is '+['.pptx','.docx','.xlsx'][i]+'.');
+    case 4:return task('How can a teammate find an older version of '+title+' among many files?',['Search by project name and check the version','Open every image','Change the folder colour'],'Look for the part shared by all versions.','Search for the common part of the name, then check the version number.');
+    case 5:return task('Move a '+title+' draft to another folder. How many copies of the draft should you have afterwards?',['One','Two','None'],'Think about what moving a file does.','A move changes the location of the file. Copying it makes a second file.');
     default:return task('You need to try a new layout for '+title+' and keep the old one. Which action works?',['Duplicate it and name the copy','Rename the original only','Start by deleting the original'],'How many versions should remain?','A duplicate gives you a second version to change. Renaming only changes the name.');
    }
   },
@@ -102,7 +102,7 @@
  const labels=['Zone','Mon','Tue','Wed'],sites=['Pier','Pool','Reef'];
  const table=[[...labels],...sites.map((s,i)=>[s,4+3*i,5+3*i,6+3*i])];
  studio({
-  id:'ict-cells',title:'Find the missing reading',goal:'Locate a cell and tell text labels apart from numbers.',
+  id:'ict-cells',title:'Cells, rows and columns',goal:'Locate a cell and tell text labels apart from numbers.',
   controls:[{label:'Column',choices:cols},{label:'Row',choices:['1','2','3','4']}],
   model([x,y]){
    const t=table[y][x],key=cols[x]+(y+1),kind=typeof t==='number'?'Number':'Text label';
@@ -125,116 +125,87 @@
   criteria:['The sheet has column letters and row numbers.','The clue names the day and place.','The answer gives the letter before the number.']
  });
 
- const left=[4,8,12],right=[1,2,4],ops=['+','-','*','/','^'],opNames=['add','subtract','multiply','divide','raise to a power'];
- const maths=(a,b,k)=>[a+b,a-b,a*b,a/b,a**b][k];
- const calculation=(a,b,k)=>a+[' + ',' − ',' × ',' ÷ ',' raised to the power '][k]+b+' = '+maths(a,b,k);
+ // Both the model and the independent worksheet use the same coordinates.
+ const signs=['+','-','*','/','^'],labelsOp=['Add','Subtract','Multiply','Divide','Power'];
+ const calculations=['add the two numbers','subtract the second number from the first','multiply the two numbers','divide the first number by the second','raise the first number to the power of the second'];
  studio({
-  id:'ict-formulas',title:'Run a formula machine',goal:'Predict how a formula changes when you edit an input or copy a row.',
-  controls:[{label:'Input B2',choices:left.map(String)},{label:'Operator',choices:ops},{label:'Input C2',choices:right.map(String)},{label:'Display',choices:['Results','Formulas']}],
-  model([x,y,z,f]){
-   const a=left[x],b=right[z],code=r=>'=B'+r+ops[y]+'C'+r;
-   const rows=[['Test','Input 1','Input 2','Result'],['Original',a,b,f?code(2):maths(a,b,y)],['Copy',4,2,f?code(3):maths(4,2,y)]];
-   return view(text(200,27,'D2    '+code(2)+'    →    '+maths(a,b,y),gold,19)+sheet(rows,(j,k)=>k&&j===3?gold:k&&j?mint:null,40)+
-    text(200,189,code(3)+'    →    '+calculation(4,2,y),white,15),'In D2, '+calculation(a,b,y)+'. Copying down one row changes the references to B3 and C3. Edit B2 and watch which result changes. Switch the display to compare the formulas.');
+  id:'ict-formulas',title:'Write a formula',goal:'Use cell references to add, subtract, multiply, divide and raise a number to a power.',
+  controls:[{label:'Operation',choices:labelsOp},{label:'Inputs',choices:['12 and 3','Try new numbers']}],
+  model([i,k]){
+   const a=k?[57,544,229,941,2][i]:12,b=k?[143,34,7,50,5][i]:3,y=2+i*2;
+   const f='=B'+y+signs[i]+'C'+y,res=[a+b,a-b,a*b,a/b,a**b][i];
+   return view(text(200,28,'D'+y+'     '+f,gold,22)+sheet([['Operation','Input 1','Input 2','Answer'],[labelsOp[i],a,b,res]],(x,r)=>r?x===3?gold:x?mint:null:null,47).replace('>2</text>','>'+y+'</text>')+text(200,178,a+' '+signs[i]+' '+b+' = '+res,white,20),
+    'In D'+y+', '+f+' gives '+res+'. '+(k?'The formula has stayed the same.':'Change the inputs to see the result recalculate.'));
   },
   steps:[
-   ['Set up a model','The media team packs 8 cameras in each of 2 crates. Put 8 in B2 and 2 in C2. Use a heading and border to separate labels from inputs.'],
-   ['Choose the operation','In D2 type =B2*C2. The equals sign starts a formula. The star means multiply. You get 8 × 2 = 16 cameras.'],
-   ['Ask “what if?”','Change C2 to 4. The references stay the same. The formula recalculates and shows 32 cameras. A typed number 16 would stay fixed.'],
-   ['Inspect a copy','Copy D2 down into D3. Relative references move too, so you get =B3*C3. The display can reveal the formulas or their results.'],
-   ['Fix one location','To keep a cost in B2 fixed, write =$B$2*C2. When copied down, it becomes =$B$2*C3. The dollar signs lock column B and row 2.']
+   ['Locate the inputs','Look along row 6. B6 holds 12 and C6 holds 3. Select D6, the empty answer cell.'],
+   ['Start with =','Type = in D6. The next part tells the spreadsheet which cells to read.'],
+   ['Write the multiplication','Type =B6*C6. The keyboard symbol * multiplies the values. Press Enter to get 36. For other rows use + to add, - to subtract and / to divide.'],
+   ['Test the formula','Change B6 to 229 and C6 to 7. D6 becomes 1603. Typing 36 directly would leave the old result in place.'],
+   ['Inspect the sheet','Duplicate the sheet to keep a separate copy. Choose Show formulas to see =B6*C6 instead of 1603. Switch back to check the values.']
   ],
   make(n){
-   const k=n%5,op=ops[k],r=n%9+2,b=2+Math.floor(n/5)%3,a=k===4?2+n%4:b*(n%12+3),formula='=B'+r+op+'C'+r;
-   const mode=Math.floor(n/5)%4;
-   if(mode===1){
-    const prompt=['add B@ and C@','subtract C@ from B@','multiply B@ by C@','divide B@ by C@','raise B@ to the power C@'][k].replaceAll('@',r);
-    return task('Which formula will '+prompt+'?',[formula,formula.slice(1),'=B'+r+ops[(k+1)%5]+'C'+r],'Check the first character and the operation.',formula+' starts with = and uses '+op+' to '+opNames[k]+'.','A spreadsheet formula needs the starting = sign.','This operator means '+opNames[(k+1)%5]+'.');
-   }
-   if(mode===2){
-    const lock=r%2===0,ref=lock?'$B$'+r:'B'+r,start='='+ref+op+'C'+r,end='='+(lock?ref:'B'+(r+1))+op+'C'+(r+1);
-    return task('Copy '+start+' from D'+r+' down one row. Which formula appears?',[end,start,'=B'+(r+1)+op+'C'+r],'Move each unfixed row down by one. A dollar sign locks the part after it.',(lock?'The fixed reference stays at B'+r+'. ':'Both references move down one row. ')+'The new formula is '+end+'.','At least C'+r+' must move down.','The second reference also needs to move.');
-   }
-   const changed=mode===3?a+(k===3?b:1):a;
-   const input=mode===3?'B'+r+' changes from '+a+' to '+changed+'. ':'B'+r+' contains '+a+'. ';
-   return {q:input+'C'+r+' contains '+b+'. What number does '+formula+' show?',answer:maths(changed,b,k),hint:'Use the current cell values. The '+op+' symbol means '+opNames[k]+'.',why:'Replace the references with their values. '+calculation(changed,b,k)+'.'};
+   const i=[2,0,1,3,4,2,0,3,1,4][n%10],r=2+i*2,x='B'+r,y='C'+r,dest='D'+r;
+   const a=n<3?12:i===4?2+n%5:5+(n*7%51),b=n<3?3:2+n%4;
+   const cells={[x]:a,[y]:b},op=signs[i],formula='='+x+op+y,answer=[a+b,a-b,a*b,a/b,a**b][i];
+   return {q:'In '+dest+', '+calculations[i]+' using '+x+' and '+y+' ('+a+' and '+b+').',answer,cells,formula,dest,op,
+    hint:'Start with =. Put '+op+' between the two cell references.',why:formula+' uses '+x+' ('+a+') and '+y+' ('+b+'). The result is '+Number(answer.toFixed(4))+((i===3&&a%b)?' to at most four decimal places.':'.')};
   },
-  apply:'Build a two-row model for boxes of art supplies. Label quantity, packs and total. Predict what happens if one quantity doubles, then change the cell and compare.',
-  criteria:['My formula starts with = and uses cell references.','I checked the copied formula in the second row.','I can explain which total changed.']
+  apply:'Complete the four rows on Basic formulas. Test your work by changing an input. Describe one result that changed.',
+  criteria:['Every answer uses the cells in its own row.','I changed an input and checked the result.']
  });
 
- const aggregateNames=['SUM','MIN','MAX','AVERAGE'];
- const aggregate=(arr,i)=>{
-  const sum=arr.reduce((a,b)=>a+b,0);
-  return [sum,Math.min(...arr),Math.max(...arr),sum/arr.length][i];
- };
- const reasons=(arr,i)=>{
-  const total=aggregate(arr,0),list=arr.join(' + '),avg=aggregate(arr,3);
-  return [list+' = '+total+'.','The smallest value is '+Math.min(...arr)+'.','The largest value is '+Math.max(...arr)+'.',list+' = '+total+'. Divide by '+arr.length+' readings. '+total+' ÷ '+arr.length+' = '+avg+'.'][i];
- };
+ const functions=['SUM','MAX','MIN','AVERAGE'];
+ const namesFn=['total','highest number','lowest number','mean'];
  studio({
-  id:'ict-functions',title:'Chart the returning turtles',goal:'Select a range, calculate a summary and check it against a chart.',
-  controls:[{label:'Last count in B5',choices:['0','4','8','12']},{label:'Include',choices:['B2 to B5','B2 to B4']},{label:'Function',choices:aggregateNames}],
-  model([x,skip,f]){
-   const arr=[3,9,6,4*x],data=arr.slice(0,4-skip),formula='='+aggregateNames[f]+'(B2:B'+(5-skip)+')';
-   const bars=arr.map((d,j)=>{
-    const y=171-8*d,c=j===3&&skip?coral:mint;
-    return rect(96+j*76,y,44,8*d,c,3)+text(118+j*76,y-6,j===3&&skip?'out':d,c,15)+text(118+j*76,193,'B'+(j+2),white,15);
-   }).join('');
-   return view(text(200,25,formula+'   =   '+aggregate(data,f),gold,18)+text(200,47,'Turtles counted on four evenings',white,15)+
-    loop(4,j=>text(47,176-j*32,4*j,white,14)+path('M66 '+(171-j*32)+'H384','none','#507385'))+bars,
-    'Counts in B2, B3, B4 and B5 are '+arr.join(', ')+'. '+(skip?'B5 is outside this formula. ':'All four counts are included. ') +reasons(data,f)+' Try adding or removing a zero. What changes?');
+  id:'ict-functions',title:'SUM, MAX, MIN and AVERAGE',goal:'Choose a range, compare the results and test what a zero does to the mean.',
+  controls:[{label:'Books on Thursday',choices:['0','4','8','12']},{label:'Include',choices:['All four days','First three days']},{label:'Function',choices:functions}],
+  model([x,skip,k]){
+   const v=[3,9,6,x*4],arr=v.slice(0,4-skip),result=[arr.reduce((a,b)=>a+b),Math.max(...arr),Math.min(...arr),arr.reduce((a,b)=>a+b)/arr.length][k];
+   const formula='='+functions[k]+'(B2:B'+(5-skip)+')';
+   return view(text(200,31,formula+'  =  '+result,gold,20)+v.map((n,i)=>rect(12+95*i,57,90,107,skip&&i===3?cloud:mint,6)+text(57+95*i,85,'B'+(i+2))+text(57+95*i,116,n,ink,24)+text(57+95*i,149,['Mon','Tue','Wed','Thu'][i])).join('')+text(200,193,'Books borrowed per day',white),'The '+namesFn[k]+' is '+result+'. '+(skip?'B5 lies outside the range.':'All four cells are included.'));
   },
   steps:[
-   ['Choose the range','Put an evening label in column A and a turtle count in column B. Use 3, 9, 6 and 0. B2:B5 includes both ends and all the cells between.'],
-   ['Get the total','Use =SUM(B2:B5). The total count is 3 + 9 + 6 + 0 = 18. MIN finds 0 and MAX finds 9.'],
-   ['Check the mean','Use =AVERAGE(B2:B5). The mean is 18 ÷ 4 = 4.5. A recorded zero still counts as an observation.'],
-   ['Check a claim','Shorten the range to B2:B4. The mean rises to 6. Drawing a column chart from zero helps you see the size of each count.']
+   ['Read the range','B2 to B5 hold the numbers of books borrowed on four days. The colon in B2:B5 includes both ends and every cell in between.'],
+   ['Add with SUM','In B6, enter =SUM(B2:B5). The result is 3 + 9 + 6 + 0 = 18.'],
+   ['Compare the limits','Use =MAX(B2:B5) for the largest value, 9. Use =MIN(B2:B5) for the smallest, 0.'],
+   ['Find the mean','Enter =AVERAGE(B2:B5). There are four values, including zero. The mean is 18 ÷ 4 = 4.5.'],
+   ['Test a shorter range','Change B5 to B4 in the formula. Now =AVERAGE(B2:B4) gives 18 ÷ 3 = 6. The total stayed at 18 but the number of days changed.']
   ],
   make(n){
-   const f=n%4,arr=[n%7+2,n%5+7,n%4+4,Math.floor(n/4)%6],r=2+n%6,range='B'+r+':B'+(r+3);
-   if(Math.floor(n/4)%3===1){
-    const ask=['total','smallest reading','largest reading','mean'][f],fn=(i,offset=0)=>'='+aggregateNames[i]+'(B'+r+':B'+(r+3-offset)+')';
-    return task('Which formula gives the '+ask+' across all four cells '+range+'?',[fn(f),fn((f+2)%4),fn(f,1)],'Check the function name and the two ends of the range.',aggregateNames[f]+' calculates the '+ask+'. Use '+range+' to include all four cells.','This function calculates a different summary.','That range leaves out the last reading.');
-   }
-   const data=arr.join(', ');
-   if(Math.floor(n/4)%3===2&&f===2)return task('A column chart compares '+data+' turtles at four beaches. Why start the scale at zero?',['Bar lengths represent the counts fairly','It removes the highest count','It changes the average'],'What does each bar length show?','The length from zero represents the full count. A cut-off scale can exaggerate differences.','A zero baseline keeps all four counts.','The same counts have the same mean.');
-   return {q:'Cells '+range+' contain '+data+' in order. What does ='+aggregateNames[f]+'('+range+') return?',answer:aggregate(arr,f),hint:['Add all the values.','Find the lowest reading.','Find the highest reading.','Find the sum and divide by the number of readings, including any zeros.'][f],why:reasons(arr,f)};
+   const k=n%4,fn=functions[k],v=n<4?[3,9,6,0]:[n%9+1,n%8+7,n%5+2,n%7],cells={B2:v[0],B3:v[1],B4:v[2],B5:v[3]};
+   const sum=v.reduce((a,b)=>a+b),answer=[sum,Math.max(...v),Math.min(...v),sum/4][k],formula='='+fn+'(B2:B5)';
+   return {q:'In B6 use a function to find the '+namesFn[k]+' for all four days ('+v.join(', ')+').',cells,dest:'B6',fn,formula,answer,
+    hint:'Choose '+fn+' and put the range from B2 through B5 inside brackets.',why:formula+' gives '+answer+'. '+[v.join(' + ')+' = '+sum+'.','Check which day has the largest count.','A recorded zero counts as a number.',sum+' ÷ 4 = '+answer+'.'][k]};
   },
-  apply:'Make a four-day count chart for an imaginary animal survey. Include a real zero. Compare the total and mean with and without that observation.',
-  criteria:['The chart has a title, labelled categories and a scale from zero.','My formula includes all four observations.','I can explain why the mean changed.']
+  apply:'Enter four counts of books borrowed, including one zero. Use all four functions. Explain why the zero affects the mean.',
+  criteria:['All four formulas use the full range.','I explained what happens if I leave out zero.']
  });
+})();
 
- const ids=['R1','R2','R3','R4'],charge=[30,60,90],levels=[20,60,80];
- const match=(key,arr)=>arr.find(row=>row[0]===key);
- studio({
-  id:'ict-lookup',title:'Dispatch a reef rover',goal:'Use an exact lookup and an IF test to decide whether a rover can launch.',
-  controls:[{label:'Rover ID in D2',choices:ids},{label:'Battery in B3',choices:charge.map(c=>c+'%')},{label:'Minimum charge',choices:levels.map(c=>c+'%')}],
-  model([i,b,l]){
-   const key=ids[i],rows=[['R1',20],['R2',charge[b]],['R3',80]],record=match(key,rows),limit=levels[l],level=record?.[1];
-   const result=record?(level>=limit?'Launch':'Charge'):'No match';
-   const machine=group(283,104,rect(-40,-20,72,49,mint,16)+dot(30,2,21,marine)+dot(30,2,14,ink)+dot(25,-3,5,white)+
-    path('M-38 -7L-59 -20V23L-38 9Z',gold)+rect(-16,-36,5,19,white)+dot(-14,-37,6,record?gold:coral)+rect(-27,28,46,6,marine,3));
-   return view(text(200,24,'D2 = '+key+'    /    Minimum '+limit+'%',white,16)+
-    ['ID','Battery'].map((t,j)=>rect(12+83*j,39,82,29,marine)+text(53+83*j,59,t,white,15)).join('')+
-    rows.map((r,y)=>r.map((a,j)=>rect(12+83*j,69+y*30,82,29,key===r[0]?gold:white)+text(53+83*j,89+y*30,j?a+'%':a)).join('')).join('')+
-    machine+text(287,155,result,record?mint:coral,16)+text(200,192,'=VLOOKUP(D2,A2:B4,2,FALSE)',white,16),
-    (record?key+' matches row '+(i+2)+'. E2 gets '+level+'%. '+level+'% '+(level>=limit?'≥':'<')+' '+limit+'%, so the result is '+result+'.':'R4 has no row. An exact lookup returns #N/A. Check the ID before deciding.')+' Columns A and B hold IDs and charges. The first row is the header.');
+// Optional transfer task. Copying a formula and duplicating a sheet are different skills.
+;(()=>{
+ const lock=['B2','$B$2'],units=[2,3,5],fees=[4,6,8];
+ studioPacks.push({
+  id:'ict-copy',subject:'ict',title:'Copy a formula down',goal:'See which references change when you copy a formula. Keep one price fixed.',
+  controls:[{label:'Unit price',choices:fees.map(String)},{label:'Price reference',choices:lock},{label:'Copy D2 to',choices:['D3','D4']}],
+  model([p,l,d]){
+   const source='='+lock[l]+'*C2',to=d+3,target=sheetMath.shift(source,to-2);
+   const values={B2:fees[p],B3:'',B4:'',C2:2,C3:3,C4:5};
+   const result=sheetMath.run(target,values,'D'+to);
+   const grid=[['','B · Price','C · Units','D · Cost'],...units.map((n,i)=>[i+2,i?'':fees[p],n,i+2===to?result.value:i?'':n*fees[p]])];
+   return '<svg aria-hidden="true" viewBox="0 0 390 215"><rect width="390" height="215" rx="12" fill="#123a47"/>'+
+    grid.map((row,j)=>row.map((x,k)=>{
+     const px=[8,44,151,258][k],w=[32,103,103,123][k];
+     return '<rect x="'+px+'" y="'+(10+j*37)+'" width="'+w+'" height="34" rx="3" fill="'+(j+1===to&&k===3?'#ffd083':!j||!k?'#aadfd3':'#fcfffa')+'"/><text x="'+(px+w/2)+'" y="'+(33+j*37)+'" text-anchor="middle" font-weight="bold" font-size="17" fill="#133646">'+x+'</text>';
+    }).join('')).join('')+'<text x="195" y="190" font-size="20" text-anchor="middle" fill="white">'+source+' → '+target+'</text></svg><p>D2 contains '+source+'. D'+to+' contains '+target+' and gives '+result.value+'. '+(l?'The price is still in B2. Only the quantity row moved.':'The price moved to blank B'+to+'. Multiplying by an empty cell gives zero. Fix the price in B2.')+'</p>';
   },
-  steps:[
-   ['Choose a key','A rover ID is a key that identifies one row. Set D2 to R2. Keep the battery in B3 at 60%.'],
-   ['Find the reading','In E2, use =VLOOKUP(D2,A2:B4,2,FALSE). Find R2 in the first column of the range. Return the second column of the same row. FALSE asks for an exact match.'],
-   ['Make a decision','Use =IF(E2>=60%,"Launch","Charge"). The first result applies when the test is true. Equality counts, so 60% gives Launch.'],
-   ['Test the edges','Change the battery to 30% and check for Charge. Try R4. No exact match means we have no reading. It does not mean 0%.']
-  ],
+  steps:[['Find the constant','Every box has the same price, 4. Put this once in B2. Quantities in C2, C3 and C4 are 2, 3 and 5.'],['Lock the price','Enter =$B$2*C2 in D2. The dollar signs keep column B and row 2 fixed. D2 is 8.'],['Copy down','Copy D2 to D3. The formula becomes =$B$2*C3, giving 12. In D4 it becomes =$B$2*C4, giving 20.'],['Change one input','Set B2 to 6. All three costs update to 12, 18 and 30. A duplicate sheet would be a separate copy of the whole table.']],
   make(n){
-   const limit=[30,40,50,60,70,80][Math.floor(n/4)%6],delta=[0,-5,5,10][(n+Math.floor(n/8))%4],value=limit+delta,key='R'+(2+n%7),start=2+n%5;
-   if(n%4===3)return task('A table contains only R1 and '+key+'. What does an exact VLOOKUP for R9 return?',['#N/A','0%','The last battery reading'],'Look for the whole key in the first column.','Neither key is R9. An exact lookup with FALSE reports a missing match.','A missing row is different from a measured zero.','An exact match cannot select the nearest row.');
-   if(n%4===2)return task('IDs are in A'+start+':A'+(start+3)+' and battery values in column B. Which formula looks up D2 exactly and returns the battery?',['=VLOOKUP(D2,A'+start+':B'+(start+3)+',2,FALSE)','=VLOOKUP(D2,A'+start+':B'+(start+3)+',1,FALSE)','=VLOOKUP(D2,A'+start+':B'+(start+3)+',2,TRUE)'],'Count columns from the left within the range. Which setting requires an exact match?','Column B is second in this range. FALSE requires an exact match.','Index 1 returns the ID.','TRUE asks for approximate matching.');
-   const test=n%8<4?'>=':'>',launch=test==='>='?value>=limit:value>limit;
-   return task('The lookup for '+key+' gives E2 = '+value+'%. What does =IF(E2'+test+limit+'%,"Launch","Charge") show?',[launch?'Launch':'Charge',launch?'Charge':'Launch','#N/A'],'Read the comparison sign carefully. The first result is for true.',value+'% '+test+' '+limit+'% is '+(launch?'true, so use the first result, Launch.':'false, so use the second result, Charge.'),'The sign > excludes equality. The sign >= includes it.','A matching battery value was found.');
+   const r=3+n%7,fixed=n%2===0,formula='='+(fixed?'$B$2':'B2')+'*C2',answer=sheetMath.shift(formula,r-2);
+   return {q:'Copy '+formula+' from D2 to D'+r+'. Which formula appears?',options:[answer,formula,'='+(fixed?'B'+r:'$B$2')+'*C'+r],answer:0,hint:'Each row number moves unless it has a $ before it.',why:'C2 moves to C'+r+'. '+(fixed?'$B$2 stays fixed.':'B2 moves to B'+r+'.')+' The copy is '+answer+'.'};
   },
-  apply:'Create a table of three model rovers. Set one battery below your threshold, one exactly at it and one above. Predict the decisions and test an unknown ID.',
-  criteria:['Each rover has a unique ID in the first column.','The exact lookup returns the matching charge.','I tested equality and a missing ID separately.']
+  apply:'At a unit price of 6, use the model to compare the copied formula in D3 and D4. Record both formulas and costs, then explain why a dollar sign matters.',
+  criteria:['Both rows use the same price.','The quantities come from two different rows.','I explained why a blank price could give zero.']
  });
 })();

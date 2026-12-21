@@ -562,6 +562,96 @@
       "Rain in most months",
       "Long dry periods",
       "Consider the amount of water trees can access in different months."
+    ],
+    "Aerial photographs and GIS layers": [
+      "A house faces a fenced park. Where should a walking route to the park end?",
+      "At a gate reached by a path",
+      "At the nearest point on the fence",
+      "A short straight line can cross a barrier. Follow the paths to an entrance people can actually use."
+    ],
+    "China and the Yangtze": [
+      "From the inland factory, which way would a boat travel to reach the Yangtze delta?",
+      "Downstream towards the coast",
+      "Upstream towards the source",
+      "A delta lies near a river mouth. Trace the river towards Shanghai, then identify where to transfer the goods."
+    ],
+    "Geological time and rock layers": [
+      "In the upright cliff, is the middle sandstone older or younger than the limestone above it?",
+      "Older",
+      "Younger",
+      "Sediment accumulates on top of earlier deposits. Continue down through the layers to identify the oldest one."
+    ],
+    "Moving tectonic plates": [
+      "At 3 cm per year for one million years, what unit does the product 3 × 1,000,000 have?",
+      "Centimetres",
+      "Metres",
+      "The years cancel. Divide the result by 100 to reach metres, then by 1,000 to reach kilometres."
+    ],
+    "Earthquakes and volcanoes": [
+      "Two plates slide sideways but briefly lock. What builds up before they slip?",
+      "Strain in the rocks",
+      "A wide gap filled by rising magma",
+      "The locked edges resist movement. A sudden slip releases stored energy even where little magma forms."
+    ],
+    "Flooding and urban surfaces": [
+      "For equal rainfall, which route usually gets water to a stream sooner?",
+      "Over paving into drains",
+      "Through deep, dry soil",
+      "Water entering soil can be delayed. Compare the times to peak flow and think of another factor that affects them."
+    ],
+    "Glaciation and valley shapes": [
+      "Which cross-section matches the broad, flat floor and steep sides?",
+      "A U shape",
+      "A narrow V shape",
+      "The valley floor is much wider than the river. Consider what could have worn away both sides in the past."
+    ],
+    "Dhofar’s Khareef": [
+      "Which comparison tests whether the summer pattern near Salalah extends across Oman?",
+      "Salalah and Muscat in the same summer",
+      "Salalah in summer and winter",
+      "Keep the season the same and change the location. Add inland sites too before making a national claim."
+    ],
+    "From glacial times to today": [
+      "Which archive could provide climate clues from centuries before thermometer readings?",
+      "Layers in an ice core",
+      "A modern weather station log",
+      "Older ice traps evidence of past conditions. Compare it with a recent measured record where their dates overlap."
+    ],
+    "Population change and migration": [
+      "What is net migration if 40 people arrive and 55 leave?",
+      "−15",
+      "+15",
+      "Subtract departures from arrivals. Keep the minus sign when you add this change to births minus deaths."
+    ],
+    "Urbanisation and services": [
+      "Which fraction gives the urban share in the second year?",
+      "60,000 ÷ 150,000",
+      "60,000 ÷ 100,000",
+      "Use the urban count and national total from the same year. Turn both years’ fractions into percentages before comparing."
+    ],
+    "Transport, access and health": [
+      "For the quicker trip to the clinic, which pair of figures should you compare first?",
+      "40 minutes and 15 minutes",
+      "3 km and 8 km",
+      "Minutes measure journey time. A shorter route may take longer. Check whether waiting time is included."
+    ],
+    "Communities and shared places": [
+      "Which group could best explain a use of the park missed by a survey of drivers?",
+      "Children who play there and walk home",
+      "More drivers on the same route",
+      "More replies from one group may still miss other views. Ask people who use the green space in a different way."
+    ],
+    "Measuring development": [
+      "Which evidence in the example concerns health directly?",
+      "Life expectancy",
+      "Average income",
+      "Income can affect living conditions. Life expectancy measures how long people are expected to live. Compare education too."
+    ],
+    "Natural resources and energy choices": [
+      "Which calculation finds the daily electricity still required from another source?",
+      "80 − 50",
+      "80 + 50",
+      "The panels already supply part of the 80 units. Find the gap, then consider what happens on a cloudy day."
     ]
   }
 }

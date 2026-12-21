@@ -81,7 +81,7 @@
       "start",
       "C,D",
       "sci,cup7,dfe",
-      "An element contains a single type of atom. Its chemical symbol starts with a capital letter and may have a lower-case second letter. Some elements exist as molecules of identical atoms.",
+      "An element contains a single type of atom. Its chemical symbol starts with a capital letter and may have a lower-case second letter. Neon can exist as single atoms. Oxygen gas contains O₂ molecules. A common form of sulfur has S₈ rings. Each contains only one element.",
       "Which sample is an element, O₂ only or CO₂ only? Count the types of atom in each.",
       "O₂ is oxygen, an element with one type of atom. CO₂ contains carbon and oxygen, so it is a compound."
     ],
@@ -101,7 +101,7 @@
       "start",
       "C,D",
       "sci,cup7,dfe",
-      "A chemically pure sample contains one element or one compound. A mixture contains different substances together. A clear liquid may still be a mixture.",
+      "A chemically pure sample contains one element or one compound. A mixture contains different substances in proportions that can vary. Air and clear mineral water are both mixtures.",
       "A particle diagram contains six identical H₂O molecules. Another contains H₂O and dissolved oxygen molecules. Which represents a pure substance?",
       "The first. Every molecule is water. The second has two different substances and is a mixture."
     ],
@@ -191,7 +191,7 @@
       "build",
       "D",
       "dfe",
-      "Modern periodic tables arrange elements by atomic number. Rows are periods. Columns are groups. Members of a group often show similar chemical behaviour.",
+      "Modern periodic tables arrange elements by atomic number. Horizontal rows are periods. Vertical columns are groups. Atomic number counts protons in the nucleus. Members of a group often show similar chemical behaviour.",
       "Elements A and B are in the same group. C is next to A in its period but in another group. Which is the better first comparison for predicting A’s reactions?",
       "B. Members of one group often show related patterns of chemical behaviour. A test or further evidence would still be needed."
     ],
@@ -498,6 +498,132 @@
       "Acidic",
       "Alkaline",
       "Track the readings towards pH 7, then see where the next reading falls."
+    ],
+    "Gas pressure": [
+      "What changes on average when the gas particles become warmer?",
+      "Their speed increases",
+      "Their size increases",
+      "Faster particles collide with the walls more often in the same container. Consider the effect of each impact too."
+    ],
+    "Diffusion": [
+      "What has become equal when the colour looks even?",
+      "The average concentration in each region",
+      "The direction of every particle",
+      "Random motion continues. Equal concentrations allow as many particles to cross each way on average."
+    ],
+    "Identifying a substance": [
+      "How does the end of melting compare with the 52 °C reference?",
+      "It is 2 °C lower",
+      "It is 7 °C lower",
+      "Compare both ends of the measured range with 52 °C. A mismatch rules out one possibility without identifying the sample."
+    ],
+    "Solubility and saturation": [
+      "Which number is the maximum mass that can dissolve in this model?",
+      "30 g",
+      "38 g",
+      "The limit depends on the water quantity and temperature. Compare the limit with the total added."
+    ],
+    "Distillation and fresh water": [
+      "In what state does the water leave the hot part of the model?",
+      "Gas",
+      "Liquid",
+      "Water leaves as vapour. To collect it as a liquid, the design must allow a second change of state."
+    ],
+    "Chromatography": [
+      "Which spot position is shared by both inks?",
+      "5 cm",
+      "2 cm",
+      "Compare distances from the same start line. Matching spots suggest a common component, but further evidence would help."
+    ],
+    "Groups, periods and predictions": [
+      "Which direction should you follow to stay in the same group?",
+      "Up or down",
+      "Across a row",
+      "A group is a vertical column. Elements in a group often have related chemical properties."
+    ],
+    "Mendeleev and scientific predictions": [
+      "Which observation would be independent of the data used to build a pattern?",
+      "A later measurement of a new element",
+      "The original measurements used to fit it",
+      "A prediction can be tested against evidence unavailable when the pattern was proposed."
+    ],
+    "Choosing materials": [
+      "What does a stiff racquet frame resist?",
+      "Bending under a load",
+      "Every change in temperature",
+      "Stiffness describes resistance to changing shape under a force. Look for a component that reinforces the light frame."
+    ],
+    "Word and symbol equations": [
+      "How many oxygen atoms does 2CO represent?",
+      "2",
+      "1",
+      "The large 2 multiplies the whole formula CO. Count the oxygen from the separate O₂ as well."
+    ],
+    "Oxidation, combustion and decomposition": [
+      "How many starting compounds are shown in the model?",
+      "One",
+      "Two",
+      "Calcium carbonate is one compound. Compare that with the number of different products formed."
+    ],
+    "Exothermic and endothermic changes": [
+      "What temperature change did the surrounding water show?",
+      "A rise of 6 °C",
+      "A fall of 6 °C",
+      "Subtract the starting temperature from the final reading. Decide where the energy that warmed the water came from."
+    ],
+    "Catalysts": [
+      "Which quantity is the same in both rate calculations?",
+      "Mass of product",
+      "Time taken",
+      "Each model makes 20 g. Compare the time taken to make that same amount, then use mass divided by time."
+    ],
+    "Acids and metals": [
+      "Which extra product accompanies the salt when an alkali neutralises an acid?",
+      "Water",
+      "Hydrogen gas",
+      "Compare the predicted products with the gas in the virtual model. The salt alone cannot distinguish the two reactions."
+    ],
+    "Acidic and basic oxides": [
+      "What type of substance can neutralise an acid in this model?",
+      "A base",
+      "Another acid",
+      "Use the neutralisation evidence to identify the behaviour first. Then consider which oxides often show it."
+    ],
+    "Displacement and metal extraction": [
+      "According to this ranking, which metal is more reactive?",
+      "Iron",
+      "Copper",
+      "Read the order from more reactive to less reactive. The higher metal can displace the lower one from its compound."
+    ],
+    "The rock cycle": [
+      "Which event would be needed to form a rock by cooling molten material?",
+      "Melting first",
+      "Pressure alone",
+      "The limestone stayed solid. Look for a rock type formed by changes to minerals within a solid rock."
+    ],
+    "Air and the carbon cycle": [
+      "What share of the air remains after accounting for nitrogen and oxygen?",
+      "1%",
+      "99%",
+      "Add 78% and 21%, then subtract from 100%. Convert each share of 200 litres separately."
+    ],
+    "Climate and human activity": [
+      "Which record is better suited to deciding whether a trend is global?",
+      "Measurements from many regions",
+      "A longer record from one street",
+      "Global evidence needs wide geographic coverage. Choose a time span that also separates long-term change from short-term weather."
+    ],
+    "Recycling and limited resources": [
+      "Which value should be the denominator when calculating the share of demand met?",
+      "500 kg required",
+      "320 kg recovered",
+      "The full demand represents 100%. Divide the recovered amount by that total before converting to a percentage."
+    ],
+    "Evidence, graphs and unusual results": [
+      "What pattern do the readings at 10, 20 and 40 °C suggest?",
+      "A rise of about 4 g per 10 °C",
+      "A rise of about 4 g per 20 °C",
+      "From 20 to 40 °C the value rises by 8 g over two equal temperature steps. Estimate the middle value and compare it with the recorded one."
     ]
   }
 }

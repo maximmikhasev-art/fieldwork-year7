@@ -31,7 +31,15 @@ CHECK_LESSONS = r"""() => {
    click('.st-row[data-lab="'+s.id+'"]');
    fit('experiment');
    const r=state.studios.work[s.id];
-   for(const [i,c] of s.controls.entries()){
+   if(ownSheet.has(s.id)){
+     const fields=main.querySelectorAll('.fx-value');
+     check(fields.length>=4,'editable cells');
+     for (const btn of main.querySelectorAll('[data-fx-row]')){
+       btn.click();check(btn.getAttribute('aria-pressed')==='true' && get('#osheet-result').textContent,'formula bar');
+       fit('row '+btn.dataset.fxRow);changes++;
+     }
+     click('#fx-display');fit('formula view');click('#fx-display');
+   }else for(const [i,c] of s.controls.entries()){
      for(let k=1;k<c.choices.length;k++){
        const sel='[data-lab-change="'+i+'-'+k+'"]';
        click(sel);
@@ -53,7 +61,11 @@ CHECK_LESSONS = r"""() => {
      const q=s.make(r.set.items[j].n);
      fit('question '+j);
      const choose=answer=>{
-       if(q.options){
+       if(q.formula){
+         const input=get('#st-formula');
+         input.value=answer===q.answer?q.formula:'=1';
+         input.dispatchEvent(new Event('input'));
+       }else if(q.options){
          check(q.options.length===new Set(q.options).size,'duplicate options');
          click('[data-opt-index="'+answer+'"]');
        } else {

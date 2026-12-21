@@ -418,3 +418,16 @@ appearance();
 profilePanel();
 save();
 home(false);
+
+// A bookmark opens a lesson on this device using its current pupil.
+// Only the public lesson identifier is read from a shared link.
+function openLearningLink(){
+  const path=/^#(subject|studio)\/([a-z0-9-]+)$/.exec(location.hash);
+  if(!path)return;
+  const [,kind,key]=path;
+  if(kind==='subject'&&studioPacks.some(s=>s.subject===key))studios.handle({studioSub:key});
+  if(kind==='studio'&&studioPacks.some(s=>s.id===key))studios.handle({lab:key});
+  try{history.replaceState(null,'',location.pathname+location.search);}catch{}
+}
+window.addEventListener('hashchange',openLearningLink);
+openLearningLink();

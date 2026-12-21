@@ -43,10 +43,15 @@
    'Give the reader a place to stand. The platform and train fill the whole view.'],
   ['At my feet, a paper label hangs by a single thread from a scuffed brown suitcase.',
    'Begin a paragraph about the suitcase. “Single thread” makes the label seem fragile.'],
-  ['High above the case, both black hands of the station clock meet at a sharp angle.',
+  ['High above the case, the black hands of the station clock form a right angle.',
    'Begin the next paragraph with a position. “High above” moves the reader from the case to the clock.']
  ];
- const action=['I reach the station, buy a ticket and board the train.','I pick up the case, carry it on board and unpack.','The clock strikes nine. A guard blows a whistle and the train leaves.'];
+ const action=['I reach the station and buy a ticket.','I pick up the case and carry it on board.','The clock strikes nine. A guard blows a whistle and the train leaves.'];
+ const paragraphPlans=[
+  ['Across the bay, sails catch the dawn light.','A knot of rope rests at my feet.','A bell rings above my head.'],
+  ['The market fills the square.','Two bright scales cling to my sleeve.','At the far gate, a flag hangs still.'],
+  ['The yard lies empty in the heat.','A bent nail sticks out of the bench.','Beyond the fence, the hillside glows.']
+ ];
  const stills=[
   ['At the fish market','Silver scales glitter on the wet stone.','I choose a fish and take it home.','scales','glitter'],
   ['Under a railway bridge','A single drop clings to the rusted iron.','I cross the road and catch the bus.','drop','clings'],
@@ -58,9 +63,14 @@
   ['At the station','One button gleams on the guard’s coat.','The guard checks my ticket and waves me on.','button','gleams']
  ];
  add({
-  id:'english-focus',title:'Freeze the scene',goal:'Hold one moment still and shift the reader’s attention in three paragraphs.',
-  controls:[{label:'Camera position',choices:['Wide view','Suitcase','Clock']},{label:'What does time do?',choices:['Stay still','Move on']}],
+  id:'english-focus',title:'Describe one moment in three paragraphs',goal:'Start wide, zoom in and move to a new detail. Compare description with narration.',
+  controls:[{label:'View',choices:['Whole platform','Suitcase','Clock','Read all three']},{label:'What does time do?',choices:['Stay still','Move on']}],
   model([focus,moves]){
+   if(focus===3){
+    const parts=moves?action:views.map(v=>v[0]);
+    return scene(platform)+parts.map((part,j)=>show('<b>'+['1. Platform','2. Suitcase','3. Clock'][j]+'</b><br>'+part)).join('')+
+     '<p>'+(moves?'Buying, boarding and leaving happen in sequence. Choose “Stay still” to put all three paragraphs in a single moment.':'Each new paragraph changes the focus. The clock still shows nine.')+'</p>';
+   }
    const text=moves?action[focus]:views[focus][0];
    return scene(platform,['0 0 400 180','27 121 128 57.6','252 19 116 52.2'][focus])+
     show('<b>'+(moves?'Sequence of events':'Description')+'</b><br>'+text)+
@@ -70,14 +80,20 @@
    ['Set the time','Imagine a photograph taken at nine o’clock. The train, label and clock can all appear in one picture.'],
    ['Start wide','“Pale steam hangs over the platform.” The place is clear and the verb “hangs” holds the moment still.'],
    ['Move closer','Start a new paragraph. “A paper label hangs from my case.” Make it more precise with “by a single thread”.'],
-   ['Change focus','Start another paragraph. “Above me, the clock shows nine.” The viewpoint has changed while the time stays the same.']
+   ['Change focus','Start another paragraph. “Above me, the clock shows nine.” The viewpoint has changed while the time stays the same.'],
+   ['Check your paragraph breaks','Read your three paragraphs aloud. Mark ¶ before each new focus. Could a single photograph contain all the details?']
   ],
   make(n){
+   if([1,4,7].includes(n%16)){
+    const [wide,near,other]=paragraphPlans[(n%16-1)/3];
+    return prompt('Start with “'+wide+'” Which sentence could open a new paragraph that zooms in on a close detail?',
+     [near,other,'An hour later, I start my journey home.'],'Look for a small detail that could be within reach.','“'+near+'” brings the reader close to one object in the same moment.','This moves the focus upwards or into the distance. Try a detail you could touch.','An hour has passed. Hold the time still.');
+   }
    const [place,detail,story,noun,verb]=stills[n%stills.length],past=detail.replace(verb,({glitter:'glittered',clings:'clung',marks:'marked',sticks:'stuck',rests:'rested',runs:'ran',curls:'curled',gleams:'gleamed'})[verb]);
    if(Math.floor(n/stills.length)%2)return prompt('Which verb holds the detail in the present? “'+detail+'”',[verb,noun,'was'],'Find the word that describes what the subject does.','“'+verb+'” is the action or state of the '+noun+'. Its present form keeps the moment close.','“'+noun+'” names something you can see. It is a noun.','“Was” is a past form of “be”. Look in the sentence itself.');
    return prompt(place+', keep one moment still in the present tense. Which sentence fits?',[detail,story,past],'Try to fit everything into one photo. Then check the tense.','“'+verb+'” shows a visible detail in the present without moving to a later event.','The actions follow each other. This moves the story forward.','The detail works, but the verb places it in the past.');
   },
-  apply:'Describe a railway platform in three short paragraphs. Start with the whole place, move to something you could touch and finish with a sound. Keep the time at nine o’clock.',
+  apply:'Write three short paragraphs about the platform at nine. Begin with the whole place, zoom in on the suitcase and look up at the clock. Start a new paragraph each time you shift focus.',
   criteria:['I can point to a fresh focus in each paragraph.','I used a full sentence with a present-tense verb each time.','The reader could imagine all three details at the same instant.']
  });
  // Every sense can be described literally or with three different devices.
@@ -99,12 +115,13 @@
   ['The snow lies like a white blanket.','The snow is a white blanket.','The snow begs us to stay.','snow','white blanket','begs']
  ];
  add({
-  id:'english-images',title:'Make a reader feel it',goal:'Use a sense and a figure of speech to change the feeling of a sentence.',
+  id:'english-images',title:'Choose a simile, metaphor or personification',goal:'Explore each of the five senses and explain how a phrase affects the reader.',
   controls:[{label:'Which sense?',choices:senses},{label:'How will you describe it?',choices:styles}],
   model([a,b]){
    const s=images[a];
    const diagram=[[senses[a],s[4]],[s[4],'like',s[5]],[s[4],'becomes',s[5]],[s[4],'acts like a person',s[6]]][b];
-   return row(diagram)+show(s[b].replace([s[4],'like',s[5],s[6]][b],m=>mark(m)))+
+   const clue=[['white stripe of light','taps','rough','heavy scent','sharp'][a],'like',s[5],s[6]][b];
+   return row(diagram)+show(s[b].replace(clue,m=>mark(m)))+
     '<p>'+['A literal sentence states what the narrator senses. Try comparing it to something familiar.','“Like” links the two images. The comparison suggests something '+s[7]+'.','A metaphor describes one thing as another. The image of '+(['a ribbon','a drum roll','sandpaper','a thick curtain','a tiny needle'][a])+' suggests something '+s[7]+'.','“'+s[6]+'” gives something a human action. This can make it seem '+s[8]+'.'][b]+'</p>';
   },
   steps:[
@@ -143,11 +160,11 @@
  const upper=s=>s[0].toUpperCase()+s.slice(1);
  const lower=s=>s[0].toLowerCase()+s.slice(1);
  add({
-  id:'english-clauses',title:'Repair the sentence',goal:'Separate complete thoughts and control capital letters, punctuation and tense.',
+  id:'english-clauses',title:'Repair a sentence',goal:'Find the verb, fix a comma splice and check capital letters and tense.',
   controls:[{label:'Scene',choices:['Whistle','Wave','Doors']},{label:'Join the thoughts',choices:['Comma alone','Full stop','Comma and “and”','When','Semicolon','Dash']},{label:'Time',choices:['Present','Past','Mixed']}],
   model([i,b,t]){
    const [a,now,then,c,now2,then2]=clauses[i],first=t===1?then:now,last=t===0?now2:then2;
-   const meaning=['A comma alone cannot join two independent clauses here. Try a full stop.','The full stop gives each thought its own sentence. Capitalise the start of both.','“And” links two independent clauses in one sentence.','“When” makes the first part depend on the rest. Add the main clause after the comma.','A semicolon links two closely related independent clauses. The second begins with a lower-case letter here.','The dash gives the second thought a sudden, emphatic entrance.'][b];
+   const meaning=['This is a comma splice. Both parts can stand alone, so a comma by itself is too weak. Try a full stop.','The full stop gives each thought its own sentence. Capitalise the start of both.','“And” links two independent clauses in one sentence.','“When” makes the first part depend on the rest. The main clause after the comma completes it.','A semicolon links two closely related independent clauses. The second begins with a lower-case letter here.','The dash makes the second event feel sudden.'][b];
    const joined=(b===3?'When '+lower(a):a)+' '+mark(first)+[', ','. ',', and ',', ','&#59; ',' — '][b]+(b===1?upper(c):c)+' '+mark(last)+'.';
    return row([a+' '+first,upper(c)+' '+last])+show(joined,b===0||t===2?'#933817':sea)+'<p>'+meaning+' '+['Both actions happen now.','Both actions happened in the past.','The time switches without a reason. Set both verbs in the same tense.'][t]+'</p>';
   },
@@ -181,7 +198,7 @@
  const contracts=[['cannot','can’t'],['does not','doesn’t'],['it is','it’s'],['was not','wasn’t'],['they are','they’re'],['we are','we’re'],['you have','you’ve'],['I am','I’m']];
  const animals=[['dog','tail'],['owl','wing'],['fox','paw'],['cat','ear'],['camel','head'],['otter','nose'],['eagle','beak'],['turtle','shell']];
  add({
-  id:'english-apostrophes',title:'Who owns the missing mark?',goal:'Decide when an apostrophe shows ownership or missing letters and when to leave it out.',
+  id:'english-apostrophes',title:'Place the apostrophe',goal:'Decide when an apostrophe shows ownership or missing letters and when to leave it out.',
   controls:[{label:'Choose a job',choices:['Sailor','Pilot','Baker','Rider']},{label:'Meaning',choices:['Two people','One owner','Two owners','Shorten words','Its or it’s']}],
   model([i,b]){
    const [person,thing]=possessions[i],many=b===0||b===2;
@@ -195,7 +212,8 @@
     ['is + not','The '+person+' isn’t here.','“Isn’t” means “is not”. The apostrophe stands in for the missing o.'],
     ['it is ↔ it’s','It’s '+(thing==='apron'?'an ':'a ')+thing+'. Its colour is blue.','Test both with “it is”. Only the first works. “Its” shows belonging.']
    ][b];
-   const count=b===3?0:many?2:1;
+   const count=b===3||b===4?0:many?2:1;
+   if(!count)return row(b===3?['is','not','isn’t']:['it is','it’s','its colour'])+show(mark(signs[0])+'<br>'+signs[1])+'<p>'+signs[2]+'</p>';
    const visual=scene(box(0,0,400,114,'#d9ede6')+repeat(count,j=>worker(116+84*j,j?'#b4543c':sea))+
     '<g transform="translate(306 25)">'+box(-47,0,94,62,ink,8)+
     '<text text-anchor="middle" fill="#ffdc91" y="43" font-size="34" font-weight="bold">'+['s','’s','s’','n’t','its'][b]+'</text></g>','0 0 400 114');
@@ -240,29 +258,43 @@
   ['I grip the rope until its pattern appears on my palm.','pattern appears on my palm','The narrator is holding on tightly.','The pressure leaves a visible mark on the hand.','The rope is definitely new.','The narrator has let the rope fall.'],
   ['Three damp coats drip onto the tiles.','damp','The coats are still wet.','The adjective “damp” and the verb “drip” both suggest moisture.','The coats have just dried.','The tiles must be red.']
  ];
+ const edits=[
+  ['I am nervous.','My thumb creases the edge of the envelope.','I feel very, very nervous.','I am nervous and I was scared.','The verb “creases” shows what the thumb does to the paper.'],
+  ['It is dark.','Only a sliver of light slips beneath the door.','It is very dark here.','I flicked a switch and left the house.','“Sliver” tells us how little light reaches the room.'],
+  ['The room is cold.','A thin skin of ice covers the water in my cup.','The room is cold and chilly.','I left the room and found a coat.','The ice gives a visible sign of the cold.'],
+  ['I am excited.','My heels drum against the chair.','I am excited and thrilled.','I grinned and ran outside.','“Drum” lets the reader hear the restless tapping.']
+ ];
  add({
-  id:'english-redraft',title:'From evidence to redraft',goal:'Explain how a phrase works, then improve a line of your own imaginative writing.',
-  controls:[{label:'Wartime diary at home',choices:['Silence','Missing home','Waiting','Hope']},{label:'Read as an editor',choices:['First draft','Look for evidence','Explain the effect','Redraft']}],
+  id:'english-redraft',title:'Find evidence and redraft',goal:'Quote a phrase, explain its effect and improve one sentence of your own.',
+  controls:[{label:'Detail in a wartime diary',choices:['Silence','Missing home','Waiting','Hope']},{label:'Read as an editor',choices:['First draft','Find evidence','Explain the effect','Compare drafts']}],
   model([i,b]){
    const [early,model,quote,device,effect,revised,focus]=drafts[i];
    const text=[early,model.replace(quote,mark(quote)),model.replace(quote,mark(quote)),revised][b];
    const guide=['The idea is clear. Which detail could help a reader experience it?', 'Notice the '+device+'. Read the highlighted words aloud. What do they suggest?', 'The '+device+' in “'+quote+'” gives a clue. '+effect,focus+' Compare this version with the first draft.'][b];
-   return '<p><b>Original diary exercise · A child at home during wartime</b></p>'+show(text)+'<p>'+guide+'</p>';
+   if(b===3)return '<b>Before</b>'+show(early)+'<b>After</b>'+show(revised)+'<p>'+guide+'</p><p>Which words changed what you could picture or hear?</p>';
+   return '<p><b>Original diary practice for readers of War Horse</b></p>'+show(text)+'<p>'+guide+'</p>';
   },
   steps:[
    ['Read for a clue','“My fingers twist the corner of the envelope into a hard little point.” The narrator has a letter. What suggests a feeling?'],
    ['Quote a precise word','Choose “twist”. Name it as a verb. Copy only as much as you need.'],
    ['Explain the link','The verb “twist” makes me picture restless hands. The narrator may be nervous about the news. The words give a clue without telling us what is inside.'],
    ['Redraft and compare','Begin with “The envelope is still sealed.” The short sentence delays the news. Read both versions aloud and decide what works.'],
+   ['Respond to feedback','Name two strengths and point to the words that show them. Pick two improvements. You could correct a change of tense and replace a vague verb.'],
    ['Set your next target','For example, “I will show hope through one object. I will know it works if a reader can explain the clue.”']
   ],
   make(n){
-   const [text,phrase,claim,reason,a,b]=evidence[n%evidence.length];
-   if(Math.floor(n/evidence.length)%2)return prompt('“'+text+'” Which explanation uses the wording to support this reading? '+claim,
+   if(n%3===2){
+    const [plain,revision,repeat,shift,reason]=edits[Math.floor(n/3)%edits.length];
+    return prompt('Redraft “'+plain+'” Which version shows the idea through a precise detail in the present tense?',
+      [revision,repeat,shift],'Can you see or hear the new detail? Check the tense too.',reason,
+      'The same idea has been repeated. Give the reader something to picture.','The tense changes to the past. Try a present-tense description.');
+   }
+   const [text,phrase,claim,reason,a,b]=evidence[(n-Math.floor(n/3))%evidence.length];
+   if(n%2)return prompt('“'+text+'” Which explanation uses the wording to support this reading? '+claim,
     [reason,'The quotation includes the words “'+phrase+'”.','This is an interesting detail and makes the piece better.'],'Choose the line that says how the evidence supports the idea.','“'+phrase+'” supports this reading. '+reason,'This identifies evidence but leaves the reader to work out the link.','This gives praise. Explain which detail creates the effect and how.');
    return prompt('“'+text+'” Which reading is best supported by the wording?',[claim,a,b],'Find words that support each possible idea. Reject anything the text leaves unknown.','“'+phrase+'” is the clue. '+reason,'Check whether the writer gives evidence for that exact claim.','A possibility needs a clue. Read the action or description again.');
   },
-  apply:'After studying War Horse, invent a young person waiting at home for news during wartime. Write a present-tense diary paragraph showing a difficulty and a hope. Copy your strongest phrase and explain its effect. Rewrite one weaker sentence alongside the original, then set yourself a target.',
-  criteria:['I chose a detail that fits the period and the narrator’s viewpoint.','I can name two strengths and quote evidence for them.','I checked capitals, tense, apostrophes, spelling and sentence endings.','I can explain my revision and name one further change to try.']
+  apply:'Write one present-tense paragraph about waiting for news, or use your own draft. Keep the first version. In the redraft, improve one weak sentence. Finish with “The word … makes the reader … because …”.',
+  criteria:['I found two strengths and can quote the words that show them.','I chose two improvements and made at least one change.','I checked capitals, tense, apostrophes, spelling and sentence endings.','I can explain how the new sentence works and how I will check my next target.']
  });
 })();

@@ -6,13 +6,16 @@ import vm from 'node:vm';
 const root = new URL('../year7/', import.meta.url);
 const studioPacks = [];
 const context = vm.createContext({studioPacks});
+for (const file of ['sheetMath.js','ownSheet.js','term.js','topicLinks.js']) {
+  vm.runInContext(readFileSync(new URL(file, root), 'utf8'), context, {filename: file});
+}
 for (const file of readdirSync(root).filter(f => /^studio[A-Z].*\.js$/.test(f))) {
   vm.runInContext(readFileSync(new URL(file, root), 'utf8'), context, {filename: file});
 }
 
 test('studio identifiers, steps and subject coverage', () => {
   assert.equal(new Set(studioPacks.map(s => s.id)).size, studioPacks.length);
-  assert.ok(studioPacks.length >= 44);
+  assert.ok(studioPacks.length >= 58);
   const subjects = new Set(studioPacks.map(s => s.subject));
   assert.equal(subjects.size, 11);
   for (const subject of subjects)
@@ -54,4 +57,39 @@ test('replay questions have explanations, valid keys and distinct first rounds',
     }
     assert.equal(first.size, 6, s.id);
   }
+});
+
+test('class-only practice separates upcoming lessons and further practice', () => {
+  const [mapped, revision] = vm.runInContext("[term.pool('all'),term.review('all')]",context);
+  assert.equal(new Set(mapped.map(s=>s.id)).size,50);
+  assert.equal(revision.length,48);
+  assert.equal(revision.filter(s=>s.subject==='ict').map(s=>s.id).join(' '),
+    'ict-cells ict-formulas ict-functions ict-charts');
+  assert.ok(!mapped.some(s=>s.subject==='arabic'||['ict-design','ict-files','ict-copy','species-key'].includes(s.id)));
+  assert.equal(new Set(mapped.map(s=>s.subject)).size,10);
+});
+
+test('written spreadsheet exercises reject constants and test the same formula on different inputs', () => {
+  const check = vm.runInContext('ownSheet.check',context);
+  let checked=0;
+  for(const s of studioPacks.filter(s=>s.subject==='ict')){
+    for(let i=0;i<100;i++){
+      const q=s.make(i);
+      if(!q.formula)continue;
+      assert.equal(check(q,q.formula),'',q.formula);
+      assert.ok(check(q,'='+q.answer),q.q);
+      assert.ok(check(q,String(q.answer)),q.q);
+      checked++;
+    }
+  }
+  assert.equal(checked,268);
+  const get=id=>studioPacks.find(s=>s.id===id).make(0);
+  const times=get('ict-formulas');
+  assert.equal(check(times,'=c6*b6'),'');
+  assert.equal(check(times,'=PRODUCT(B6:C6)'),'');
+  assert.ok(check(times,'=B6×C6'));
+  assert.ok(check(times,'=B6+B6+B6'));
+  assert.ok(check(get('ict-functions'),'=SUM(B2:B4)'));
+  assert.ok(check(get('ict-if'),'=IF(B2>10,"Yes","No")'));
+  assert.ok(check(get('ict-lookup'),'=VLOOKUP(D2,A2:B4,2,FALSE)'));
 });

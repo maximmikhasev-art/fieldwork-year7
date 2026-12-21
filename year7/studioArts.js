@@ -109,8 +109,8 @@
    ['A pupil says a painting must be Cubist because it uses three colours. Which evidence is stronger?','A front and side view joined in angular planes','A bright red background','A realistic shadow','Look for a change in how the object is seen.','The number of colours is a design choice. Fragmented views give stronger evidence for a Cubist approach.'],
    ['You want a tiny yellow piece to stand out. Which background gives a strong light–dark contrast?','Deep navy','Pale cream','Light yellow','Compare how light each colour appears.','A light shape against a dark field has a strong contrast in value.']
   ]),
-  apply:'Make a small composition from two views of a cup or bottle. Use three colours, overlap at least two shapes and change one size. Explain which two views you joined.',
-  criteria:['Both viewpoints leave a visible clue.','I split and overlapped shapes.','I used at least three colours.','I can explain one design choice.']
+  apply:'Combine front and top views of a cup. Name the shapes you used. Point to one shape you enlarged and one that you overlapped. Explain what makes your drawing Cubist.',
+  criteria:['Both viewpoints leave a visible clue.','I split, resized and overlapped shapes.','I used at least three colours.','I explained one feature of Cubism in my drawing.']
  });
  function gallery([object,style,clue]){
   const faceted=style===1;
@@ -145,7 +145,7 @@
   steps:[['Locate the movement','Cubism developed in France around 1907. Two key artists were Pablo Picasso, a Spanish artist (1881–1973), and Georges Braque, a French artist (1882–1963).'],
    ['Record what you see','In the fragmented guitar study, five pale lines cross blocks of colour. Anyone looking can check that observation.'],
    ['Suggest an effect','I think the tilted shapes suggest movement because their edges point in several directions. Another viewer may see it differently.'],
-   ['Compare two works','For a research page, find two works by one artist in a museum collection. Record artist, title, year and source. Compare a specific feature in each.']],
+   ['Compare two works','Use your class images of Three Musicians by Picasso (1921) and Houses at L’Estaque by Braque (1908). Find one recognisable object and one shape in each. How do the colours differ?']],
   make:questions([
    ['Which label is accurate for Pablo Picasso?','Spanish artist, 1881–1973','French artist, 1882–1963','Spanish artist, 1907–1921','An artist’s lifetime is longer than the early years of the movement.','Picasso was Spanish. His lifetime ran from 1881 to 1973.'],
    ['Which artist helped Picasso develop Cubism?','Georges Braque','Claude Monet','Vincent van Gogh','Look for the French artist born in 1882.','Georges Braque and Pablo Picasso developed Cubism in France.'],
@@ -155,8 +155,58 @@
    ['Which note directly compares two works?','Both use circles, but only one repeats them along the edge.','One is on my favourite page.','The first picture has circles.','Look for information about both works.','The comparison identifies a shared shape and one difference in its placement.'],
    ['Which record would help a reader locate the work again?','Artist, title, date and museum source','Only the colours','Your rating out of ten','Imagine searching the collection.','The maker, title and date identify the piece. The museum tells a reader where to check.']
   ]),
-  apply:'Plan a Picasso sketchbook page. Give his nationality, dates and a short definition of Cubism. Use two works from your class resources or a museum collection. Add a thumbnail or source for each, an observation and a comparison.',
-  criteria:['My dates and artist match.','I gave two titles and sources.','I explained a visible feature in each.','I compared the works.']
+  apply:'Compare two views of the guitar or village. Label one feature that makes a single viewpoint clear. Find one edge that changes in the fragmented study. Explain how the change affects what you notice.',
+  criteria:['I named the subject.','I compared the same detail in both studies.','I described a visible change.','I explained an effect on me as a viewer.']
+ });
+
+ // Pupils practise observing with original drawings. Their research evidence
+ // must come from the actual works they select for their sketchbooks.
+ function research([focus,method,explain]){
+  const panel=(x,b)=>{
+   const ground=box(0,0,188,162,b?'#133d54':'#f7dcaa',6);
+   const field=shape(b?'#266882':'#d48b59','M0 105L188 86V162H0Z');
+   const leaf=b?shape('#95c971','M103 23L131 13L115 36H99Z',ink):
+    shape(sea,'M101 28Q113 7 134 17Q125 36 101 28Z',ink);
+   const stem=line(ink,'M99 44L104 21',6);
+   const fruit=b?shape(gold,'M48 67L73 35L97 42L131 31L147 78L126 125L68 124Z',ink,3)+
+      shape('#ff8c40','M48 67L84 79L68 124Z',ink)+shape(ivory,'M84 79L131 31L147 78Z',ink):
+     shape(red,'M97 45C44 15 31 117 82 126Q97 122 112 126C155 126 161 20 97 45Z',ink,3)+
+     line(ivory,'M66 71Q64 57 80 54',5);
+   const dish=oval(98,122,78,21,ivory,ink,3)+oval(98,121,59,11,'#b4cec0',ink,2);
+   const highlight=(b?[[127,70,34],[103,78,28],[90,116,32]]:[[61,81,33],[80,78,24],[87,115,29]])[focus];
+   return group(x,6,1,ground+field+stem+leaf+(b?fruit+dish:dish+fruit)+
+    (method?oval(...highlight,highlight[2],'none',ivory,6)+oval(...highlight,highlight[2],'none',ink,2):'')+
+    box(7,8,26,24,ink,4)+text(20,25,ivory,b?'B':'A'));
+  };
+  const observation=['A has a curved outline. B has straight edges meeting at corners.','The red apple in A sits against warm orange. In B, yellow sits against deep blue.','In A the apple hides the plate rim. In B the rim crosses the apple.'][focus];
+  const effect=['The corners in B make me look at the separate pieces.','The stronger contrast draws my eye to B first.','The overlap makes the plate in B seem closer to me.'][focus];
+  return plate(box(0,0,400,174,ink)+panel(8,false)+panel(204,true),
+   '<b>Original practice sketches.</b> '+(method?observation:'Compare A with B. Where can you see a change in '+['outline','colour contrast','which edge is hidden'][focus]+'?')+
+    (explain?' <b>One possible reading.</b> '+effect:' What effect does it have on you?'),174);
+ }
+ studioPacks.push({
+  id:'art-research',subject:'art',title:'Build a Picasso research page',goal:'Compare two pictures. Support each opinion with a visible detail.',
+  controls:[control('Compare','Shape','Colour','Overlap'),control('Evidence','Look first','Mark the clues'),control('Your response','Think first','Example opinion')],
+  model:research,
+  steps:[
+   ['Make an artist label','Pablo Picasso was a Spanish artist who lived from 1881 to 1973. He and Georges Braque developed Cubism in France around 1907.'],
+   ['Describe the idea','In your own words, explain how artists can split an object into geometric shapes and combine different viewpoints in one work.'],
+   ['Check both images','Use two actual Picasso works in your sketchbook. Three Musicians (1921) is one option. The classroom comparison Houses at L’Estaque is by Braque. Find a second Picasso image. Check its artist, title, date and source.'],
+   ['Make two notes','Write one observation beside each image. Name a shape, its position and a colour. Then explain its effect. The apple drawings above are practice examples only.'],
+   ['Test the comparison','Point to the visible evidence for each claim. If you could swap your captions without changing their meaning, add a more precise detail.']
+  ],
+  make:questions([
+   ['Which pair fits a page asking for two works by Picasso?','Two separate works with Picasso named as the artist','One Picasso and one Braque','A portrait photograph of each artist','Look at the artist field on both labels.','The brief asks for two different works made by the same artist.'],
+   ['Which caption identifies Three Musicians correctly?','Pablo Picasso, 1921','Georges Braque, 1908','Pablo Picasso, 1881','Separate the year of a work from the artist’s birth year.','Picasso made Three Musicians in 1921. He was born in 1881.'],
+   ['Who made Houses at L’Estaque (1908)?','Georges Braque','Pablo Picasso','The photographer of the page','Check the artist label beside the houses.','This work is by Braque. It makes a useful comparison with Picasso.'],
+   ['Which observation can a classmate check directly?','A yellow strip covers a blue corner.','The artist was in a hurry.','The blue feels lonely.','Choose something you can point to.','A colour, position and overlap can all be checked in the image.'],
+   ['Which caption explains an effect using evidence?','The repeated triangles lead my eye towards the cup.','The painting has a date.','I really like art.','Find a feature and what it does for the viewer.','The triangles are visible and the viewer describes where their eye goes.'],
+   ['Which detail suggests several viewpoints?','A circular rim from above joined to a side view','The entire page is blue','The object is very small','Imagine where you would stand to see each part.','Looking straight down reveals the circular rim. Looking from the side reveals the height.'],
+   ['Which detail helps someone find your second picture again?','Its title and the museum collection','The colour of your pencil','The size of the page','Think of a reader checking your source.','The museum and title help a reader locate the original record.'],
+   ['How can you strengthen “Both pictures use colour”?','Identify the brightest area in each and compare where you looked first.','Repeat the sentence.','Remove the second picture.','Compare the same feature in both works.','A colour, location and effect make your comparison specific.']
+  ]),
+  apply:'Draft your Picasso page here. Use the left and right halves for two thumbnails. Put two actual artwork images in your sketchbook. Write a caption and a separate observation for each. Finish with one comparison.',
+  criteria:['I included Picasso’s name, nationality and dates.','I explained Cubism in my own words.','I chose two Picasso images and recorded titles and sources.','I supported both observations with details I can see.']
  });
 
  // A miniature silent stage, with articulated hands, gait and eye-lines.
@@ -276,10 +326,10 @@
    ['Which direction makes a chase safe to repeat?','Separate lanes, running on the spot and a shared stop cue','Race through the audience','Grab the partner’s arm for real','The illusion comes from timing and posture.','Agreed places and cues make the action repeatable. Each actor controls their own movement.'],
    ['Which note turns a drawing into a useful rehearsal plan?','Freeze with both hands raised so the audience notices the empty string.','This part is great.','Something happens here.','Choose an action linked to its intended effect.','A specific position, technique and purpose tell performers what to do and why.'],
    ['A plan includes tableaux in frames 1 and 3. The brief asks for at least three. What would complete the minimum?','Add a held pose in frame 5','Write a third dialogue card','Repeat the title','A tableau is a composed still picture.','The extra held pose makes three tableaux. A placard alone is not a posed group.'],
-   ['Six frames share a three-minute performance equally, including changes. What is the average time per frame?','30 seconds','50 seconds','18 seconds','Convert minutes to seconds first.','Three minutes is 180 seconds. Divide 180 by 6 to get 30 seconds per frame. Actual timings can vary.'],
+   ['A rehearsal lasts three minutes before the scene changes. What should the director try?','Trim repeated business and rehearse the changes.','Rush every placard so nobody can read it.','Ignore the changes when timing the show.','The time limit includes the whole performance.','Keep the pauses that help viewers follow the story. Plan how everyone moves between frames.'],
    ['The same surprise lands on a different hat at the end. Which part of the story has changed?','The resolution','The opening setting','The first obstacle','Look at the moment when the problem is settled.','The resolution shows what finally happens. The original problem can stay the same.']
   ]),
-  apply:'Sketch six frames for your own silent comedy. Choose a runaway object or a mysterious delivery. Plan three or four acting roles, a safe chase, three tableaux, written cards and an ending the audience can spot before the cast.',
+  apply:'Sketch six frames for your own silent comedy. Plan three or four roles, a mimed chase and a comic ending. For each frame, note who stands where, what changes, a physical skill, a technique and any placard. Mark three tableaux.',
   criteria:['All six frames include action and positioning.','Each role has a clear physical signature.','I planned a safe chase and three still pictures.','My ending changes what viewers expect.']
  });
  function cue([type,card,beat,action]){
@@ -313,5 +363,76 @@
   ]),
   apply:'Plan a narrative card, a dialogue card and a written sound. Add one precise silent response to each. Explain which PIGES choice suits your character, why a moment is funny and what to rehearse. Try a different pause.',
   criteria:['I used three kinds of card.','I matched a silent reaction to the sound word.','I justified an effect on viewers.','I chose something to refine.']
+ });
+
+ // Example rehearsal plans. The six scenes take 150 seconds altogether.
+ // Five transition gaps contribute to the total. This is a planning tool,
+ // with no live timer or imposed pace.
+ const rehearsalTimes=[20,20,25,30,30,25];
+ const scripts=[
+  {name:'The Disastrous Waiter',cast:['Waiter','Guest','Manager'],frames:[
+    [[1,0,0],'First shift','The waiter polishes an imaginary table. The guest and manager watch.','Stand tall and repeat the polishing gesture. Hold tableau 1 to show pride.'],
+    [[2,1,0],'“Again!”','The guest sends back the imaginary dish.','The guest points. The waiter keeps smiling but stiffens. Let the audience spot the change.'],
+    [[4,0,0],'','A jar refuses to open.','Keep both hands the same distance apart. Repeat the twist with growing effort.'],
+    [[2,2,2],'CRASH!','Everyone follows a falling tray with their eyes.','Mime the fall with empty hands. Freeze together for tableau 2 to show shock.'],
+    [[3,0,3],'','The manager follows the waiter. The guest calmly carries on eating.','Mime a chase in separate places. Use a shared stop cue. The still guest makes the rush look funnier.'],
+    [[1,2,1],'','The manager serves an imaginary meal to the waiter.','Reverse the roles for a surprise. Hold tableau 3. Invent a different last image.']
+   ]},
+  {name:'The Poor Wretch',cast:['Tenant','Landlord','Helper'],frames:[
+    [[4,0,0],'A cold evening','The tenant shivers. The landlord and helper wait outside.','Mime a cold draught. Hold tableau 1 so the audience sees the contrast between the two groups.'],
+    [[1,0,0],'','The tenant checks an empty cupboard.','Hold the imaginary shelf at the same height. Look twice to show disbelief.'],
+    [[2,1,2],'KNOCK!','A knock interrupts an imaginary supper.','The tenant freezes halfway through a gesture. Hold tableau 2 to create suspense.'],
+    [[4,1,0],'“Rent?”','The landlord asks for payment. The tenant turns out empty pockets.','Repeat the pocket search more slowly. The helper starts to sympathise.'],
+    [[3,3,1],'','The helper points the wrong way while the tenant escapes.','Mime the escape on the spot in separate lanes. Stop on a shared cue. Nobody touches another actor.'],
+    [[1,2,1],'','The helper offers the tenant supper. The landlord finds an empty plate.','Freeze in tableau 3 to let viewers notice the reversal. Invent another rescue or surprise.']
+   ]}
+ ];
+ function rehearse([story,index,gapChoice]){
+  const script=scripts[story],[pose,words,action,skill]=script.frames[index];
+  const gap=[2,5,8][gapChoice],total=rehearsalTimes.reduce((a,b)=>a+b,0)+gap*5;
+  const cast=script.cast.map((role,j)=>{
+   const x=[81,202,323][j];
+   return actor(x,170,.93,[red,sea,'#654a93'][j],pose[j],j>0&&index!==4)+
+    box(x-54,174,108,24,ink,6)+text(x,191,ivory,role,15);
+  }).join('');
+  const setting=box(0,0,400,208,story?'#bcd4e4':'#f3d8ac')+
+   repeat(9,i=>line(story?'#e2eff6':'#ffe9cb',`M${i*50} 0v148`,2))+
+   box(0,145,400,63,'#c99463')+line(ink,'M0 144H400')+
+   (story?box(153,9,94,134,'#58757c',3)+box(160,17,80,123,'#96b4b6')+oval(225,80,4,4,gold):
+    repeat(3,i=>group(81+121*i,0,1,line(ink,'M0 0V19')+shape(sea,'M-23 38L-7 19H7L23 38Z',ink))));
+  const card=words?box(88,9,224,38,ink,6)+text(200,35,ivory,words,21):'';
+  const strip=rehearsalTimes.map((t,j)=>box(6+65*j,215,59,40,j===index?gold:'#315163',5)+
+    text(35+65*j,232,j===index?ink:ivory,j+1,14)+text(35+65*j,249,j===index?ink:ivory,t+' s',15)).join('');
+  const timing=total>180?'Over by '+(total-180)+' seconds. Try a shorter change between frames.':
+   (180-total)+' seconds spare. Can everyone read the placards?';
+  return plate(box(0,0,400,264,ink)+setting+cast+card+strip,
+   '<b>'+script.name+' · '+beats[index]+' ('+rehearsalTimes[index]+' s)</b><br>'+action+' '+skill+
+   (words?' Show the written card '+words+' in silence.':' No card is needed here.')+
+   '</p><p><b>Whole show · '+total+' of 180 seconds.</b> Six scenes take 150 s. Five changes add 5 × '+gap+' s. '+timing,264);
+ }
+ studioPacks.push({
+  id:'drama-rehearsal',subject:'drama',title:'Rehearse a silent comedy',goal:'Plan six scenes and their transitions within three minutes. Make the ending your own.',
+  controls:[control('Story',...scripts.map(s=>s.name)),control('Frame','1','2','3','4','5','6'),control('Time for each scene change','2 s','5 s','8 s')],
+  model:rehearse,
+  steps:[
+   ['Plan the cast','Choose a story. Use role labels for three or four performers and give each a personality and a recognisable action. A fourth performer could be a chef or rescuer. You can draft all roles alone.'],
+   ['Draw the six frames','Show the opening, problem, complication, build-up, climax and ending. Use stick figures to mark positions. For each sketch, add the action, a technique, a physical choice and any written card.'],
+   ['Give a cue','Try a written KNOCK! The tenant raises both shoulders and stops mid-bite. Hold the pose. A sudden pause after steady movement can make viewers expect trouble.'],
+   ['Keep the action silent','Mime everything with empty hands. Use no speech, narration or vocal effects. Agree separate spaces and a stop cue. Never grab, push, trip or tie anyone.'],
+   ['Refine one transition','Watch from the audience side. Check visible faces, a clear handover between scenes and enough time to read. Rehearse your five changes inside the three-minute limit.'],
+   ['Explain a decision','Describe how your PIGES choice shows personality. Explain why one moment is funny or tense. Name one change to rehearse. As an extension, suggest where instrumental music might pause.']
+  ],
+  make:questions([
+   ['The waiter is trying to hide panic. Which contrast shows it?','A fixed smile with trembling hands','A spoken explanation','A blank stage','Consider the face and hands together.','The smile suggests control. The shaking hands reveal panic.'],
+   ['What makes a silent KNOCK! convincing?','Hold up the card and stop mid-bite.','Bang a door loudly.','Say the word quietly.','Use only what the audience sees.','A written sound word and the sudden pause communicate an interruption.'],
+   ['How can the landlord appear powerful without contact?','Stand tall as the tenant takes a smaller pose.','Push the other performer.','Give a loud order.','Compare the two postures.','The contrasting postures communicate status while each actor controls their own movement.'],
+   ['A three-minute plan takes 190 seconds. Which change saves exactly ten seconds?','Shorten five scene changes by two seconds each.','Cut one second from each change.','Lengthen each pause.','Compare 190 seconds with 180.','Five changes each save two seconds. The new plan takes 180 seconds.'],
+   ['Why place a tableau just after the tray falls?','Viewers can compare three different reactions.','The cast can discuss the next scene aloud.','It removes the need for an ending.','Consider what viewers can inspect while the action stops.','A held group picture gives the audience time to read the faces.'],
+   ['Which revision keeps an imaginary jar believable?','Keep the same width while turning the lid.','Change its size on every twist.','Describe the jar out loud.','Watch both hands.','Keeping the gap consistent gives the imaginary jar a stable shape.'],
+   ['Which cue lets a chase end together?','Both actors freeze when the guest lifts a hand.','Each actor guesses a stopping time.','One actor catches the other by the arm.','Choose a shared visible signal.','Both performers can see the same cue and stop independently.'],
+   ['What makes a rehearsal note useful?','Hold the card longer so the last row can read it.','Everything needs work.','No changes.','Find a change and its intended effect.','An action and an audience reason give the cast something specific to test.']
+  ]),
+  apply:'Sketch six frames for The Poor Wretch or The Disastrous Waiter. Give your version a title and a new ending. Use role labels only. Add action, position, technique, PIGES and cards for each frame. Explain your funniest or most tense choice and one rehearsal goal.',
+  criteria:['Three or four characters have recognisable personalities.','I planned a silent, contact-free chase or escape and three purposeful tableaux.','I used narrative, dialogue and sound-word cards with visible reactions.','All six frames and five changes fit three minutes.','I explained my role, the audience effect and one improvement.']
  });
 })();

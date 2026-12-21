@@ -4,25 +4,63 @@
 
 An independent Year 7 learning platform for Mathematics, Physics, Chemistry, Biology, English, Geography, History, ICT, Arabic, Art & Design and Drama. The source, assets and build live in this repository. All activities run inside one web page with one profile, one set of preferences and one progress record. No other education site needs to be open.
 
-## Homework and learning studios
+## First-semester review
 
-On **Today**, type a familiar term into **Find a lesson** or select **All 44 studios**. A pupil can also open any subject and see its studio list. The suggested activity changes each day and **Another idea** changes it immediately. A returning pupil gets a **Continue** button. All sections are available from the start.
+[Start Year 7](https://maximmikhasev-art.github.io/fieldwork-year7/) · [Open Computing](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/ict) · [Excel workbook](https://maximmikhasev-art.github.io/fieldwork-year7/public/Year7-Spreadsheets.xlsx)
 
-The earlier topic cards are useful for quick revision. However, checking an answer alone gives little practice in showing working, deciding which evidence supports a claim, or redrafting a piece of writing. We used first-semester assignments and presentations to identify these gaps. The studios use fresh examples and diagrams. They do not require the original worksheets, accounts or links.
+**How to choose a lesson.** On **Today**, type a homework term in **Find a lesson** or choose a subject. The first section shows the skills from the class materials. All lessons open independently. **Continue** returns to saved work. **Test prep** offers short sets for individual subjects. Optional projects and the broader topic bank remain below the class list.
 
-| Subject | Studios | What a pupil can investigate |
-| --- | ---: | --- |
-| Mathematics | 7 | Read symbols, collect terms, cancel factors, use index laws, substitute negative numbers, group fractions and reverse a formula. |
-| Physics | 4 | Balance forces, change a turning effect, compare speeds and plot a journey that includes a stop and a return. |
-| Chemistry | 3 | Find an element, compare particle arrangements and count atoms in a formula. |
-| Biology | 3 | Check signs of life, weigh evidence about viruses and classify a specimen using clues. |
-| English | 5 | Compare viewpoints, interpret imagery, connect clauses, place apostrophes and improve a first draft. Original practice texts support class reading. |
-| Geography | 4 | Trace migration, calculate an urban share, compare access to services and design a greener city. |
-| History | 3 | Follow trade across the Silk Roads, question an account of Marco Polo and plan a short film about an invention. |
-| ICT | 6 | Organise files, format a document, select cells, build formulas, compare functions and use a lookup. |
-| Arabic | 3 | Extend practice through descriptions, times and directions. This is additional material beyond the sample assignments. |
-| Art & Design | 3 | Compare viewpoints, make a Cubist composition and explain curatorial choices. |
-| Drama | 3 | Communicate with gesture, plan a silent film and test the timing of title cards. |
+**What the scope means.** The review used 26 documents covering 298 pages. The evidence included timetables of topics, practical assignments, examples and teacher feedback. One Computing presentation had no relevant spreadsheet exercises. Classroom logistics, access details and administrative tasks have no role in this course. All activities use original examples. The evidence establishes which skills to practise, without specifying a complete test or the expected score.
+
+Of the 58 studios, 50 address themes in the supplied teaching materials. The mixed **Term 1** pool uses 48. The two later spreadsheet skills follow the spreadsheet check in the class outline and can be opened directly. Eight further studios serve broader learning. Term labels describe the topic under study. Some of the examples deliberately stretch that topic.
+
+| Subject | Class-linked studios | Additional studios | Classroom objective and pupil action |
+| --- | ---: | ---: | --- |
+| [Mathematics](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/mathematics) | 10 | 0 | Nine algebra sheets. Translate notation, collect terms, simplify products and quotients, handle powers, negative substitution and fraction bars. Compare expressions, expand through area and plot a value table. Harder powers extend the basic work. |
+| [Physics](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/physics) | 5 | 0 | Two sets on forces and journeys. Alter forces on a vehicle or aircraft, explain a change of direction, convert time units and draw a journey with a stop and return. |
+| [Chemistry](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/chemistry) | 4 | 0 | Atoms and elements. Explore the first 20 elements, compare symbols with formulae, interpret particle models and distinguish mixtures from new compounds. |
+| [Biology](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/biology) | 3 | 1 | Life processes, evidence for and against classifying viruses as living and species boundaries. The identification key is a possible follow-on. |
+| [English](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/english) | 5 | 0 | Two writing and feedback presentations. Use original scenes to practise a wide view, a close detail and a shift in focus. Repair sentences, explain imagery, check apostrophes and compare drafts. Read the assigned class text separately. |
+| [Geography](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/geography) | 5 | 0 | Three urban geography units. Explain site, growth and population share. Distinguish migration from natural increase and use a limited budget to compare services and waste plans. |
+| [History](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/history) | 4 | 0 | Two source and presentation tasks. Trace Silk Road trade, assess a travel account, present a Chinese invention and test the chronology of an Atlantic voyage. |
+| [Computing](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/ict) | 6 | 3 | Spreadsheet sequence below. Copying with fixed references, file versions and document design sit outside the class sequence. |
+| [Art & Design](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/art) | 4 | 0 | Two Cubism resources. Compare viewpoints of a cup, overlap fragments, discuss visual evidence and organise a research page. Pupils need the actual class or museum images for their final comparisons. |
+| [Drama](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/drama) | 4 | 0 | Two silent-film tasks. Choose a gesture, direct six frames, write placards and rehearse transitions between tableaux. A live performance still needs an audience and feedback. |
+| [Arabic](https://maximmikhasev-art.github.io/fieldwork-year7/#subject/arabic) | 0 | 4 | No class Arabic assignment was available. Descriptions, time, routes and inference are optional practice. Confirm the appropriate language level with the teacher. |
+
+### Computing in the classroom sequence
+
+The class slides use Google Sheets. The workbook and in-browser activities teach formulas shared with Excel. The browser exercises use English function names and a restricted set of cells. Blank entries, labels and numeric zero have distinct meanings. For full worksheet formatting and menus, open the six-tab workbook in spreadsheet software. Its changes stay in the saved file. Browser work stays in the pupil profile.
+
+| Stage | School evidence | How to test understanding |
+| --- | --- | --- |
+| 1. Cells | Introductory slides 30–33 | Find a cell from its column letter and row number. Distinguish labels from values. |
+| 2. [Basic formulas](https://maximmikhasev-art.github.io/fieldwork-year7/#studio/ict-formulas) | Slides 38–49 | Put `=B2+C2`, `=B4-C4`, `=B6*C6` and `=B8/C8` in column D. Change inputs, duplicate the sheet and reveal formulas. Try powers with `^`. The worksheet includes the exercise rows and omits blank spacer rows. |
+| 3. [Functions](https://maximmikhasev-art.github.io/fieldwork-year7/#studio/ict-functions) | Course outline and basic functions | With 3, 9, 6 and 0, compare SUM, MAX, MIN and AVERAGE. Shorten the range by one cell and explain why the sum stays 18 but the mean changes from 4.5 to 6. |
+| 4. [Charts](https://maximmikhasev-art.github.io/fieldwork-year7/#studio/ict-charts) | Chart topic in the outline | Edit four counts, label the chart and explain whether comparison or change over time is the goal. The short spreadsheet check samples stages 1–4. |
+| 5. [IF](https://maximmikhasev-art.github.io/fieldwork-year7/#studio/ict-if) | Listed after the spreadsheet check | Predict and test the result at 9, 10 and 11. Explain the difference between `>` and `>=`. |
+| 6. [VLOOKUP](https://maximmikhasev-art.github.io/fieldwork-year7/#studio/ict-lookup) | Next skill in the outline | Look up an item code, change the code, and distinguish a missing match from a price of zero. |
+
+**An example of the correction.** The previous lesson asked for cross-column multiplication, but the input only read column B. Both sides now use the same coordinates. In row 6, 12 × 3 gives 36. Changing the inputs to 229 and 7 must change D6 to 1603. A constant such as `=36` fails the formula exercise. A valid alternative like `=C6*B6` works. The pupil can inspect the result and test a new input before moving on.
+
+### What changed in navigation and feedback
+
+| Problem observed | Design decision | Observable check |
+| --- | --- | --- |
+| Suggestions took up the opening screen on a phone. | Search and subjects precede suggestions. Focus view removes random prompts and decorative pictures. | Reach the search box immediately and choose a subject without opening a menu. |
+| A single word could send pupils to an unrelated explanation. | Use explicit topic links. Search short function names as whole words. | Searching IF returns the condition lesson. Brownian motion no longer links to a rover. |
+| A finished practice round could reopen as an apparent dead end. | Offer a fresh round, a creation and the next relevant lesson where available. | Return to a completed example and start new questions. |
+| Many cards began with a long task and no small first decision. | All 405 independently available cards have a first question with a plausible wrong answer and a reason. The remaining card is teacher-led. | Test both choices and review the explanation after an error. |
+| The first click could start a different topic from the class unit. | Lead with the class sequence and keep wider projects in a separate section. | Computing opens with cell references, while the project paths remain available. |
+
+### Evidence and limitations
+
+The [school's secondary overview](https://mis.edu.om/secondary) sets the Cambridge context. The [Cambridge Lower Secondary curriculum](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/) and the [English KS3 framework](https://www.gov.uk/national-curriculum/key-stage-3-and-4) inform the wider bank. These frameworks allow more content than a particular term. The class documents take priority for sequence. [Cambridge Humanities](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/humanities/) informs enquiry skills. The [language framework](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/modern-foreign-language/) is a skills reference only. Individual topic cards identify their sources.
+
+The history chronology check uses [the Library of Congress account of 1492](https://www.loc.gov/exhibits/exploring-the-early-americas/columbus-and-the-taino.html) and the [Royal Museums Greenwich record of Lepanto in 1571](https://www.rmg.co.uk/collections/objects/rmgc-object-128537). Pupils test which event could have preceded another. The spreadsheet examples follow [Microsoft's operator guide](https://support.microsoft.com/en-us/excel/the-order-in-which-excel-performs-operations-in-formulas).
+
+The interface applies [W3C guidance on focus](https://www.w3.org/WAI/WCAG2/supplemental/objectives/o5-user-focus/) and [EEF guidance on explicit teaching](https://educationendowmentfoundation.org.uk/education-evidence/inclusive-teaching/schools/universal-approaches) through short choices, visible worked steps, optional hints and untimed replay. Browser tests check behaviour and layout. They cannot establish pupil engagement, retention or classroom outcomes. A useful classroom check is to observe whether a pupil can find a named homework topic unaided, recover after an error, then explain the method with different values the following day.
+
 
 ### How to use a studio
 
@@ -31,11 +69,13 @@ The earlier topic cards are useful for quick revision. However, checking an answ
 3. **Practise** in untimed sets of three. A correct answer earns a star even after a correction. Completing a studio round earns a badge. The journal distinguishes answers solved first time without help. **New round** gives further examples. **Mix 3 questions** prioritises unfamiliar skills and those that needed help, and rotates older material back in. Practice banks are finite and will eventually repeat.
 4. **Create** a response, check it against the criteria, revise it and keep it in **My journal**. Writing supports first-draft comparison. Art and Drama include a drawing pad. Pupils can print their work for discussion. The pupil assesses the creative work. A teacher or parent should review the quality of reasoning, language and visual choices. A badge shows participation.
 
-These examples cover selected skills. A class test may require other topics, assigned reading, practical work or full desktop software. Keep the class revision list alongside **Test prep**. Project paths and topic cards remain available in the original nine subjects. Art & Design and Drama start with three studios each.
+These examples cover selected skills. A class test may require other topics, assigned reading, practical work or full desktop software. Keep the class revision list alongside **Test prep**. Project paths and topic cards remain available in the original nine subjects. Art & Design and Drama each have four studios.
 
 ### Maintaining studio content
 
 Edit the appropriate subject pack in `year7/studio*.js`. Each entry supplies a stable ID, a subject, named controls, a model, worked steps, a question generator, a creative brief and criteria. Keep the order of choices and existing question indices stable so that a saved activity reopens consistently. Add aliases for common homework terms to `extrasById` in `year7/studios.js`. Register any new pack in `year7/build.py` for both editions. The separate pupil tools live in `year7/ownNumbers.js`, `year7/ownGraph.js` and `year7/ownSheet.js`.
+
+Update `year7/term.js` only when class evidence changes. Keep links in `year7/topicLinks.js` specific to each skill. The spreadsheet parser and project editors live in `year7/sheetMath.js` and `year7/sheetProjects.js`.
 
 The shared profile stores studio progress, instrument values, drafts and compact drawing strokes under `state.studios`. The cleaner in `year7/studios.js` also handles older profiles without this field. No extra login or service is required. Long portfolios and drawings can approach the online size limit described below. Back up work regularly.
 
@@ -47,6 +87,8 @@ npm run build:offline
 npm test
 python3 year7/tests/studios.py
 python3 year7/tests/instruments.py
+python3 year7/tests/spreadsheets.py
+python3 year7/tests/term.py
 python3 year7/tests/online.py
 ```
 

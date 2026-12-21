@@ -82,8 +82,8 @@
       "C,D",
       "ccomp,dict",
       "A variable gives a name to a value. Numbers support arithmetic. Text stores characters such as names and labels. An identifier made of digits may still need to be stored as text.",
-      "Should a class code 007 and a count of seven pupils use the same type? Explain.",
-      "Keep the code as text so the leading zeros survive. Store the pupil count as an integer so it can be added to other counts."
+      "A store has seven cameras. One camera has the label 007. How should a spreadsheet store the label and the count?",
+      "Store 007 as text so its two leading zeros are kept. Store the count as the number 7 so you can add it to other counts."
     ],
     [
       "Programming",
@@ -102,8 +102,8 @@
       "C,D",
       "ccomp,dict",
       "Selection chooses a path according to a condition. A small difference between “more than” and “at least” changes what happens at the boundary.",
-      "The school bus seats 20. A program says “Full” only above 20. What goes wrong at 20, and what rule fixes it?",
-      "At 20 passengers the bus is full but the message is missing. Change the test to “at least 20”."
+      "A boat has 20 places. Cell B2 holds the passenger count. The formula =IF(B2>20,\"Full\",\"Space\") shows “Space” at exactly 20. How can you fix it?",
+      "Use =IF(B2>=20,\"Full\",\"Space\"). The sign >= includes 20. Test 19, 20 and 21. The results are Space, Full and Full."
     ],
     [
       "Programming",
@@ -163,7 +163,7 @@
       "ccomp,dict",
       "A database table stores one record per row. Fields describe features of that record. A unique key distinguishes records even when two entries have the same name.",
       "A library owns two identical copies of one book. Would the title or a separate copy number work better as the key?",
-      "A unique copy number. Both books have the same title, so a title alone cannot identify which copy is on loan."
+      "Choose a unique copy number. Both books have the same title. A lookup using the copy number can find the row for the exact book on loan."
     ],
     [
       "Data and spreadsheets",
@@ -191,9 +191,9 @@
       "start",
       "C,D",
       "ccomp,dict",
-      "A spreadsheet cell address combines a column letter with a row number. Formulas use cell addresses so their results update when values change.",
+      "In Excel, B2 means column B, row 2. Start a formula with = and use * to multiply. Cell references let the answer update when the inputs change.",
       "B2 contains 5 and C2 contains 4. Which formula in D2 multiplies them? What happens if B2 changes to 7?",
-      "Use =B2*C2. The result changes from 20 to 28 when B2 changes."
+      "Enter =B2*C2 in D2. First 5 × 4 = 20. After B2 changes, 7 × 4 = 28. The formula stays the same."
     ],
     [
       "Data and spreadsheets",
@@ -201,9 +201,9 @@
       "start",
       "C,D",
       "ccomp,dict",
-      "Spreadsheet functions act on a range. SUM adds values, AVERAGE finds the mean and MAX returns the largest. The colon in a range joins the first and last addresses.",
-      "Cells B2, B3 and B4 contain 10, 4 and 7. What do SUM(B2:B4) and AVERAGE(B2:B4) produce?",
-      "The sum is 21 and the average is 7. The range includes B3, so divide the total by three."
+      "In Excel, B2:B4 includes B2, B3 and B4. SUM adds the numbers, AVERAGE finds their mean, MIN finds the smallest and MAX finds the largest.",
+      "B2, B3 and B4 contain 10, 4 and 7. What do =SUM(B2:B4) and =AVERAGE(B2:B4) return? Which functions give 4 and 10?",
+      "The sum is 10 + 4 + 7 = 21. The mean is 21 ÷ 3 = 7. The smallest value is 4 from =MIN(B2:B4). The largest is 10 from =MAX(B2:B4)."
     ],
     [
       "Data and spreadsheets",
@@ -211,7 +211,7 @@
       "build",
       "C,D",
       "ccomp,dict",
-      "When you copy a spreadsheet formula down, relative row numbers move with it. Dollar signs can keep a reference fixed. For example, $E$1 always points to the same cell.",
+      "When you copy an Excel formula down, relative row numbers move with it. In $E$1, the first dollar sign fixes the column and the second fixes the row when copying.",
       "The formula in C2 is =B2*$E$1. What should appear in C3 after copying it down one row?",
       "The new formula is =B3*$E$1. B2 moves down one row while the fixed reference stays at E1."
     ],
@@ -418,10 +418,10 @@
       "The next comparison uses 4 and 3. Keep moving one position at a time."
     ],
     "Variables and data types": [
-      "Would a number field normally preserve the leading zeros in 007?",
+      "Would a cell with Excel’s General format keep the leading zeros in 007?",
       "No",
       "Yes",
-      "Codes can be text. A count needs to work in calculations."
+      "Format the label cell as Text before entering 007. Keep the count numeric for calculations."
     ],
     "Input, process and output": [
       "Which unit fits a rectangle’s area?",
@@ -430,7 +430,7 @@
       "The inputs are side lengths. Choose the operation that combines them into an area."
     ],
     "Selection and boundary values": [
-      "With 20 passengers on a 20-seat bus, how many seats are free?",
+      "With 20 passengers on a boat with 20 places, how many places are free?",
       "0",
       "1",
       "Test the exact boundary as well as values just above and below it."
@@ -536,6 +536,78 @@
       "No",
       "Yes",
       "Ask who else was tested and how their scores changed."
+    ],
+    "Boolean logic and switches": [
+      "The field is wet. What is the value of NOT wet?",
+      "False",
+      "True",
+      "NOT reverses the truth value. Wet is true here, so use false for NOT wet before applying AND."
+    ],
+    "Blocks and text-based code": [
+      "Which Python statement stores 3 in laps?",
+      "laps = 3",
+      "laps == 3",
+      "One equals sign assigns a value. Two test equality. Start by storing the count, then update it before printing."
+    ],
+    "Lists, positions and tables": [
+      "In the list [8, 4, 9, 6], which index belongs to 4?",
+      "1",
+      "2",
+      "Python starts counting positions at 0. The second item has index 1. Label the other positions before reading scores[2]."
+    ],
+    "Procedures and functions": [
+      "What value does double(3) return?",
+      "6",
+      "5",
+      "Double means multiply the input by two. Adding two would give 5. Apply the same rule to 5 before adding the two results."
+    ],
+    "Copying formulas and fixed cells": [
+      "Which reference in =B2*$E$1 stays fixed when copied down?",
+      "$E$1",
+      "B2",
+      "The dollar sign before 1 fixes the row. B2 has no dollar signs, so its row moves down with the formula."
+    ],
+    "How a processor runs instructions": [
+      "Before decoding the addition instruction, what must the processor fetch?",
+      "The instruction from memory",
+      "The result of the addition",
+      "The result does not exist yet. The processor reads the instruction first, then works out what it means."
+    ],
+    "Binary numbers and addition": [
+      "In 0101, what is the place value of the first 1 from the left?",
+      "4",
+      "2",
+      "Count from the right in powers of two. The rightmost bit is worth 1, the next 2 and the next 4. Add only the places showing 1."
+    ],
+    "Text, images and sound as data": [
+      "Which calculation counts every pixel in eight rows of eight?",
+      "8 × 8",
+      "8 + 8",
+      "Each row contributes eight pixels. Multiply the row count by the row length, then use one bit for each pixel."
+    ],
+    "Packets and protocols": [
+      "Which piece belongs at the start of the rebuilt message?",
+      "Piece 1",
+      "Piece 3",
+      "Piece 3 arrived first. The sequence numbers tell you where each piece belongs. Put the words in number order."
+    ],
+    "Internet, web and cloud services": [
+      "Which picture already has a copy stored on this device?",
+      "The one saved on the tablet",
+      "The online-only picture",
+      "A link to a picture is different from a saved copy. Without a local copy, opening the picture requires a connection."
+    ],
+    "AI, authorship and judgement": [
+      "Which calculation starts an independent check of the mean?",
+      "Add 5, 7 and 9",
+      "Select the highest score",
+      "The highest score gives the maximum. To find the mean, add all three scores and divide by how many scores there are."
+    ],
+    "Technology in the community": [
+      "Who would lose access if the museum offered only a phone app?",
+      "A visitor without a compatible device",
+      "A visitor who has downloaded the guide for offline use",
+      "An offline copy still needs a suitable device. Imagine how someone could use the guide without owning a phone."
     ]
   }
 }

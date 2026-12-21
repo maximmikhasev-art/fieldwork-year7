@@ -21,7 +21,7 @@
    "url": "https://home.moe.gov.om/ar/library/171/show/1788/"
   }
  },
- "scope": "Foundation uses Cambridge Modern Foreign Language 0771 and English KS3 languages as adaptable references for learning Standard Arabic. Fluent draws on Oman’s Arabic standards across grades, with original examples for confident readers. Confirm the MIS language route, local grade, assigned texts and school assessment with the teacher before selecting a set.",
+ "scope": "The Arabic activities are extra practice. Foundation uses Cambridge Modern Foreign Language 0771 and England’s KS3 languages framework as flexible guides to Standard Arabic. Fluent draws on Oman’s Arabic standards across grades. Choose the route that fits your reading level. Check your class list for the texts and skills on your next test.",
  "topics": [
   [
    "Foundation · Sounds and script",
@@ -475,6 +475,144 @@
   ]
  ],
  "firstMoves": {
+  "Sun and moon letters": [
+   "Which letter begins the noun in الشَّمْس after ال?",
+   "ش",
+   "ق",
+   "The doubled sound on ش gives a clue to how the article is pronounced."
+  ],
+  "Listening for a changed plan": [
+   "Which word signals a correction?",
+   "بل",
+   "يوم",
+   "Listen for the new detail immediately after بل."
+  ],
+  "Polite shopping dialogue": [
+   "How would you start a question about price?",
+   "بكم",
+   "متى",
+   "Use بكم for a price and متى for a time."
+  ],
+  "Weather and clothing": [
+   "Which word introduces a reason?",
+   "لأنّ",
+   "معطف",
+   "After لأنّ explain why the weather affects what you wear."
+  ],
+  "Two and more than two": [
+   "Which ending marks a pair in كتابان?",
+   "ان",
+   "ات",
+   "The ending ان in this example means exactly two."
+  ],
+  "Yesterday, today and tomorrow": [
+   "Which time word points to tomorrow?",
+   "غداً",
+   "أمس",
+   "A future verb and a future time word should tell the same story."
+  ],
+  "Negatives and everyday routines": [
+   "Where should لا go to mean “I do not play”?",
+   "لا ألعب",
+   "ألعب لا",
+   "Place لا immediately before the present-tense verb in this sentence."
+  ],
+  "Reading for a reason": [
+   "What happens first?",
+   "The rain starts",
+   "Sami opens the umbrella",
+   "The second action is a response to the first."
+  ],
+  "A message with an opinion": [
+   "Which opening means “I like swimming”?",
+   "أحبّ السباحة",
+   "أحبّ القراءة",
+   "The word السباحة means swimming. Next explain why you enjoy it."
+  ],
+  "Listen for a speaker’s view": [
+   "Which word introduces a contrasting detail?",
+   "لكنّ",
+   "الرحلة",
+   "Look just after لكنّ for the part of the visit the speaker would change."
+  ],
+  "Present and defend an idea": [
+   "How much time remains in this discussion?",
+   "Five minutes",
+   "An hour",
+   "Consider what the class could finish before the time runs out."
+  ],
+  "Image, comparison and effect": [
+   "Which image helps you picture the lights?",
+   "النجوم",
+   "الميناء",
+   "The prefix كـ compares the lights to something seen in the night sky."
+  ],
+  "Poetic sound and repetition": [
+   "Which word repeats between two nouns?",
+   "وراء",
+   "تحت",
+   "Read each phrase aloud and listen for the same pattern."
+  ],
+  "Compare accounts and evidence": [
+   "Which detail can you check by counting?",
+   "مئة شخص",
+   "أجمل يوم",
+   "A visitor total is measurable. A favourite day is a personal judgement."
+  ],
+  "The morphological scale": [
+   "Which letter appears after ك in كَاتَبَ but not in كَتَبَ?",
+   "ا",
+   "ب",
+   "Keep ك ت ب in order. Look at the extra letter after the first root consonant."
+  ],
+  "Hamza at the end of a word": [
+   "Which vowel mark is under ط in شاطِئ?",
+   "كسرة",
+   "فتحة",
+   "The vowel just before the final hamza guides its spelling."
+  ],
+  "The five nouns in context": [
+   "What follows the preposition بِ in this sentence?",
+   "A noun in the genitive",
+   "A noun in the nominative",
+   "Use the form of أب marked with ي here."
+  ],
+  "Present verb endings": [
+   "Which particle places the negative statement in the past?",
+   "لم",
+   "لن",
+   "Use لم with a jussive verb. لن points to the future."
+  ],
+  "Time, place and purpose": [
+   "Which word answers متى؟",
+   "صباحاً",
+   "أمامَ",
+   "A reply to متى gives a time. أمامَ gives a position."
+  ],
+  "Emphasising an action": [
+   "Which word has a dual ending?",
+   "قفزتينِ",
+   "قفزاً",
+   "Here the ending ينِ identifies two jumps."
+  ],
+  "Formal request and audience": [
+   "Which opening fits a polite request?",
+   "هل يمكنني استعارة أطلس؟",
+   "أعطني الأطلس الآن!",
+   "Ask permission, then say what you need the atlas for."
+  ],
+  "Narrative with dialogue": [
+   "Which detail establishes the time?",
+   "قبل الغروب",
+   "إلى الميناء",
+   "Keep the dialogue and action consistent with an arrival before sunset."
+  ],
+  "Edit a recommendation": [
+   "Which adjective fits the non-human plural كتب?",
+   "مفيدة",
+   "مفيد",
+   "Use a feminine singular adjective for this plural."
+  ],
   "Letter shapes and dots": [
    "Which letter has two dots above it?",
    "ت",

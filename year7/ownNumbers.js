@@ -3,8 +3,15 @@
 const ownNumbers=(()=>{
  const forms=['ax + b','a(x + b)','ax² + b','(ax)² + b','(ax + b) ÷ c','ax + b ÷ c'];
  const fields=['x','a','b','c'];
- const initial=['-3','2','5','4'];
- function html(){
+ // Each rule uses the worked example as its starting point. Stored edits override these defaults.
+ const scenarios={
+  'algebra-negative':[2,['-4','3','-1','4'],'Compare ax² + b with (ax)² + b. Which part is squared?'],
+  'algebra-grouping':[4,['6','1','6','3'],'Compare a long and a short fraction bar. Start with a = 1, then try x = −12.'],
+  'algebra-formulas':[0,['4','3','8','4'],'For boat hire, x is the hours, a is the hourly rate and b is the fixed fee. Change x and watch the cost.']
+ };
+ const fallback=[0,['-3','2','5','4'],'Choose a rule, change a value and follow the steps.'];
+ function html(id){
+  const [active,initial,instruction]=scenarios[id]||fallback;
   return `<section id="own-lab" class="st-method" aria-labelledby="own-title">
    <style>
     #own-lab{margin-top:15px;overflow-wrap:anywhere}
@@ -12,10 +19,10 @@ const ownNumbers=(()=>{
     #own-lab button{background:var(--mist);border:1px solid var(--muted);min-width:46px;min-height:46px;border-radius:10px;padding:7px}
     #own-lab button[aria-pressed=true]{background:var(--accent);color:#fff;text-decoration:underline;text-underline-offset:4px}
     #own-lab label{display:block;font-weight:bold}
-    #own-lab input{width:100%;min-width:0;border-radius:9px;padding:6px 9px;border:1px solid var(--muted);background:var(--paper)}
+    #own-lab input{min-height:46px;font-size:1rem;width:100%;min-width:0;border-radius:9px;padding:6px 9px;border:1px solid var(--muted);background:var(--paper)}
     #own-lab input[aria-invalid=true]{border:2px solid var(--rust)}
     #own-lab .own-entry{display:flex;gap:5px}
-    #own-lab :disabled{opacity:.6}
+    #own-lab .own-grid [hidden]{display:none}
     #own-lab .own-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
     #own-lab .own-amend{color:var(--rust);margin-top:10px;font-weight:bold}
     #own-lab .own-sum{font-size:1.15rem;line-height:1.55;font-weight:bold;font-variant-numeric:tabular-nums}
@@ -26,10 +33,10 @@ const ownNumbers=(()=>{
     #own-lab .own-frac span{min-width:0}
    </style>
    <h2 id="own-title">Try my own numbers</h2>
-   <p>Choose a rule. Change a value and follow the steps. Try moving the brackets. What changes?</p>
-   <div class="own-buttons" role="group" aria-label="Expression">${forms.map((f,i)=>'<button type="button" data-own-form="'+i+'" aria-pressed="'+(i===0)+'">'+f+'</button>').join('')}</div>
+   <p>${instruction}</p>
+   <div class="own-buttons" role="group" aria-label="Expression">${forms.map((f,i)=>'<button type="button" data-own-form="'+i+'" aria-pressed="'+(i===active)+'">'+f+'</button>').join('')}</div>
    <div class="own-grid">${fields.map((key,i)=>'<div><label for="own-'+key+'">'+key+'</label><div class="own-entry"><input id="own-'+key+'" type="text" autocomplete="off" inputmode="'+(i===3?'numeric':'decimal')+'" value="'+initial[i]+'" aria-describedby="own-rules"><button type="button" data-own-sign="'+i+'" aria-label="Change the sign of '+key+'">±</button></div></div>').join('')}</div>
-   <p id="own-rules" class="fineprint">Use −99.9 to 99.9, with up to one decimal place. Tap ± to change a sign. The last two rules use a whole divisor c from −99 to 99, except zero.</p>
+   <p id="own-rules" class="fineprint">Use −99.9 to 99.9, with up to one decimal place. Tap ± to change a sign. <span id="own-divisor">Use a non-zero whole divisor c from −99 to 99.</span></p>
    <div id="own-result" role="status" aria-atomic="true"></div>
   </section>`;
  }
@@ -78,16 +85,18 @@ const ownNumbers=(()=>{
   }
   return '<ol>'+steps+'</ol>';
  }
- function mount(){
+ function mount(id){
   const root=document.getElementById('own-lab');
   if(!root)return;
   const boxes=fields.map(key=>root.querySelector('#own-'+key));
   const signs=root.querySelectorAll('[data-own-sign]');
   const buttons=root.querySelectorAll('[data-own-form]');
   const result=root.querySelector('#own-result');
-  let form=0;
+  let form=Array.from(buttons).findIndex(btn=>btn.getAttribute('aria-pressed')==='true');
   const normal=text=>text.trim().replace(/[−–]/g,'-').replace(/٫/g,'.').replace(/[٠-٩]/g,k=>String(k.charCodeAt(0)-1632));
   function update(){
+   boxes[3].parentElement.parentElement.hidden=form<4;
+   root.querySelector('#own-divisor').hidden=form<4;
    const values=boxes.map((box,k)=>{
     signs[k].disabled=box.disabled=k===3&&form<4;
     const s=normal(box.value);
@@ -96,7 +105,13 @@ const ownNumbers=(()=>{
     return !valid?null:box.disabled?10:Math.round(Number(s)*10);
    });
    const bad=values.indexOf(null);
-   if(bad<0)result.innerHTML=solve(form,values);
+   if(bad<0){
+    const [X,A,B,C]=values,x=X/10,a=A/10,b=B/10,c=C/10;
+    const comparison=[num(A*(X+B)/100),num((A*X+10*B)/100),num(((A*X)**2+1000*B)/10000),num((A*X*X+100*B)/1000)];
+    if(form>=4)comparison.push(quotient(A*X*c+10*B,100*c),quotient(A*X+10*B,100*c));
+    const reverse=id==='algebra-formulas'&&form===0&&a!==0?'<p><b>Find x again</b> ('+num((A*X+10*B)/100)+' − '+term(b)+') ÷ '+term(a)+' = '+num(x)+'</p>':'';
+    result.innerHTML=solve(form,values)+reverse+'<p><b>Compare</b> '+forms[form^1]+' = '+comparison[form]+'.</p>';
+   }
    else result.innerHTML='<p class="own-amend">'+(bad===3?'Use a whole number for c between −99 and 99. Division by zero is undefined.':'Check '+fields[bad]+'. Use up to two digits before the decimal point and one after it.')+'</p>';
   }
   buttons.forEach((btn,i)=>btn.onclick=()=>{
@@ -112,5 +127,5 @@ const ownNumbers=(()=>{
   });
   update();
  }
- return {html,mount};
+ return {html,mount,lesson:id=>({html:()=>html(id),mount:()=>mount(id)})};
 })();

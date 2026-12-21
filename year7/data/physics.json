@@ -21,9 +21,9 @@
       "start",
       "D",
       "dfe",
-      "Average speed equals total distance divided by total time. A flat section of a distance–time graph shows a pause when the graph records total distance travelled.",
+      "Average speed equals total distance divided by total time, including stops. On a straight route, a flat line means a pause. A line falling towards zero shows a return if the axis measures distance from home. Total distance travelled can never fall.",
       "A cyclist rides at constant speed for 120 m in 30 s, then waits 10 s. Find the average speed including the wait and sketch a distance–time graph.",
-      "120 ÷ 40 = 3 m/s. The graph rises to 120 m by 30 s, then stays at 120 m for 10 s."
+      "30 + 10 = 40 s. Average speed = 120 m ÷ 40 s = 3 m/s. The graph rises to 120 m by 30 s, then stays at 120 m for 10 s."
     ],
     [
       "Motion and forces",
@@ -41,7 +41,7 @@
       "start",
       "D",
       "dfe",
-      "Forces have size and direction. A zero resultant force means an object stays still or continues at constant speed in a straight line.",
+      "Balance opposite forces acting on the same object. Compare vertical and horizontal arrows separately. A zero resultant means the object stays still or continues at constant speed in a straight line.",
       "A moving buggy has a 24 N push to the right and 24 N of resistance to the left. Predict its motion if the other forces balance.",
       "The resultant is 0 N. It continues at the same speed in the same direction."
     ],
@@ -302,7 +302,7 @@
       "D",
       "dfe",
       "Rubbing surfaces can transfer electrons. Losing electrons leaves an object positively charged. Like charges repel and opposite charges attract through electric fields.",
-      "In a model, two balloons each gain electrons. Predict the force between them.",
+      "In a model, two neutral balloons each gain electrons. Predict the force between them.",
       "Both become negatively charged. They repel, even when their surfaces are apart."
     ],
     [
@@ -478,6 +478,120 @@
       "The one tilting towards it",
       "The one tilting away",
       "Use the direction of tilt to compare the two cities at equal distances from the equator."
+    ],
+    "Springs and Hooke’s law": [
+      "What extension does the first 2 N force produce?",
+      "3 cm",
+      "13 cm",
+      "Subtract the unstretched length from 13 cm. Double only the extension when the force doubles."
+    ],
+    "Moments and simple machines": [
+      "How do you find the moment of the load about the pivot?",
+      "6 × 0.4",
+      "6 ÷ 0.4",
+      "Multiply force by perpendicular distance. The turning effects on opposite sides must match."
+    ],
+    "Pressure and contact area": [
+      "Which calculation gives the load per square metre?",
+      "300 ÷ 0.5",
+      "300 × 0.5",
+      "Pressure is force divided by area. A smaller contact area concentrates the same force."
+    ],
+    "Water and air pressure": [
+      "What does the deeper fish have above each square metre?",
+      "A heavier column of water",
+      "A lighter column of water",
+      "The extra water above adds weight. Apply the same idea to the air above each walker."
+    ],
+    "Density and floating": [
+      "Which volume belongs in the density calculation for the whole boat?",
+      "The sealed outer volume",
+      "Only the volume of hull material",
+      "Include the enclosed space. Divide the mass of the whole boat by its outer volume."
+    ],
+    "Brownian motion": [
+      "What is the moving speck you can see?",
+      "A grain hit by many molecules",
+      "One large air molecule",
+      "The visible grain is much larger than the unseen molecules. Uneven impacts change its direction."
+    ],
+    "Heating and thermal equilibrium": [
+      "Which temperature gap drives energy transfer at first?",
+      "20 °C",
+      "60 °C",
+      "Find the difference between the hotter and cooler objects. Think about what happens as this gap shrinks."
+    ],
+    "Power, units and electricity bills": [
+      "What power in kilowatts should go into the bill calculation?",
+      "0.5 kW",
+      "5 kW",
+      "One kilowatt is 1,000 watts. Convert the power before multiplying by the hours of use."
+    ],
+    "Choosing energy resources": [
+      "How much solar energy is left over during daylight?",
+      "5 kWh",
+      "0 kWh",
+      "Compare daytime generation with daytime use only. What would keep the spare energy available after sunset?"
+    ],
+    "Hearing, ultrasound and signals": [
+      "Which frequency should be compared with the hearing limit in Hz?",
+      "40,000 Hz",
+      "4,000 Hz",
+      "Kilo means one thousand. Express both frequencies in hertz before comparing them."
+    ],
+    "Water waves and superposition": [
+      "If upward displacement is positive, how should the second wave be recorded?",
+      "−2 cm",
+      "+2 cm",
+      "A downward displacement has the opposite sign. Add the signed displacements at the same point."
+    ],
+    "Reflection and shadows": [
+      "Which line is the given 30° angle measured from?",
+      "The line perpendicular to the mirror",
+      "The mirror surface",
+      "The normal is perpendicular to the mirror. First reflect the angle about the normal, then use the right angle."
+    ],
+    "Refraction, lenses and eyes": [
+      "Where is the light from one distant point most concentrated in the diagram?",
+      "Where its rays meet",
+      "Where its rays first reach the lens",
+      "Trace the rays beyond the lens. A sharp image forms when rays from each point meet on the screen."
+    ],
+    "Colours and the spectrum": [
+      "What colours of light reach the card under this lamp?",
+      "Red only",
+      "Red and blue",
+      "The lamp supplies the incoming light. Now check which of those colours the card can reflect."
+    ],
+    "Series and parallel circuits": [
+      "Which equation gives the total current at the junction?",
+      "0.4 A + other branch = 0.9 A",
+      "Both branches each carry 0.9 A",
+      "The incoming current splits between the branches. Then trace which paths are still complete after one branch opens."
+    ],
+    "Potential difference and resistance": [
+      "At the same voltage, which calculation gives resistance in ohms?",
+      "Voltage ÷ current",
+      "Current ÷ voltage",
+      "Both lamps have 6 V across them. Compare what happens when you divide by a smaller current."
+    ],
+    "Static charge and electric fields": [
+      "Two neutral balloons each gain electrons. What signs do their charges now have?",
+      "Both negative",
+      "One negative and one positive",
+      "Electrons carry negative charge. Both balloons gained electrons. Now apply the rule for like charges."
+    ],
+    "Magnets, fields and motors": [
+      "What does the north-seeking end of a compass indicate?",
+      "Local field direction",
+      "Local field strength only",
+      "The compass aligns with the magnetic field. A reversed direction gives evidence about the magnetic poles."
+    ],
+    "Stars, galaxies and light-years": [
+      "What does the unit light-year measure?",
+      "Distance travelled by light in one year",
+      "Time a star has existed",
+      "Light takes time to cross space. Use the distance in light-years to work out how old the arriving light is."
     ]
   }
 }

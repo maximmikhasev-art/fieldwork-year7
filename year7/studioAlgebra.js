@@ -33,7 +33,7 @@
   return scene(label(200,32,expression,22)+line('M16 50H384','#477380')+
    chip(58,82,84,coeff(4,x),mint)+chip(151,82,84,coeff(-a,x),mint)+label(227,89,'→',24)+chip(308,82,100,coeff(b,x),mint)+
    chip(58,125,84,'3y',gold)+chip(151,125,84,'+ y',gold)+label(227,132,'→',24)+chip(308,125,100,'4y',gold)+
-   label(200,175,ans,22),expression+' = '+ans+'. '+(b?'Keep '+x+' and add its signed coefficients.':'The '+x+' terms cancel.')+' The term y counts as one y.');
+   label(200,175,ans,22),expression+' = '+ans+'. '+(b?'Keep '+x+' and add its signed coefficients.':'The '+x+' terms cancel.')+' One y has a coefficient of 1.');
  }
  function factors([i,j]){
   const a=[2,3,4,6][i],x=['a','b','ab'][j],ans=['a²','ab','a²b'][j],product=12*a+ans;
@@ -45,7 +45,16 @@
    'Multiply the coefficients to get '+12*a+'. Combine the letters to get '+ans+'. Dividing by the same non-zero factor undoes the product.');
  }
  function indices([i,j]){
-  const n=[2,3,4][i],left=power('x',n),target=[left+' × x²',left+' ÷ x²','('+left+')²'][j];
+  const n=[2,3,4][i];
+  if(j===3){
+   const a=power('x',n),result='3'+power('x',n-1)+'y';
+   return scene(label(200,29,'6'+a+'y² ÷ (2xy)',22)+
+    chip(66,74,110,'6 ÷ 2',ice)+chip(200,74,123,a+' ÷ x',mint)+chip(334,74,110,'y² ÷ y',gold)+
+    label(66,123,'3',20,ice)+label(200,123,power('x',n-1),20,mint)+label(334,123,'y',20,gold)+
+    label(200,169,result,24),
+    'Take x and y to be non-zero. Divide the numbers. For each letter, subtract the index in the divisor. '+n+' − 1 = '+(n-1)+' for x, and 2 − 1 = 1 for y. The result is '+result+'.');
+  }
+  const left=power('x',n),target=[left+' × x²',left+' ÷ x²','('+left+')²'][j];
   const m=[n+2,n-2,2*n][j],value=power('x',m)||'1';
   const row=(c,y,colour,cut=0)=>repeat(c,t=>{
    const x=200-(c-1)*22+t*44;
@@ -66,11 +75,11 @@
   return scene(chip(80,32,105,'x = '+signed(x),gold)+chip(288,32,153,form,mint)+
     line('M80 52V64H288V52M200 64V77M195 72L200 77L205 72')+label(200,103,rewrite,23)+
     label(200,136,next,20,ice)+label(200,172,'= '+signed(value),25,gold),
-    'For x = '+signed(x)+', '+form+' = '+rewrite+' = '+signed(value)+'. '+['Only x is squared.','The entire product is squared.','Subtracting a negative means adding its opposite.','A cube uses three equal factors.'][j]);
+    'For x = '+signed(x)+', '+form+' = '+rewrite+' = '+signed(value)+'. '+['Only x is squared.','The entire product is squared.',x<0?'Subtracting a negative means adding its opposite.':'Subtract x from 2. Try a negative value next.','A cube uses three equal factors.'][j]);
  }
  function brackets([i,j]){
-  const x=[6,12,18][i],a=[3*(x+6),3*x+6,(x+6)/3,x+6/3][j];
-  const calc=['3 × '+(x+6),3*x+' + 6',(x+6)+' ÷ 3',x+' + 2'][j];
+  const x=[6,12,18,-12][i],a=[3*(x+6),3*x+6,(x+6)/3,x+6/3][j];
+  const calc=['3 × '+paren(x+6),signed(3*x)+' + 6',paren(x+6)+' ÷ 3',signed(x)+' + 2'][j];
   const form=['3(x + 6)','3x + 6','(x + 6) ÷ 3','x + 6 ÷ 3'][j];
   return scene(chip(72,36,105,'x = '+x,gold)+
    (j<2?label(265,44,form,22):j===2?label(265,25,'x + 6',19)+line('M230 32H300')+label(265,53,3,19):label(236,42,'x +',22)+label(279,25,6,19)+line('M263 32H295')+label(279,53,3,19))+
@@ -96,12 +105,12 @@
  const number=(q,answer,hint,why)=>({q,answer,hint,why});
  const add=entry=>studioPacks.push({subject:'mathematics',...entry});
  add({
-  id:'algebra-notation',title:'Read the symbols',goal:'Translate words into letters, signs and powers, then test the rule with tiles.',
+  id:'algebra-notation',title:'Read algebraic notation',goal:'Translate words into letters, signs and powers, then test the rule with tiles.',
   controls:[control('Value of x','3','4','5','2'),control('Build with tiles','2x','x²','x + 2')],model:notation,
   steps:[
    ['Name the unknown','Each full boat carries p passengers. We use p to stand for this number.'],
    ['Identify the operation','Three full boats carry p + p + p passengers. Shorten 3 × p to 3p.'],
-   ['Keep the order','Four passengers leave the group. The number remaining is 3p − 4. Subtract from the original total.'],
+   ['Keep the order','Four passengers leave the group. The number remaining is 3p − 4. Read the order carefully. ‘Four less than 3p’ starts with 3p.'],
    ['Test with a value','Try p = 6. Then 3p − 4 = 3 × 6 − 4 = 14. Six squared, 6², would mean 6 × 6.']
   ],
   make(n){
@@ -215,12 +224,13 @@
 
  add({
   id:'algebra-indices',title:'Powers and index laws',goal:'Use repeated factors to decide when to add, subtract or multiply powers.',
-  controls:[control('Starting power of x','2','3','4'),control('Operation on the starting power','Multiply by x²','Divide by x²','Square it')],model:indices,
+  controls:[control('Starting power of x','2','3','4'),control('Operation on the starting power','Multiply by x²','Divide by x²','Square it','Divide with x and y')],model:indices,
   steps:[
    ['Count the factors','x³ means x × x × x. Multiplying by x² adds two more factors. x³ × x² = x⁵.'],
-   ['Match factors to divide','For non-zero x, x⁵ ÷ x² cancels two x factors, leaving x³. Dividing x² by itself gives 1.'],
+   ['Match factors to divide','For non-zero x, x⁵ ÷ x² cancels two x factors, leaving x³. If more factors are below, x² ÷ x³ gives 1/x, also written x⁻¹.'],
    ['Repeat the entire bracket','(2x³)² means (2x³) × (2x³). Square 2 and double the number of x factors. The answer is 4x⁶.'],
-   ['Use a different rule for addition','x³ + x³ counts two identical terms. This is 2x³.']
+   ['Use a different rule for addition','x³ + x³ counts two identical terms. This is 2x³.'],
+   ['Combine the rules','For non-zero x, simplify (3x² × 4x³) ÷ (2x)². The numerator is 12x⁵ and the denominator is 4x². Divide the numbers and subtract the indices to get 3x³.']
   ],
   make(n){
    const r=Math.floor(n/6),a=3+r%6,b=2+r%5,c=2+r%3,u=power('x',a),v=power('x',b),w=power('x',a+b);
@@ -254,7 +264,7 @@
    ['Keep the sign inside','For x = −4, write 3x² − 1 as 3 × (−4)² − 1. The brackets keep the sign with the 4.'],
    ['Square first','(−4)² = (−4) × (−4) = 16.'],
    ['Multiply, then subtract','3 × 16 − 1 = 48 − 1 = 47.'],
-   ['Try moving the brackets','(3x)² − 1 squares the whole product. (−12)² − 1 = 143. The place of the brackets changes the answer.']
+   ['Try moving the brackets','(3x)² − 1 squares the whole product. (−12)² − 1 = 143. Moving the brackets changes what is squared.']
   ],
   make(n){
    const r=Math.floor(n/8),a=2+r%8,b=3+r%6,c=2+r%4,neg='(−'+a+')',given='For x = −'+a+', find ';
@@ -284,12 +294,13 @@
 
  add({
   id:'algebra-grouping',title:'Brackets and fraction bars',goal:'Follow the order of operations and recognise exactly what a fraction bar groups together.',
-  controls:[control('Value of x','6','12','18'),control('Compare expressions','3(x + 6)','3x + 6','(x + 6) ÷ 3','x + 6 ÷ 3')],model:brackets,
+  controls:[control('Value of x','6','12','18','−12'),control('Compare expressions','3(x + 6)','3x + 6','(x + 6) ÷ 3','x + 6 ÷ 3')],model:brackets,
   steps:[
-   ['Look at the whole numerator','For (8 − x) ÷ 4, the whole expression 8 − x sits above the fraction bar. Work out that amount first.'],
-   ['Replace the letter','Use x = −12. The numerator becomes 8 − (−12), which is 8 + 12 = 20.'],
-   ['Divide the result','20 ÷ 4 = 5.'],
-   ['Move the bar','In 8 − x ÷ 4 only x is divided by 4. Calculate 8 − (−3) = 11.']
+   ['Look at the whole numerator','For (x + 6) ÷ 3, the whole expression x + 6 sits above the fraction bar. Work out that amount first.'],
+   ['Replace the letter','Use x = 6. The numerator becomes 6 + 6 = 12.'],
+   ['Divide the result','12 ÷ 3 = 4.'],
+   ['Move the bar','In x + 6 ÷ 3 only 6 is divided by 3. Now the result is 6 + 2 = 8.'],
+   ['Check a negative input','Try x = −12. The long bar gives (−12 + 6) ÷ 3 = −2. The short bar gives −12 + 2 = −10.']
   ],
   make(n){
    const r=Math.floor(n/7),a=2+r%7,b=2+r%4,c=3+r%5,x=b*c;
@@ -318,10 +329,11 @@
   id:'algebra-formulas',title:'Run a formula forwards and backwards',goal:'Find a total or undo the calculation to recover a missing measurement.',
   controls:[control('Hours','2','4','6','8'),control('Rials per hour','3','5','7')],model:formula,
   steps:[
-   ['Name the changing quantity','A model workshop charges 6 rials to book and 2 rials per hour. Let h be the hours. The cost in rials is C = 6 + 2h.'],
-   ['Run it forwards','For 4 hours, replace h with 4. C = 6 + 2 × 4 = 14 rials.'],
-   ['Run it backwards','If the total is 20 rials, subtract the fixed 6 first. The 14 rials left pay for 14 ÷ 2 = 7 hours.'],
-   ['Check with the original rule','6 + 2 × 7 = 20. The total matches.']
+   ['Name the changing quantity','A boat costs 8 rials to book and 3 rials per hour. Let h be the hours. The cost in rials is C = 8 + 3h.'],
+   ['Run it forwards','For 4 hours, replace h with 4. C = 8 + 3 × 4 = 20 rials.'],
+   ['Run it backwards','If the total is 26 rials, subtract the fixed 8 first. The 18 rials left pay for 18 ÷ 3 = 6 hours.'],
+   ['Check with the original rule','8 + 3 × 6 = 26. The total matches.'],
+   ['Write the reverse rule','Start with C = 8 + 3h. Subtract 8 from both sides, giving C − 8 = 3h. Divide both sides by 3 to get h = (C − 8) ÷ 3.']
   ],
   make(n){
    const r=Math.floor(n/8),a=2+r%9,b=3+r%6,c=5+r%8,x=5*(r%10-5),f=x*9/5+32;
@@ -346,7 +358,134 @@
      '√'+(a+b)**2+' = '+(a+b)+' because '+(a+b)+' × '+(a+b)+' = '+(a+b)**2+'. The new length is '+(a+b)+' − '+a+' = '+b+' m.');
    }
   },
-  apply:'Invent a fixed fee and an hourly rate for a workshop. Pick a whole number of hours. Work out the cost and write the reverse calculation.',
+  apply:'Invent a fixed fee and an hourly rate for hiring a boat. Pick a whole number of hours. Work out the cost and write the reverse calculation.',
   criteria:['My formula states the units.','The fee appears only once.','Starting from the total, I recovered my original number of hours.']
+ });
+
+ // The selected row, its calculation and its plotted point always share the same x.
+ const lines=[[2,1],[1,3],[2,0],[-2,1]];
+ const lineName=([m,b])=>'y = '+poly([m,'x'],[b,'']);
+ const lineValue=(m,x,b)=>signed(m)+' × ('+signed(x)+')'+(b<0?' − '+(-b):b?' + '+b:'');
+ function tablePlot([i,j]){
+  const [m,b]=lines[i],xs=[-2,-1,0,1,2],x=xs[j],y=m*x+b;
+  const X=t=>295+t*34,Y=t=>96-14*t;
+  const points=xs.map(t=>[X(t),Y(m*t+b)]);
+  const plot=xs.map(t=>line('M'+X(t)+' 16V176','#406775',1)).join('')+
+   repeat(11,t=>line('M216 '+Y(t-5)+'H374','#406775',1))+
+   line('M217 96H374M295 12V178',ice,1.4)+label(387,81,'x',15)+label(307,15,'y',15)+
+   line('M'+points[0].join(' ')+'L'+points[4].join(' '),mint,2.6)+
+   '<path d="M295 '+Y(y)+'H'+X(x)+'V96" fill="none" stroke="'+gold+'" stroke-width="2" stroke-dasharray="4 4"/>'+
+   points.map(([a,b],k)=>'<circle cx="'+a+'" cy="'+b+'" r="'+(k===j?7:4)+'" fill="'+(k===j?gold:mint)+'" stroke="'+navy+'" stroke-width="1.5"/>').join('')+
+   label(206,101,'−2',14)+label(382,101,'2',14)+label(280,115,'0',14)+label(279,31,'5',14)+label(279,171,'−5',14);
+  const table=label(93,22,lineName(lines[i]),20,mint)+label(55,46,'x',16)+label(133,46,'y',16)+
+   xs.map((t,k)=>(k===j?rect(18,52+k*26,152,25,gold,5):'')+label(55,70+k*26,signed(t),17,k===j?navy:paper)+label(133,70+k*26,signed(m*t+b),17,k===j?navy:paper)).join('');
+  return scene(table+plot,'At x = '+signed(x)+', y = '+lineValue(m,x,b)+' = '+signed(y)+'. The point is ('+signed(x)+', '+signed(y)+'). Each step of 1 to the right moves the line '+(m>0?'up ':'down ')+Math.abs(m)+'.');
+ }
+ add({
+  id:'algebra-table',title:'Plot a table of values',goal:'Substitute signed numbers and see each (x, y) pair on a straight line.',
+  controls:[control('Rule',...lines.map(lineName)),control('Input x','−2','−1','0','1','2')],model:tablePlot,
+  steps:[
+   ['Choose an input','For y = 2x + 1, start at x = −2. Write y = 2 × (−2) + 1.'],
+   ['Calculate the output','Multiply first. The output is −4 + 1 = −3. Put −3 beside −2 in the table.'],
+   ['Plot the pair','Start at (0, 0). Move two units left, then three down. Mark (−2, −3).'],
+   ['Test the pattern','When x rises to −1, y becomes −2 + 1 = −1. The output rose by 2. Try x = 0 and check that y rises by 2 again.']
+  ],
+  make(n){
+   const r=Math.floor(n/6),m=2+r%4,b=1+r%7,x=-(2+r%6),y=m*x+b,rule=lineName([m,b]);
+   switch(n%6){
+    case 0:return number('Complete the table for '+rule+'. What is y when x = '+signed(x)+'?',y,'Replace x in brackets. Multiply before adding.',lineValue(m,x,b)+' = '+signed(m*x)+' + '+b+' = '+signed(y)+'.');
+    case 1:return number('The line '+rule+' crosses the y-axis where x = 0. What is y there?',b,'The product of a number and zero is zero.',m+' × 0 + '+b+' = '+b+'. The point is (0, '+b+').');
+    case 2:{
+     const a=x-1,c=m*a-b;
+     return pick('Which point belongs to '+lineName([m,-b])+' when x = '+signed(a)+'?',['('+signed(a)+', '+signed(c)+')','('+signed(c)+', '+signed(a)+')','('+signed(a)+', '+signed(m*a+b)+')'],
+      'Write x first. Calculate y using the signed input.',lineValue(m,a,-b)+' = '+signed(c)+'. Write the input first and the output second.','These coordinates are in reverse order.','Subtract the constant after multiplying.');
+    }
+    case 3:return number('For '+rule+', y = '+signed(y)+'. Which x gives this output?',x,'Undo the addition, then undo the multiplication.',signed(y)+' − '+b+' = '+signed(m*x)+'. Dividing this by '+m+' gives '+signed(x)+'.');
+    case 4:return number('On '+lineName([-m,b])+', x increases by 1. By how many units does y fall?',m,'Look at the number multiplying x. The answer is a positive distance.', 'From x = 0 to x = 1 the output moves from '+b+' to '+signed(b-m)+'. It falls by '+m+'.');
+    default:return number('A table has (0, '+b+'), (1, '+(b+m)+') and (2, '+(b+2*m)+'). The points lie on a straight line. Find y at x = 3.',b+3*m,'Find the increase between consecutive outputs.', 'Each step adds '+m+'. The next output is '+(b+2*m)+' + '+m+' = '+(b+3*m)+'.');
+   }
+  },
+  apply:'Choose a rule from the graph. Predict the output at x = 3, just beyond the table. Check it by substitution.',
+  criteria:['I wrote the rule and my prediction.','I used the change from one row to the next.','I checked by replacing x with 3.']
+ });
+
+ // Sizes in the diagram are scaled from the actual side lengths.
+ function splitArea([i,j,k]){
+  const h=i+2,x=3+2*j,c=k+2,w=x+c,u=Math.min(28,280/w,84/h);
+  const left=200-w*u/2,top=91-h*u/2,split=left+x*u;
+  const expanded=poly([h,'x'],[h*c,'']),perimeter=poly([2,'x'],[2*c+2*h,'']);
+  return scene(label(200,21,'Width = x + '+c,17)+
+   rect(left,top,x*u,h*u,mint,0)+rect(split,top,c*u,h*u,gold,0)+line('M'+split+' '+top+'v'+h*u,navy,2)+
+   label(left-22,97,h,18)+label((left+split)/2,97,h+'x',18,navy)+label(split+c*u/2,97,h*c,18,navy)+
+   label((left+split)/2,top-7,'x = '+x,16,ice)+label(split+c*u/2,top-7,c,16,gold)+
+   label(200,174,h+'(x + '+c+') = '+expanded+' = '+h*w,18),
+   'Area in square units is '+h+' × '+x+' + '+h+' × '+c+' = '+h*w+'. The outside edge measures '+perimeter+' = '+2*(h+w)+' units. The dividing line is inside the shape.');
+ }
+ add({
+  id:'algebra-area',title:'Expand and factorise a rectangle',goal:'Split the area into two parts and collect the outside lengths for the perimeter.',
+  controls:[control('Height','2','3','4'),control('Width x of the first part','3','5','7'),control('Extra width','2','3','4')],model:splitArea,
+  steps:[
+   ['Measure one rectangle','Height 2 and width x + 2 give an area of 2(x + 2) square units.'],
+   ['Cut at x','The first area is 2x. The second area is 2 × 2 = 4. Together they give 2x + 4. Both widths were multiplied by 2.'],
+   ['Put it back together','Both terms in 2x + 4 contain the factor 2. Divide each by 2 inside the brackets to recover 2(x + 2).'],
+   ['Trace the outer edge','Add the four sides. (x + 2) + 2 + (x + 2) + 2 = 2x + 8. At x = 3 the perimeter is 14 units and the area is 10 square units.']
+  ],
+  make(n){
+   const r=Math.floor(n/6),m=2+r%5,b=2+r%7,x=3+r%6,part='(x + '+b+')',a=m+part,full=m+'x + '+m*b;
+   switch(n%6){
+    case 0:return pick('Expand '+a+'.',[full,m+'x + '+b,'x + '+m*b],'Multiply each term inside the brackets by '+m+'.',m+' × x + '+m+' × '+b+' = '+full+'.','Multiply the extra width as well.','The height also multiplies x.');
+    case 1:return number('A rectangle is '+m+' units high and x + '+b+' units wide. When x = '+x+', what is its area in square units?',m*(x+b),'Find the whole width, then multiply by the height.',x+' + '+b+' = '+(x+b)+'. Area = '+m+' × '+(x+b)+' = '+m*(x+b)+'.');
+    case 2:return pick('A rectangle has sides x + '+b+' and '+m+'. Which expression gives its perimeter?',
+     ['2x + '+(2*b+2*m),'x + '+(b+m),'2x + '+(2*b+m)],'Trace two long sides and two short sides.','Double both side lengths. 2(x + '+b+') + '+2*m+' = 2x + '+(2*b+2*m)+'.','You have added just one of each side.','Count both sides of length '+m+'.');
+    case 3:return number('Fill the gap so that '+full+' = '+m+'(x + □) for every x.',b,'Divide the constant by the common height.',m*b+' ÷ '+m+' = '+b+'. Multiplying out '+a+' restores both terms.');
+    case 4:return number('The area is '+full+' square units. Keep the height at '+m+' and increase x by 1. How many square units are added?',m,'Imagine the new strip of width 1.', 'Its height is '+m+'. Its area is '+m+' × 1 = '+m+'.');
+    default:return pick('Factorise '+(m+1)+'x − '+(m+1)*b+' using the greatest common integer factor.',
+     [(m+1)+'(x − '+b+')',(m+1)+'(x + '+b+')',(m+1)+'(x − '+(m+1)*b+')'],'Keep the subtraction. Divide both terms by the common factor.', 'Both terms divide by '+(m+1)+'. Inside the brackets you get x − '+b+'.','Keep the minus sign.','The second term inside the brackets must also be divided.');
+   }
+  },
+  apply:'Choose new lengths on the model. Write the area as a product and as a sum. Calculate the perimeter separately.',
+  criteria:['Both area rules give the same result.','I counted each outside edge once.','I used square units for area and length units for perimeter.']
+ });
+
+ // Integer and decimal inputs are chosen to give exact terminating results.
+ const compareOps=['s + t','s − t','st','s ÷ t','t ÷ s'];
+ const compareResults=(s,t)=>[s+t,s-t,s*t,s/t,t/s].map(v=>Number(v.toFixed(6)));
+ const paren=n=>n<0?'('+signed(n)+')':signed(n);
+ function comparePlot([i,j,k]){
+  const s=[4,2,1,-2][i],t=[0.5,2,0.1,-1][j],values=compareResults(s,t);
+  const best=Math.max(...values),winners=compareOps.filter((_,n)=>values[n]===best);
+  const show=(a,b)=>[a+' + '+b,a+' − '+b,a+' × '+b,a+' ÷ '+b,b+' ÷ '+a][k];
+  const rows=compareOps.map((op,n)=>{
+   const y=25+35*n,active=n===k;
+   return (active?rect(6,y-18,158,31,gold):'')+label(51,y+3,op,17,active?navy:paper)+label(127,y+3,signed(values[n]),17,active?navy:mint);
+  }).join('');
+  const calc=show(paren(s),paren(t));
+  return scene(rows+line('M173 12V178','#607a87')+label(285,38,'s = '+signed(s)+', t = '+signed(t),18)+
+    label(285,80,compareOps[k],23,mint)+label(285,115,calc,19)+label(285,155,'= '+signed(values[k]),24,gold),
+    compareOps[k]+' = '+calc+' = '+signed(values[k])+'. '+(winners.length===1?winners[0]+' is greatest.':winners.join(' and ')+' share the greatest value.')+' '+(s>0&&t>0&&t<1?'Dividing a positive number by a number between 0 and 1 increases it.':'Compare the two divisions. Which value is the divisor?'));
+ }
+ add({
+  id:'algebra-compare',title:'Compare two-variable expressions',goal:'Substitute two values and compare the results of multiplying, adding, subtracting and dividing.',
+  controls:[control('Value of s','4','2','1','−2'),control('Value of t','0.5','2','0.1','−1'),control('Show the working',...compareOps)],model:comparePlot,
+  steps:[
+   ['Write down both values','For s = 4 and t = 0.5, which is greater, st or s ÷ t?'],
+   ['Calculate the product','st means s × t. Half of 4 is 2, so st = 2.'],
+   ['Calculate the quotient','s ÷ t means 4 ÷ 0.5. There are eight halves in 4. Check by multiplying 8 × 0.5 = 4.'],
+   ['Compare and reverse','8 is greater than 2. Reversing the division gives 0.5 ÷ 4 = 0.125. Try t = 2 and compare again.']
+  ],
+  make(n){
+   const r=Math.floor(n/6),a=2+r%9,b=2+r%5,t=[0.5,0.25,0.1][r%3],times=Math.round(a/t);
+   const product=Number((a*t).toFixed(2)),given='For s = '+a+' and t = '+t+', ';
+   switch(n%6){
+    case 0:return number(given+'find st.',product,'Letters side by side mean multiply.',a+' × '+t+' = '+product+'.');
+    case 1:return number(given+'find s ÷ t.',times,'How many groups of size '+t+' fit into '+a+'?', times+' × '+t+' = '+a+', so '+a+' ÷ '+t+' = '+times+'.');
+    case 2:return pick(given+'which expression has the greatest value?',['s ÷ t','st','s + t'],'Find all three values first.','The values are s ÷ t = '+times+', st = '+product+' and s + t = '+(a+t)+'.','Multiplying by '+t+' reduces the value.','Compare this small addition with division by '+t+'.');
+    case 3:return number('For s = −'+a+' and t = '+b+', find t − s.',b+a,'Replace s in brackets first.',b+' − (−'+a+') = '+b+' + '+a+' = '+(a+b)+'.');
+    case 4:return number('For s = '+a+' and t = −'+b+', calculate (s − t)².',(a+b)**2,'Work inside the brackets first.','('+a+' − (−'+b+'))² = '+(a+b)+'² = '+(a+b)**2+'.');
+    default:return number('If s = '+a+' and t = −'+b+', work out 3s − 2t.',3*a+2*b,'Evaluate 3s and 2t separately.', '3 × '+a+' − 2 × (−'+b+') = '+3*a+' + '+2*b+' = '+(3*a+2*b)+'.');
+   }
+  },
+  apply:'Keep s = 4. Compare st and s ÷ t for t = 0.5 and t = 2. Explain why the larger expression changes.',
+  criteria:['I wrote both products and both quotients.','I checked each division by multiplying back.','I explained what happened on either side of t = 1.']
  });
 })();

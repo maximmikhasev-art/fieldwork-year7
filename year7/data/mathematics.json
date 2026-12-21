@@ -313,7 +313,7 @@
    "cam,eng,guide",
    "In 2x the 2 multiplies x. The expression x² means x multiplied by itself. Substitution replaces each letter with its value.",
    "For x = 5, find 2x and x². Which is greater and by how much?",
-   "2x = 10 and x² = 25. The square is greater by 15."
+   "Substitute 5 for each x. In 2x, calculate 2 × 5 = 10. In x², calculate 5 × 5 = 25. The square is greater by 25 − 10 = 15."
   ],
   [
    "Algebra",
@@ -323,7 +323,7 @@
    "cam,eng,guide",
    "Terms with the same variables raised to the same powers can be combined. Keep different types of term separate.",
    "Simplify 4p + 3q − p + 2q + 6.",
-   "3p + 5q + 6. Combine the p terms, then the q terms. The constant stays separate."
+   "Group 4p − p, then 3q + 2q. The coefficient of p is 4 − 1 = 3 and the coefficient of q is 3 + 2 = 5. Keep the constant 6. The result is 3p + 5q + 6."
   ],
   [
    "Algebra",
@@ -333,7 +333,7 @@
    "cam,eng,guide",
    "Multiplying each term inside a bracket expands it. Taking a common factor out of a sum reverses this step.",
    "Expand 4(2x + 3). Then factorise 8x + 20 using its largest common integer factor.",
-   "8x + 12 for the first expression. The second is 4(2x + 5) because both terms divide by 4."
+   "Distribute 4 to both terms. 4 × 2x + 4 × 3 = 8x + 12. To factorise 8x + 20, divide both terms by their greatest common factor, 4. This gives 4(2x + 5)."
   ],
   [
    "Algebra",
@@ -363,7 +363,7 @@
    "cam,eng,guide",
    "Make a variable the subject by undoing the other operations around it. The new formula must work for the same values.",
    "A rectangle has perimeter P = 2(l + w). Express w in terms of P and l.",
-   "w = P/2 − l. Divide both sides by 2 and then subtract the length."
+   "Divide both sides by 2. Now P ÷ 2 = l + w. Subtract l from both sides to get w = P ÷ 2 − l. Check with l = 5 and P = 16. The width is 3 and the perimeter is 2 × (5 + 3) = 16."
   ],
   [
    "Algebra",
@@ -433,7 +433,7 @@
    "cam,eng,guide",
    "On a graph of y = mx + c, the gradient m tells you the change in y for a one-unit increase in x. The line crosses the y-axis at c.",
    "A straight line passes through (0, 3) and (4, 11). Find its equation and the value of y when x = 7.",
-   "y = 2x + 3. The gradient is (11 − 3) ÷ 4 = 2, so y = 17 at x = 7."
+   "The output rises from 3 to 11 as the input goes from 0 to 4. The gradient is (11 − 3) ÷ 4 = 2. At x = 0 the output is 3, so y = 2x + 3. When x = 7, y = 2 × 7 + 3 = 17."
   ],
   [
    "Sequences and graphs",
@@ -744,10 +744,10 @@
    "Look for a number that breaks the rule. Try twice the starting number."
   ],
   "Model a practical problem": [
-   "Five buses carry 60 people. Can you leave two behind?",
-   "No",
-   "Yes",
-   "Every passenger needs a place. Count another minibus for any passengers left over."
+   "What does the remainder 2 in 62 ÷ 12 represent?",
+   "Passengers who still need seats",
+   "Empty seats on the fifth bus",
+   "Five buses can carry 60 people. The two remaining passengers need seats in another bus."
   ],
   "Justify a pattern with algebra": [
    "Which form always gives an odd integer for an integer n?",
@@ -756,16 +756,16 @@
    "One more than a multiple of two is odd. Use a different letter for the other number."
   ],
   "Decimal place value and powers of ten": [
-   "In 0.36, which digit counts hundredths?",
-   "6",
-   "3",
-   "Read the tenths first and hundredths second. Keep that order when the tenths digit is zero."
+   "Which place does 7 occupy in 5.072?",
+   "Hundredths",
+   "Tenths",
+   "The zero holds the tenths place. The 7 is two positions to the right of the decimal point."
   ],
   "Order signed numbers on a line": [
-   "Which is farther left on the number line?",
-   "−2",
-   "−1",
-   "Moving left makes the value smaller. Compare the negative decimals using hundredths."
+   "Which comparison puts both negative values in hundredths?",
+   "−60 and −55 hundredths",
+   "−6 and −55 hundredths",
+   "−0.6 equals −0.60. Compare the two points to the left of zero."
   ],
   "Arithmetic with negative numbers": [
    "Subtracting a negative three is like which move?",
@@ -786,10 +786,10 @@
    "Multiplication and division have equal priority. Start from the left."
   ],
   "Factors, multiples and prime factorisation": [
-   "Is 4 a prime number?",
-   "No",
-   "Yes",
-   "A prime has exactly two positive factors. Keep breaking composite numbers into factors."
+   "After splitting 84 into 4 × 21, which factors need splitting again?",
+   "Both 4 and 21",
+   "Only 4",
+   "A prime has just two positive factors. Both 4 and 21 can be split into smaller factors greater than 1."
   ],
   "Highest common factor and lowest common multiple": [
    "For flashing lamps, are you looking for a common factor or a common multiple?",
@@ -798,10 +798,10 @@
    "List the positive times for each lamp and find their first match."
   ],
   "Powers, square roots and cube roots": [
-   "A cube has three equal dimensions. Which calculation gives its volume?",
-   "Side × side × side",
-   "Side × side",
-   "Find the length that gives the volume when multiplied by itself three times."
+   "Which calculation undoes cubing a length to make 64 cm³?",
+   "Find the cube root of 64",
+   "Divide 64 by 3",
+   "If the length is s, the volume is s × s × s. Find the value that makes this product 64."
   ],
   "Rounding and estimating": [
    "Which is the first significant digit of 0.04672?",
@@ -828,10 +828,10 @@
    "First find how many litres are actually in the jug."
   ],
   "Fractions, decimals and percentages": [
-   "What does percent mean?",
-   "Per hundred",
-   "Per ten",
-   "Compare the chosen designs with the total and then scale the fraction."
+   "Which fraction gives the share of designs chosen?",
+   "6/16",
+   "6/10",
+   "The denominator counts all 16 designs, including the six chosen. Then simplify or divide."
   ],
   "Simplify ratios and share a total": [
    "For a ratio of 4 to 10, how many parts share the total?",
@@ -870,10 +870,10 @@
    "Average each coordinate separately, keeping any minus signs."
   ],
   "Arithmetic sequences and nth terms": [
-   "What is the common difference in 2, 6, 10, 14?",
-   "4",
-   "2",
-   "Subtract a term from the term after it. Try the same idea on your sequence."
+   "What stays constant from 5 to 8 to 11 to 14?",
+   "The increase of 3",
+   "The starting value of 5",
+   "Subtract consecutive terms. That increase multiplies n in the rule. Check what must be added to reach 5 when n is 1."
   ],
   "Perimeter and compound area": [
    "What do you do with the area of the piece removed?",
@@ -894,22 +894,22 @@
    "Opposite angles are equal. Neighbouring angles make a straight line."
   ],
   "Collect data and check a sample": [
-   "Would only asking bus passengers include walkers?",
-   "No",
-   "Yes",
-   "A sample should give different travellers a chance to be included."
+   "Which change would make the travel survey more representative?",
+   "Sample across travel methods",
+   "Ask twice as many bus passengers",
+   "A larger sample from the same bus queue can still leave out every walker."
   ],
   "Mean, median, mode and range": [
-   "Which measure is sensitive to a very large extra value?",
+   "If 17 rises to 37 with all other values unchanged, which measure must rise?",
    "Mean",
    "Median",
-   "The mean uses the total. The median uses the middle position once the values are ordered."
+   "The sum rises, but the middle value stays in position three. Compare the effect on both measures."
   ],
   "Probability scales and complements": [
-   "How many outcomes are possible on a spinner with eight labelled sections?",
-   "Eight",
-   "Four",
-   "Count each equal section as a possible outcome before grouping colours."
+   "Which fraction represents landing on gold before finding its complement?",
+   "4/8",
+   "1/3",
+   "Each equal section has the same chance. Count the four gold sections among all eight sections."
   ],
   "Find a percentage of an amount": [
    "If the new total is 125% of the original, has it increased or decreased?",
@@ -930,10 +930,10 @@
    "Count the tiles along both sides of the square before multiplying."
   ],
   "Expand and factorise": [
-   "Which expression is equal to 3(x + 2)?",
-   "3x + 6",
-   "3x + 2",
-   "Multiply every term in the bracket by the outside number."
+   "What does the 4 multiply in 4(2x + 3)?",
+   "Both 2x and 3",
+   "Only 2x",
+   "The bracket represents one quantity. There are four copies of the 2x and four copies of the 3."
   ],
   "Horizontal and vertical lines": [
    "On a horizontal line, which coordinate stays fixed?",
@@ -984,10 +984,190 @@
    "Multiply the full angle by the fraction of pupils who chose swimming."
   ],
   "Experimental probability and fairness": [
-   "What is the total number of flips?",
-   "20",
-   "13",
-   "Compare the number of heads with all the flips, including tails."
+   "Which ratio estimates the probability of heads from the flips?",
+   "Heads ÷ all flips",
+   "Heads ÷ tails",
+   "An experimental probability compares successful trials with all trials. One short run can differ from a fair coin’s expected proportion."
+  ],
+  "Rearrange a formula": [
+   "To undo P = 2(l + w), which operation isolates the brackets?",
+   "Divide P by 2",
+   "Subtract 2 from P",
+   "The 2 multiplies the whole bracket. Undo multiplication with division."
+  ],
+  "Linear functions and gradient": [
+   "From (0, 3) to (4, 11), which calculation gives the gradient?",
+   "(11 − 3) ÷ (4 − 0)",
+   "11 ÷ 4",
+   "Use the change in y divided by the change in x. The line begins this interval at height 3."
+  ],
+  "Index laws and negative powers": [
+   "Which calculation gives the index of 2 in 2³ × 2⁻⁵?",
+   "3 + (−5)",
+   "3 − (−5)",
+   "When multiplying powers of the same base, add their signed indices. Subtract indices when dividing."
+  ],
+  "Standard form": [
+   "What multiplies 0.00056 to give 5.6?",
+   "10⁴",
+   "10⁵",
+   "The 5 moves four places to the left in the place-value chart. Use the reciprocal multiplier to return to the original number."
+  ],
+  "Exact numbers and the infinite number line": [
+   "How could you test whether 1.41 is exactly √2?",
+   "Check if 1.41² equals 2",
+   "Check if √2 rounds to 1.41",
+   "Different numbers can round to the same value. Squaring tests the exact equality."
+  ],
+  "Rounding intervals and error bounds": [
+   "What distance from 4.7 m takes you halfway to the next tenth?",
+   "0.05 m",
+   "0.1 m",
+   "Two consecutive tenths are 0.1 m apart. Each rounding boundary is halfway between them."
+  ],
+  "Percentage change and original values": [
+   "After a 20% discount, what percentage of the original price does 16 rials represent?",
+   "80%",
+   "120%",
+   "Take the discount away from the original 100%. Use the remaining percentage to find the original price."
+  ],
+  "Simple interest": [
+   "Which amount earns 4% in the second year of simple interest?",
+   "150 rials",
+   "156 rials",
+   "Simple interest uses the original amount every year. Including the first year’s interest would compound it."
+  ],
+  "Inverse proportion": [
+   "If each printer works at the same rate, which quantity stays fixed for this job?",
+   "Printers × minutes",
+   "Minutes ÷ printers",
+   "Each printer contributes one printer-minute of work in a minute. More printers share the same total work."
+  ],
+  "Compound units, speed and density": [
+   "Which fraction of an hour is 40 minutes?",
+   "40/60",
+   "40/100",
+   "An hour has 60 minutes. Convert the time to hours before dividing the distance by it."
+  ],
+  "Equations with unknowns on both sides": [
+   "After expanding 3(x + 2) = x + 16, subtract x from both sides. What remains?",
+   "2x + 6 = 16",
+   "2x + 2 = 16",
+   "Multiply the 2 inside the bracket by 3 as well. Subtracting x changes the variable terms only."
+  ],
+  "Inequalities on a number line": [
+   "Should a value giving exactly 13 be included in 3x + 1 ≤ 13?",
+   "Yes, use a filled endpoint",
+   "No, use an open endpoint",
+   "The line under the inequality sign allows equality. Keep only positive integers in the final list."
+  ],
+  "Expand a pair of brackets": [
+   "Which two products supply the terms in x when expanding (x + 3)(x + 5)?",
+   "5x and 3x",
+   "x² and 15",
+   "Pair x in each bracket with the number in the other bracket. The other products give the square and the constant."
+  ],
+  "Geometric sequences": [
+   "Which multiplier takes the first term, 80, to the next term, 40?",
+   "40 ÷ 80",
+   "80 ÷ 40",
+   "Divide the next term by the previous one. The multiplier must reduce a positive term in this sequence."
+  ],
+  "Simultaneous equations on a graph": [
+   "At x = 2, what output does the second rule y = 7 − x give?",
+   "5",
+   "3",
+   "The first rule gives 3. At an intersection both rules must give the same output for that input."
+  ],
+  "Quadratic and other curved graphs": [
+   "If x² − 1 = 8, what is x²?",
+   "9",
+   "7",
+   "Add 1 to both sides to undo the subtraction. Then consider a positive and a negative input."
+  ],
+  "Interpret a journey graph": [
+   "What does a horizontal section of this distance–time graph show?",
+   "Time passes at a fixed distance",
+   "The walker moves at a steady non-zero speed",
+   "A walk at a non-zero speed changes the distance travelled. Look for two times with the same distance."
+  ],
+  "Area of a trapezium": [
+   "Which two lengths do you average for the trapezium area formula?",
+   "4 m and 8 m",
+   "8 m and 3 m",
+   "Average the parallel sides. The perpendicular 3 m is the height and is used afterwards."
+  ],
+  "Circumference and area of a circle": [
+   "Which length goes into πr² for this pool?",
+   "5 m",
+   "10 m",
+   "The 10 m diameter runs all the way across. The radius reaches only from the centre to the edge."
+  ],
+  "Volume and capacity of prisms and cylinders": [
+   "Which calculation gives the tank’s circular base area in cm²?",
+   "π × 10²",
+   "2 × π × 10",
+   "The second calculation measures the boundary. Multiply the area of the base by the tank height to get volume."
+  ],
+  "Plans and elevations": [
+   "From directly above the stack of four cubes, how many top faces can you see?",
+   "One",
+   "Four",
+   "The uppermost cube hides the other three. Each stack occupies one position in the top view."
+  ],
+  "Regular polygons and symmetry": [
+   "A full turn around the octagon covers all eight exterior angles. What is their total?",
+   "360°",
+   "180°",
+   "One full turn brings you back to the starting direction. Divide the turn into eight equal parts."
+  ],
+  "Compass constructions and perpendicular distance": [
+   "At an intersection of the arcs, how far is the point from A and from B?",
+   "4 cm from each",
+   "3 cm from each",
+   "Both arcs have radius 4 cm. The 3 cm measurement belongs to half of AB, along the segment itself."
+  ],
+  "Congruence, similarity and enlargement": [
+   "What is the scale factor for lengths from the smaller triangle to the larger?",
+   "2",
+   "4",
+   "The side ratios are 6/3, 8/4 and 10/5. For area, apply the length factor in two directions."
+  ],
+  "Pythagoras’ theorem": [
+   "Which quantity equals 9² + 12² for the rectangular court?",
+   "The square of the diagonal",
+   "The diagonal itself",
+   "The diagonal is opposite the right angle. Take a square root after adding the squared side lengths."
+  ],
+  "Right-angled trigonometry": [
+   "Which two lengths form sin 30° in the ramp triangle?",
+   "Rise ÷ ramp length",
+   "Rise ÷ distance along the ground",
+   "The rise is opposite 30°. Sine divides that length by the hypotenuse, the sloping ramp."
+  ],
+  "Compare distributions and spot outliers": [
+   "Both teams have a middle time of 10 seconds. Which comparison helps judge consistency?",
+   "Compare the two ranges",
+   "Compare the two medians",
+   "The range measures spread from smallest to largest. Equal middle values can hide different spreads."
+  ],
+  "Scatter graphs and correlation": [
+   "What happens to drink sales as the recorded temperatures increase?",
+   "They rise in all four observations",
+   "They rise by a fixed amount each time",
+   "The sales increases are 5, 12 and 7. A positive association can have unequal steps."
+  ],
+  "Sets and Venn diagrams": [
+   "If you add 16 chess players and 14 swimmers, how often have you counted each of the six who do both?",
+   "Twice",
+   "Once",
+   "Each shared pupil appears on both lists. Remove one duplicate for each pupil in the overlap."
+  ],
+  "Sample spaces for combined events": [
+   "How should you record HT and TH for the two coins?",
+   "Two separate outcomes",
+   "One outcome called a head and a tail",
+   "Label the coins first and second. A head on the first coin is a different outcome from a head on the second."
   ]
  }
 }

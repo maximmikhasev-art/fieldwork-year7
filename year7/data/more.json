@@ -378,6 +378,120 @@
       "Je m’appelle",
       "J’habite à",
       "Use the first phrase for your name and the second for your town."
+    ],
+    "Represent two viewpoints": [
+      "Whose walk from the bus stop gets longer?",
+      "People going to the market",
+      "People going to school",
+      "Moving closer to the school takes the stop farther from the market. Explain one effect for each destination."
+    ],
+    "Share a decision": [
+      "Which comparison makes it easier to judge the routes fairly?",
+      "Both routes at rush hour",
+      "One at rush hour and one at midday",
+      "Traffic changes during the day. Compare the routes at similar times, then decide who will record and check each measurement."
+    ],
+    "Revise a conclusion": [
+      "Can we compare the two routes on Sunday using just the figures given?",
+      "No, Sunday’s B count is missing",
+      "Yes, use Monday’s B count",
+      "Monday’s figure describes a different day. Put both routes in one row for each day and mark any missing counts."
+    ],
+    "Observational drawing": [
+      "What is the negative space inside a cup handle?",
+      "The gap between the loop and cup",
+      "The solid material of the loop",
+      "Look through the handle. Compare the shapes of the two gaps while keeping the cups the same size."
+    ],
+    "Explain a revision": [
+      "When testing thicker lines, what should stay the same?",
+      "The viewing distance",
+      "The line thickness",
+      "Line thickness is the change being tested. Moving closer could improve visibility by itself, so compare both drafts from one spot."
+    ],
+    "Listening and arrangement": [
+      "Which clue tells you whether the tempo changes?",
+      "The spacing between beats",
+      "The loudness of the beats",
+      "Tempo measures how quickly beats arrive. Check their spacing first, then name the feature that gets quieter."
+    ],
+    "Choose a team tactic": [
+      "On the diagram, where would a teammate offer a new passing angle?",
+      "In open space to one side",
+      "Directly behind a defender",
+      "Trace a line from the ball to the teammate. A defender on that line could block the pass. Mark a clear route."
+    ],
+    "Evaluate a performance": [
+      "What makes the passing results comparable?",
+      "Successful passes as a fraction of attempts",
+      "Successful passes alone",
+      "There were different numbers of attempts. Reduce 6/10 and 9/15 to compare how often each pass succeeded."
+    ],
+    "Inclusive teamwork": [
+      "Which rule makes a third player take part?",
+      "Three different players must touch the ball",
+      "The team must complete three passes",
+      "Two players could exchange all three passes. Count different participants to check whether the rule changes who is involved."
+    ],
+    "Make a manageable plan": [
+      "Which starting step has a clear stopping point?",
+      "Write two questions for the report",
+      "Think about the whole report",
+      "Two questions give you a visible finish. Choose one small action that will leave something useful on the page."
+    ],
+    "Ask for the support you need": [
+      "Which change would let the pupil check a forgotten step independently?",
+      "A short written list of steps",
+      "Hearing all the steps together once more",
+      "Repeating the whole list still asks the pupil to remember it. A written list lets them check one step at a time."
+    ],
+    "Listen before deciding": [
+      "Which question checks both friends’ needs before choosing a place?",
+      "When do you need to talk and when do you need quiet?",
+      "Who suggested a place first?",
+      "The order of suggestions tells you little about the task. Separate the time for discussion from the time for quiet work."
+    ],
+    "Choose a material": [
+      "Which property lets you read a map through its cover?",
+      "Transparency",
+      "Water resistance",
+      "A waterproof cover could hide the map. Check whether you can see through it, then consider protection from splashes."
+    ],
+    "Use feedback in a system": [
+      "At 26 °C, does the open vent meet the rule for closing?",
+      "No, it must drop below 24 °C",
+      "Yes, it is below 27 °C",
+      "The 27 °C limit controls opening. Follow the separate closing rule and keep the previous state until that rule applies."
+    ],
+    "Adapt a menu to a season": [
+      "Which feature of the cucumber should guide the replacement?",
+      "A firm, crisp texture",
+      "A matching green colour",
+      "The ingredient supplies crunch. Compare the texture of each available ingredient before choosing one."
+    ],
+    "Representation and decisions": [
+      "Which approach gives quieter classmates a chance to contribute?",
+      "Invite written suggestions from everyone",
+      "Listen only to volunteers at the front",
+      "People who do not speak in a meeting may still have ideas. Include a way for them to respond, then consider minority views."
+    ],
+    "Evidence in a debate": [
+      "What must the speaker show to support longer library hours?",
+      "Readers still need the library at closing time",
+      "Readers like the way the library looks",
+      "The claim concerns opening hours. Choose evidence about demand near closing and consider whether it happens regularly."
+    ],
+    "Block a scene": [
+      "Which change can an audience see in a silent scene?",
+      "The actors turn to face each other",
+      "The actors silently decide to agree",
+      "A decision inside a character’s head is invisible. Sketch their positions and facing directions before and after the change."
+    ],
+    "Interpret a short French message": [
+      "Which part of the message gives the time of day?",
+      "à midi",
+      "demain",
+      "Demain gives the day. À midi tells you the hour. Now use devant le musée to place the meeting."
     ]
   }
 }

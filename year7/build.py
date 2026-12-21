@@ -23,6 +23,7 @@ seen=set()
 for src in sorted((root/'data').glob('*.json')):
     unit=json.loads(src.read_text(encoding='utf-8'))
     assert all(s['url'].startswith(('https://','http://')) for s in unit['sources'].values())
+    assert {row[1] for row in unit['topics']}==set(unit.get('firstMoves',{})),src
     for row in unit['topics']:
         assert len(row)==8 and all(isinstance(x,str) and x.strip() for x in row),row
         assert row[2] in ('start','build','choice')
@@ -64,10 +65,13 @@ assert 'fieldwork-year7/progress/v1/' in client
 client=';(()=>{\n'+client+'\n'+(root/'connect.js').read_text()+'\n})();\n'
 extras='fair playScience playTech playWords engProjects engPractice engImport'.split()
 style=font_css+'\n'.join((shared/f'{name}.css').read_text() for name in ('project-art','models','place-support'))
-style+='\n'.join((root/f'{name}.css').read_text() for name in ['shell',*modules,'engLessons','hub','scope',*extras,'checks','connect','journey','coast','expedition','studios'])
+style+='\n'.join((root/f'{name}.css').read_text() for name in ['shell',*modules,'engLessons','hub','scope',*extras,'checks','connect','journey','coast','expedition','studios','term','sheetProjects'])
+book=repo/'public/Year7-Spreadsheets.xlsx'
+workbook=('data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,'+base64.b64encode(book.read_bytes()).decode()) if offline else 'public/'+book.name
+code+='const workbookUrl='+json.dumps(workbook)+';\n'
 code+='const studioPacks=[];\n'
 code+='const topicData = '+json.dumps(data,ensure_ascii=False)+';\nconst art = '+json.dumps(art)+';\n'
-code+='\n'.join((root/f'{name}.js').read_text() for name in ['core',*modules,'engLessons','teaching','catalogue','transfer','scope',*extras,'photo','checks','sequenceBank','links','discover','journey','coast','coastWater','coastBeacon','coastMuseum','expedition','studioAlgebra','studioScience','studioEnglish','studioPlaces','studioComputing','studioArabic','studioArts','ownNumbers','ownSheet','ownGraph','studios'])
+code+='\n'.join((root/f'{name}.js').read_text() for name in ['core',*modules,'engLessons','teaching','catalogue','transfer','scope',*extras,'photo','checks','sequenceBank','links','discover','journey','coast','coastWater','coastBeacon','coastMuseum','expedition','studioAlgebra','studioScience','studioEnglish','studioPlaces','studioComputing','studioAdvanced','studioArabic','studioArts','ownNumbers','sheetMath','ownSheet','sheetProjects','ownGraph','term','topicLinks','studios'])
 code+='\n'+client+(root/'app.js').read_text()
 assert '</script' not in code.lower()
 content=(root/'shell.html').read_text().replace('/*STYLES*/',style).replace('/*APP*/',code).replace('FONT_LICENCES','\n'.join(licences).replace('--','—'))

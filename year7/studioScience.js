@@ -47,7 +47,7 @@
    const outcome=c?['Starts moving right','Starts moving left','Stays still'][balance(x,y)]:effect[balance(x,y)];
    return frame(rover(x,y),`Support balances weight. Drive ${x} N right, drag ${y} N left (a headwind). Resultant ${Math.abs(d)} N${d?d>0?' right':' left':''}. <b>${outcome}.</b>`);
   },
-  steps:[['Separate directions','A rover travels right. The ground pushes up as strongly as gravity pulls down. This pair balances.'],['Compare opposite arrows','The motor drives it with 12 N to the right. Air pushes with 8 N to the left. 12 − 8 = 4 N to the right.'],['Predict the change','The resultant acts along the motion, so the rover speeds up. Raise drag to 12 N. Zero resultant means the rover keeps its new speed and direction.']],
+  steps:[['Separate directions','A rover travels right. The ground pushes up as strongly as gravity pulls down. This pair balances.'],['Compare opposite arrows','The motor drives it with 12 N to the right. A headwind pushes with 8 N to the left. 12 − 8 = 4 N to the right.'],['Predict the change','The resultant acts along the motion, so the rover speeds up. Set drive and drag to 12 N. Zero resultant means the rover keeps its new speed and direction.']],
   make(n){
    const a=4+2*(n%11),b=a+[2,0,-2,4,-4,0][n%6];
    const i=balance(a,b);
@@ -57,6 +57,43 @@
   },
   apply:'Sketch a force diagram for a cyclist slowing down on a flat road. Then draw one for steady speed.',
   criteria:['Label weight and support with equal opposite arrows.','Make resistance larger than drive while slowing.','Use equal horizontal arrows for steady straight travel.']
+ });
+
+ // Forces on an aircraft at one instant, with balanced lift and weight
+ // possible at the same time as a change in horizontal speed.
+ const airframe=at(200,109,
+  path('M-70 -23L-58 -23L-42 -5H23L38 -13L58 -11L74 1Q60 10 26 10H-47L-65 5Z',cream,ink,2)+
+  path('M-19 0L-43 24L-25 24L18 0Z',gold,ink,2)+
+  path('M39 -9L53 -8L61 -2H38Z',teal)+repeat(6,j=>dot(16-j*9,-1,2,ink)));
+ const airValues=['4 N','8 N','12 N'];
+ const change=(d,pos,neg,steady)=>d>0?pos:d<0?neg:steady;
+ studioPacks.push({
+  id:'flight-forces',subject:'physics',title:'Change a flight path',goal:'Find two ways to slow down, then start a climb without changing forward speed.',
+  controls:[ctrl('Thrust →',airValues),ctrl('Drag ←',airValues),ctrl('Lift ↑',airValues)],
+  model([i,j,k]){
+   const thrust=4*(i+1),drag=4*(j+1),lift=4*(k+1),dx=thrust-drag,dy=lift-8;
+   const draw=rect(0,0,400,219,sky)+
+    airframe+arrow(277,111,thrust*7,0,ink)+arrow(123,111,drag*7,180,ink)+
+    arrow(200,99,lift*6,-90,teal)+arrow(200,121,48,90,teal)+
+    txt(335,92,'Thrust '+thrust+' N')+txt(65,92,'Drag '+drag+' N')+
+    txt(262,43,'Lift '+lift+' N',teal)+txt(274,158,'Weight 8 N',teal)+
+    rect(0,178,400,41,ink)+txt(200,204,'Resultant   '+Math.abs(dx)+' N '+(dx>0?'right':dx<0?'left':'across')+'   ·   '+Math.abs(dy)+' N '+(dy>0?'up':dy<0?'down':'vertical'),cream,16);
+   return frame(draw,'The model plane starts in level flight to the right. '+change(dx,'It speeds up horizontally.','It slows down horizontally.','Its horizontal speed stays the same.')+' '+change(dy,'It starts to climb.','It starts to descend.','It stays level.'),219);
+  },
+  steps:[['Read one direction at a time','The plane starts level. Set thrust, drag and lift to 8 N. The weight is always 8 N. Each pair balances.'],['Make it slow down','Reduce thrust to 4 N. The force to the left is now 8 − 4 = 4 N. Or restore thrust to 8 N and raise drag to 12 N. Both changes give 4 N left.'],['Change its direction','Set thrust and drag back to 8 N. Raise lift to 12 N. The upward force is 12 − 8 = 4 N. It starts to climb while moving forwards.']],
+  make(n){
+   const w=8+2*(n%13),f=w+2+2*(n%4),a=1+Math.floor(n/6)%4;
+   switch(n%6){
+    case 0:return ask(`A bird flies level. Lift and weight are each ${w} N. What change starts a climb?`,['Increase lift','Increase weight','Increase forward force only'],0,'Look at the vertical arrows.','An upward resultant makes the bird start to rise.');
+    case 1:return ask(`A plane moves right. Thrust and drag are both ${w} N. How can you slow it while keeping it level?`,['Lower thrust or raise drag','Raise thrust or lower drag','Lower thrust and lift'],0,'Which change leaves a force pointing left without altering vertical balance?','A larger backward force slows the plane. Keep lift and weight equal.');
+    case 2:return calc(`A glider has lift of ${f} N and weight of ${w} N. How large is its upward resultant in N?`,f-w,'Compare lift and weight.',`${f} − ${w} = ${f-w} N upwards.`);
+    case 3:return ask(`A plane flies due north at ${w} m/s. Which sideways force starts a turn to the east?`,['East','North','South'],0,'A sideways pull bends the path.','An eastward force adds an eastward part to its motion.');
+    case 4:return calc(`A powered model has ${f} N thrust right and ${w} N drag left. How many more newtons of drag would balance the thrust?`,f-w,'Make the opposite arrows equally long.',`${w} + ${f-w} = ${f} N.`);
+    default:return calc(`A bird has ${w} N weight. What lift gives an upward resultant of ${a} N? Give your answer in N.`,w+a,'The lift must support the full weight and provide the extra force upwards.',`${w} + ${a} = ${w+a} N.`);
+   }
+  },
+  apply:'Draw a level plane slowing down. Label all four arrows in newtons. Then change one arrow so it starts to climb as it slows.',
+  criteria:['The original lift balances weight.','Drag exceeds thrust in both cases.','The new lift exceeds weight.']
  });
  const dirs=['east','south','west','north'];
  studioPacks.push({
@@ -91,7 +128,7 @@
     rect(12,7,237,26,ink,7)+txt(130,25,'One block per second',cream)+txt(200,146,'Distance in metres',sky)+txt(200,175,eq,cream,20),
     `The drone covers ${s} m every second for ${t} seconds. <b>${sdt[k]}</b> = ${eq}.`);
   },
-  steps:[['Read the units','A drone travels 360 m in 2 minutes. For m/s, use metres and seconds. 2 × 60 = 120 s.'],['Calculate speed','Average speed = total distance ÷ total time. 360 ÷ 120 = 3 m/s. The drone may have varied its speed.'],['Reuse the relationship','At a steady 3 m/s, a 4 s flight covers 3 × 4 = 12 m. A 15 m flight takes 15 ÷ 3 = 5 s.']],
+  steps:[['Choose the unit','The standard units are metres (m) and seconds (s). A speed of 3 m/s means travelling 3 metres each second. Use km/h when distance is in kilometres and time in hours.'],['Read the units','A drone travels 360 m in 2 minutes. For m/s, use metres and seconds. 2 × 60 = 120 s.'],['Calculate speed','Average speed = total distance ÷ total time. 360 ÷ 120 = 3 m/s. The drone may have varied its speed.'],['Reuse the relationship','At a steady 3 m/s, a 4 s flight covers 3 × 4 = 12 m. A 15 m flight takes 15 ÷ 3 = 5 s.']],
   make(n){
    const s=3+n%13,t=5+n%9,d=s*t;
    switch(n%5){
@@ -156,7 +193,7 @@
    const note=i==null?'This position is empty among the first 20. Try period 2 or 3.':`<b>${names[i]} (${elements[i]})</b> · atomic number ${i+1}. ${categories[family(i)]}. Read the capital letter and any lower-case letter together.`;
    return frame(table,`Period ${r+1}, group ${groups[j]}. ${note}`,204);
   },
-  steps:[['Read the symbol','Look at Na. Both letters belong to sodium. The first letter is capital and the second is lower case.'],['Find its address','Na is in the third row, period 3. It sits below Li in group 1. We use group numbers 1–18. Groups 13–18 are sometimes labelled 3–7 and 0 in school charts.'],['Use atomic number','Na is number 11. Elements are ordered by proton number. Sodium is a metal. Boron and silicon have some properties of both metals and non-metals.']],
+  steps:[['Read the symbol','Look at Na. Both letters belong to sodium. The symbol comes from the name natrium. Read each capital and the following lower-case letter together.'],['Spot a change of meaning','CO is carbon monoxide, made from carbon and oxygen. Co is a single element, cobalt, beyond the first 20.'],['Find its address','Na is in the third row, period 3. It sits below Li in group 1. We use group numbers 1–18. Groups 13–18 are sometimes labelled 3–7 and 0 in school charts.'],['Use atomic number','Na is number 11. Elements are ordered by proton number. Mass usually rises too, but argon (18) is heavier per atom on average than potassium (19). Sodium is a metal. Boron and silicon have some properties of both metals and non-metals.']],
   make(n){
    const i=(n*7+10+Math.floor(n/20))%20,r=rows.findIndex(row=>row.includes(i)),g=groups[rows[r].indexOf(i)];
    const reason=`${names[i]} has symbol ${elements[i]} and atomic number ${i+1}. It is in period ${r+1} and group ${g}.`;
@@ -169,7 +206,6 @@
   criteria:['Sulfur is S in group 16.','Chlorine is Cl in group 17.','Both are non-metals in period 3.']
  });
  const atoms={Ne:'#f8d59c',H:cream,O:coral,C:'#b8cbde',N:sky,S:'#ffe46d'};
- const symbols={Ne:'neon',H:'hydrogen',O:'oxygen',C:'carbon',N:'nitrogen',S:'sulfur'};
  const particleNames=['Ne','O₂','H₂O','CO₂','NH₃','SO₂'];
  const formulaParts=[['Ne'],['O','O'],['O','H','H'],['C','O','O'],['N','H','H','H'],['S','O','O']];
  const atom=(x,y,s)=>dot(x,y,17,ink)+dot(x,y,15,atoms[s])+txt(x,y+5,s);
@@ -196,13 +232,67 @@
   apply:'Sketch three small containers for pure neon, pure carbon dioxide and a mixture of both. Add a key.',
   criteria:['Show single Ne atoms.','Draw two O atoms attached to each C atom.','Show both particle types separately inside the mixture.']
  });
+
+ // These are observations of prepared samples, not a practical procedure.
+ const sampleNames=['Iron + sulfur','Iron sulfide','Sodium chloride','Mineral water','Air'];
+ const sampleEvidence=[
+  ['Mixture','Iron grains and yellow sulfur grains remain distinct.','A magnet can pick out the iron grains.','The proportions can vary. The iron keeps its magnetic behaviour.'],
+  ['Compound','The sample is one dark solid.','A magnet cannot pull out separate iron grains from pure FeS.','FeS has one iron for every sulfur in this formula. Its properties differ from those of its elements.'],
+  ['Compound','This sample is a white crystalline solid.','The crystals are neither a shiny metal nor a greenish gas.','Sodium and chlorine form sodium chloride, NaCl. Its ions occur in a fixed 1 to 1 ratio.'],
+  ['Mixture','The clear sample looks uniform.','A water analysis shows several dissolved salts.','Different springs contain different amounts of dissolved substances. A clear liquid can be a mixture.'],
+  ['Mixture','The gas sample looks uniform.','An analysis detects both nitrogen and oxygen.','Green pairs represent nitrogen and orange pairs oxygen. The two gases remain separate substances. The model omits trace gases.']
+ ];
+ const grain=(x,y,colour)=>at(x,y,path('M-8 3L-3 -6L7 -4L8 2L3 7L-6 5Z',colour,ink,1));
+ function specimen(i,detail){
+  const iron='#b3bfc4',sulfur='#ffe068',solid='#253849',glass='#6f9daf';
+  const picture=i===0?repeat(16,n=>grain(44+n%8*16,n%2||!detail?116+Math.floor(n/8)*16:56+Math.floor(n/8)*16,n%2?sulfur:iron)):
+    i===1?path('M38 130L49 80L76 73L105 46L150 68L165 126L139 141L57 141Z',solid,ink,3)+line('M49 80L96 92L105 46M96 92L139 141M96 92L150 68',glass,2):
+    i===2?repeat(14,n=>at(47+n%7*17+(n%2)*5,99+Math.floor(n/7)*19+Math.sin(n)*7,rect(-10,-10,20,20,'#fff',2),n*37)):
+    i===3?rect(34,75,134,66,'#90d8f0')+(detail?repeat(7,n=>dot(51+n*16,94+(n*41)%35,4,teal)):''):
+    detail?repeat(9,n=>at(52+n%3*49,52+Math.floor(n/3)*36,dot(-8,0,8,n%7?teal:coral)+dot(8,0,8,n%7?teal:coral),30*n)):'';
+  const probe=detail&&i<2?rect(43,12,116,29,coral,5)+txt(101,32,'Magnet'):'';
+  return rect(0,0,400,203,ink)+rect(12,7,176,156,sky,9)+picture+probe+
+    line('M32 40V143H170V40',ink,3)+txt(294,52,'Sample',sky)+txt(294,79,sampleNames[i],cream,17)+
+    txt(294,109,detail?'Evidence':'Appearance',mint)+txt(294,135,(detail?['Iron moves','No iron grains','New properties','Dissolved salts','Different gases']:['Two colours','Dark solid','White crystals','Clear liquid','Colourless gas'])[i],cream,16)+
+    txt(200,190,detail?sampleEvidence[i][0]:'Predict first. Then inspect the evidence.',gold,16);
+ }
+ studioPacks.push({
+  id:'substance-change',subject:'chemistry',title:'Mixture or new compound?',goal:'Use properties and composition to decide whether substances have chemically combined.',
+  controls:[ctrl('Sample',sampleNames),ctrl('View',['Appearance','Evidence'])],
+  model([i,k]){
+   const e=sampleEvidence[i];
+   return frame(specimen(i,k),k?e[2]+' '+e[3]+(i>=3?' Dots are a model of the contents, drawn much larger than life.':''):e[1]+' Would you classify it as a compound or a mixture?',203);
+  },
+  steps:[['Start with a prediction','The sample contains both iron and sulfur. This alone cannot tell you whether they have reacted.'],['Check the evidence','In the mixture, a magnet pulls out iron grains. The iron still has its own properties.'],['Compare the compound','In pure iron sulfide, FeS, the elements are chemically combined. A magnet cannot separate the iron from the compound.'],['Try a different case','Mineral water looks uniform. Dissolved substances can be present in different amounts, so mineral water is a mixture.']],
+  make(n){
+   const cases=[
+    ['A magnet lifts grey iron grains out of yellow sulfur. What does this show?','The iron retains a property of its own','Sulfur has become iron','A pure compound has formed','Can the pieces still be separated by a magnet?','The iron can be separated because it remains iron in this mixture.'],
+    ['Pure FeS contains iron and sulfur in a fixed ratio. Which term fits?','Compound','Mixture','Element','Count element types and check how they are joined.','Two different elements are chemically combined.'],
+    ['A clear spring sample contains dissolved salts. What is it?','Mixture','Pure water','One element','Appearance can hide dissolved substances.','The water and salts are different substances.'],
+    ['Why does sodium chloride have different properties from sodium?','A new compound has formed','Sodium only changed shape','There is no sodium in NaCl','Look at what happened to the elements.','The ions in the salt form a new structure with its own properties.'],
+    ['Air contains nitrogen and oxygen gases together. What describes air?','A mixture','A pure compound','An element','Are all the gas particles identical?','Different substances share the same space.'],
+    ['Why does a magnet fail to extract iron from pure iron sulfide?','Iron is chemically combined with sulfur','The iron atoms vanished','Sulfur hides loose iron grains','Compare iron grains with the compound FeS.','Iron is part of a new compound. A magnet cannot separate its elements.'],
+    ['Two lakes contain different quantities of dissolved salt per litre. Which idea does this illustrate?','A mixture can have variable proportions','Each lake is a new element','Water has a different formula in each lake','Consider what has changed.','Varying the amount of dissolved salt leaves water molecules as H₂O.'],
+    ['Which fact alone proves a particular sample is a mixture?','It contains both water and dissolved oxygen','It is transparent','It contains two elements','Two elements can also form one compound.','Water and oxygen are distinct substances. Transparency alone tells us little.']
+   ];
+   const [q,a,b,c,h,w]=pick(cases,n);
+   return ask(q,[a,b,c],0,h,w);
+  },
+  apply:'Write labels for two sample jars. Both contain iron and sulfur. One holds a mixture, the other pure iron sulfide. Which observation would help you tell them apart?',
+  criteria:['Give the magnet observation for each jar.','Explain what happens to the properties of the iron.','Use the words mixture and compound accurately.']
+ });
  const salts=[
   ['NaCl','Sodium','chlorine','chloride',[['Na',1],['Cl',1]]],
   ['MgO','Magnesium','oxygen','oxide',[['Mg',1],['O',1]]],
   ['CaCl₂','Calcium','chlorine','chloride',[['Ca',1],['Cl',2]]],
   ['Na₂O','Sodium','oxygen','oxide',[['Na',2],['O',1]]],
   ['Li₃N','Lithium','nitrogen','nitride',[['Li',3],['N',1]]],
-  ['K₂S','Potassium','sulfur','sulfide',[['K',2],['S',1]]]
+  ['K₂S','Potassium','sulfur','sulfide',[['K',2],['S',1]]],
+  ['NaBr','Sodium','bromine','bromide',[['Na',1],['Br',1]]],
+  ['KCl','Potassium','chlorine','chloride',[['K',1],['Cl',1]]],
+  ['CaO','Calcium','oxygen','oxide',[['Ca',1],['O',1]]],
+  ['MgS','Magnesium','sulfur','sulfide',[['Mg',1],['S',1]]],
+  ['K₃P','Potassium','phosphorus','phosphide',[['K',3],['P',1]]]
  ];
  const readFormula=([a,b],n)=>`${n} × ${a[1]} = ${n*a[1]} ${a[0]} and ${n} × ${b[1]} = ${n*b[1]} ${b[0]}`;
  studioPacks.push({
@@ -217,13 +307,15 @@
     txt(70,157,n*count))).join('');
    return frame(art,`<b>${m} ${end}</b> contains ${m.toLowerCase()} and ${other}. ${readFormula(parts,n)}. Each dot represents one ion. The diagram counts ions, without showing their arrangement.`);
   },
-  steps:[['Split at capitals','CaCl₂ has Ca (calcium) and Cl (chlorine). A lower-case l joins C to make Cl.'],['Read down and across','Ca has no small number, so count one. The small ₂ applies to Cl only. In 3CaCl₂, multiply both counts by three. That gives 3 calcium ions and 6 chloride ions.'],['Name the salt','Name the metal first. For these two-element salts, change the second name to an ending in -ide. Calcium and chlorine give calcium chloride.']],
+  steps:[['Split at capitals','CaCl₂ has Ca (calcium) and Cl (chlorine). A lower-case l joins C to make Cl.'],['Read down and across','Ca has no small number, so count one. The small ₂ applies to Cl only. In 3CaCl₂, multiply both counts by three. That gives 3 calcium ions and 6 chloride ions.'],['Read a longer formula','CaCO₃ has three element symbols. Count 1 Ca, 1 C and 3 O for a total of 5 atoms per formula unit. The name is calcium carbonate.'],['Name a binary salt','Name the metal first. For these two-element salts, change the second name to an ending in -ide. Calcium and chlorine give calcium chloride.']],
   make(n){
-   const i=(Math.floor(n/3)+n%3)%6,[f,m,other,end,parts]=salts[i],k=1+n%3;
+   const i=(Math.floor(n/3)+n%3)%salts.length,[f,m,other,end,parts]=salts[i],k=1+n%3;
    if(k===1)return ask('Which is the usual name of '+f+'?',[m+' '+end,m+' '+other,m+' '+(end==='oxide'?'chloride':'oxide')],0,'Spot the metal and use an -ide ending.',m+' comes first, then '+other+' gives '+end+'.');
    if(k===2)return calc(`In ${k} formula units of ${f}, how many ions are there altogether?`,k*(parts[0][1]+parts[1][1]),'Count both types in one unit, then scale up.',readFormula(parts,k)+'. Add these for '+k*(parts[0][1]+parts[1][1])+' ions.');
-   const p=1+Math.floor(n/18)%5,i2=(i+2)%6,mol=particleNames[i2],a=formulaParts[i2],symbol=pick(a,1),per=a.filter(x=>x===symbol).length;
-   return calc(`Count the ${symbols[symbol]} atoms in ${p} ${p===1?'particle':'particles'} of ${mol}.`,p*per,'Read the subscript after the symbol. No subscript means one.',`Each ${mol} particle has ${per} of the symbol ${symbol}. Multiply ${p} × ${per} = ${p*per}.`);
+   const p=1+Math.floor(n/18)%5;
+   const samples=[['H₂O','hydrogen',2],['CO₂','oxygen',2],['CO','oxygen',1],['O₂','oxygen',2],['CH₄','hydrogen',4],['H₂S','hydrogen',2],['NH₃','nitrogen',1]];
+   const [mol,element,per]=pick(samples,Math.floor(n/3));
+   return calc(`Count the ${element} atoms in ${p} ${p===1?'particle':'particles'} of ${mol}.`,p*per,'Read the subscript after the symbol. No subscript means one.',`Each ${mol} particle contains ${per} ${element} atom${per>1?'s':''}. Multiply ${p} × ${per} = ${p*per}.`);
   },
   apply:'Write a guide to the difference between 2H₂O and H₂O. Show both using labelled circles.',
   criteria:['One molecule of H₂O contains three atoms.','Two molecules contain four H and two O atoms.','The large 2 multiplies the whole formula.']
@@ -244,10 +336,11 @@
   path('M-44 0Q-13 -47 46 0Q-13 47 -44 0L-67 22V-20Z',gold,ink,2)+
   path('M-28 -14Q-12 -39 3 -22Z M-4 -4L-26 10V-2Z','#df7454')+
   line('M12 -14Q-5 0 12 14',ink)+dot(25,-3,6,cream)+dot(24,-3,4,ink)+'</g>';
- const plant=(x,y,size)=>`<g transform="translate(${x} ${y}) scale(${size})">`+
+ const plant=(x,y,size,angle=0)=>`<g transform="translate(${x} ${y}) scale(${size})">`+
    line('M0 0V-82',teal,5)+
-   path('M0 -40Q-52 -30 -48 -68Q-7 -73 0 -40M0 -51Q5 -96 44 -86Q41 -43 0 -51','#19835f',teal,2)+
-   line('M-35 -58L0 -42M0 -51L29 -78',mint)+
+   at(0,-40,path('M0 0Q-52 10 -48 -28Q-7 -33 0 0','#19835f',teal,2)+line('M-35 -18L0 -2',mint),angle)+
+   path('M0 -51Q5 -96 44 -86Q41 -43 0 -51','#19835f',teal,2)+
+   line('M0 -51L29 -78',mint)+
    path('M-30 0H30L23 32H-23Z','#a65142')+'</g>';
  function lifeScene(a,p){
   const bg=rect(0,0,400,190,a?sky:'#186480')+
@@ -255,7 +348,7 @@
   const figure=(x,s)=>a?plant(x,120,s):fish(x,80,s);
   const names=['Position','Energy release','Detect change','Lasting change','Offspring','Cell waste','Nutrients','Undigested food'];
   const marks=[
-   arrow(147,80,95,0,a?ink:cream)+figure(109,.64)+figure(305,.64),
+   (a?plant(99,121,.85)+arrow(158,85,80,0,ink)+plant(284,121,.85,45):arrow(147,80,95,0,cream)+figure(109,.64)+figure(305,.64)),
    figure(94,.9)+rect(172,32,208,97,ink,12)+txt(276,60,'Inside cells',mint)+txt(276,87,'Sugar breaks down',cream)+txt(276,112,'Energy released',gold),
    figure(108,.9)+rect(197,52,174,53,ink,10)+txt(284,84,a?'Gravity ↓':'Light level ↓',cream,18),
    figure(87,.52)+arrow(136,90,65,0,a?ink:cream)+figure(292,1.16),
@@ -268,10 +361,10 @@
  }
  studioPacks.push({
   id:'life-signs',subject:'biology',title:'Spot signs of life',goal:'Connect seven life processes to evidence in plants and animals.',
-  controls:[ctrl('Observe',['Fish','Plant']),ctrl('Compare these clues',['Movement and sensing','Food and energy','Growth and offspring','Excretion and egestion']),ctrl('Investigate',['First clue','Second clue'])],
+  controls:[ctrl('Observe',['Fish','Plant']),ctrl('Compare these clues',['Movement and sensing','Food and energy','Growth and offspring','Excretion and egestion']),ctrl('Explore the pair',['First process','Second process'])],
   model([a,b,c]){
    const p=[[0,2],[6,1],[3,4],[5,7]][b][c];
-   return frame(lifeScene(a,p),signs[p][a]+' <b>'+processes[p]+'</b> means '+meaning[p].toLowerCase()+'.');
+   return frame(lifeScene(a,p),signs[p][a]+(p===7?' Egestion is separate from the seven life processes.':'')+' <b>'+processes[p]+'</b> means '+meaning[p].toLowerCase()+'.');
   },
   steps:[['Recall the seven','MRS GREN stands for movement, respiration, sensitivity, growth, reproduction, excretion and nutrition.'],['Follow energy','A fish eats food. That is nutrition. Its cells release energy from nutrients through respiration. Breathing brings in oxygen for aerobic respiration.'],['Trace a waste','Carbon dioxide is made in cells. Removing it is excretion. Passing undigested food out of the gut is egestion.'],['Test your reasoning','A robot moves and senses light. Those two signs alone do not prove it is alive. Consider evidence across the whole life cycle.']],
   make(n){
@@ -306,7 +399,7 @@
    return frame(rect(0,0,400,190,ink)+pic+txt(294,50,cell?'Animal cell':'Virus particle',gold,18)+txt(294,87,pairs[0],cream)+txt(294,109,pairs[1],cream)+txt(294,151,'Sizes simplified',sky,14),
    (cell?'Example animal cell':'Example virus')+' · '+pairs.join(k===0?'. ':' ')+'. <br><b>'+hist[0]+' · '+hist[1]+'</b> · '+hist[2]);
   },
-  steps:[['State a criterion','Do we require something living to consist of cells? Viruses have genetic material inside a protein coat, but no cells.'],['Weigh both sides','Viral populations evolve, a feature shared with life. Viruses cannot respire independently or make copies outside a living cell. These observations explain the debate.'],['Check the timeline','An observation in 1892 and an explanation in 1898 were different contributions. For a traceable account, look up H. Lecoq’s 2001 historical review, PubMed 11570281, and compare its dates with another reliable source.']],
+  steps:[['State a criterion','Do we require something living to consist of cells? Viruses have genetic material inside a protein coat, but no cells.'],['Weigh both sides','Viral populations evolve, a feature shared with life. Viruses cannot respire independently or make copies outside a living cell. These observations explain the debate.'],['Check the timeline','An observation in 1892 and an explanation in 1898 were different contributions. For a traceable account, look up H. Lecoq’s 2001 historical review, PubMed 11570281. Compare its dates with another signed source.'],['Evaluate the account','Record the author, title and year. State which claim the reference supports. Give one reason to trust it and one detail you would check in a second source.']],
   make(n){
    const i=[0,3,5,6,1,7,2,4,8][n%9];
    if(i===6)return ask('Which source makes it easiest to check a claim about the discovery of viruses?',['A signed history review citing original papers','A widely shared unsigned post','A caption with no source'],0,'Can you trace the evidence?','A named author and references let you check how the conclusion was reached.');
@@ -315,8 +408,8 @@
    const [q,a,why]=vFacts[i];
    return ask(q+' What does this observation best illustrate?',judgement,judgement.indexOf(a),'Does this tell you about size, a shared feature, or reliance on a host?',why);
   },
-  apply:'Write three sentences for a science debate. Give one fact on each side, then state your conclusion and the criterion you used.',
-  criteria:['Use a feature such as evolution for the living side.','Explain why dependence on a living cell matters.','Make your definition of life clear.']
+  apply:'Give one argument for classifying viruses as living and two against. State your criterion and conclusion. Name one historical source and explain why you chose it.',
+  criteria:['Use a feature such as evolution for the living side.','Explain why dependence on a living cell matters.','Mention a second point such as the absence of cells.','State your criterion and conclusion.','Identify a source and explain how you checked it.']
  });
  const specimens=['Horse','Donkey','Mule'];
  function equid(id,x,body){
@@ -343,7 +436,7 @@
     (c?rect(113,98,174,27,ink,7)+txt(200,116,p===0?'Fertile offspring':p===1?'Mule offspring':'Hybrid ancestry',cream):''),
    specimens[a]+' and '+specimens[b].toLowerCase()+' · '+(c?second:first));
   },
-  steps:[['Describe what you see','Compare the drawings. A horse and a donkey both have hooves. In this sketch, the donkey has longer ears. Ear length alone cannot prove a species boundary.'],['Ask about the young','In one common model for sexually reproducing animals, same-species populations can interbreed naturally and have fertile offspring. Fertile means able to reproduce.'],['Check the next generation','A horse and donkey can have a mule. Mules are usually infertile. That supports placing horses and donkeys in different species. This model has limits, especially for organisms that reproduce asexually.']],
+  steps:[['Describe what you see','Compare the drawings. A horse and a donkey both have hooves. In this sketch, the donkey has longer ears. Ear length alone cannot prove a species boundary.'],['Ask about the young','In one common model for sexually reproducing animals, same-species populations can interbreed naturally and have fertile offspring. Fertile means able to reproduce.'],['A second comparison','An Indian rhinoceros usually has one horn, a white rhinoceros two. Horn count is an observable difference. To test the biological species idea, look for evidence about fertile offspring too.'],['Check the next generation','A horse and donkey can have a mule. Mules are usually infertile. That supports placing horses and donkeys in different species. This model has limits, especially for organisms that reproduce asexually.']],
   make(n){
    const cases=[
     ['Two wild populations interbreed naturally and produce fertile offspring. What does this support?','They may belong to one species','They must have identical colouring','They must be different species','Compare the ability to reproduce across generations.','Fertile offspring can reproduce in turn. This supports the same-species explanation.'],
@@ -353,6 +446,7 @@
     ['Which description best fits a mule?','A hybrid, usually infertile','A breed of horse','An unrelated third parent','Trace its parents.','It is offspring of two different species, a horse and a donkey.'],
     ['Why might two horses have different coat colours?','Variation within the species','One must be a donkey','They must be unable to have young','How much variation can one species show?','Individuals of a species can differ in several visible features.'],
     ['Why is the interbreeding test unsuitable for an organism that reproduces only by splitting in two?','It does not need a mating partner','Its young are always infertile','It does not grow','Does this population mate?','Asexual reproduction does not involve two parents interbreeding.'],
+    ['Which observation distinguishes an adult Indian rhinoceros from an adult white rhinoceros in a field guide?','Normally one horn compared with two','One can breathe and one cannot','One has four legs and the other has two','Compare the number of horns.','Indian rhinos usually have one horn. White rhinos usually have two.'],
     ['Which feature gives the clearest first split in a key for a horse, a donkey and a bird?','Feathers present or absent','Friendly or unfriendly','Large or quite large','Use a feature two observers could score the same way.','Feathers separate the bird from both mammals.']
    ];
    const [q,a,b,c,h,w]=pick(cases,n);
@@ -360,5 +454,59 @@
   },
   apply:'Compare two animals from the model. Record three similarities, a difference and one question the picture cannot answer.',
   criteria:['Include observable details such as legs, ears and tail.','Describe a difference in shape, length or colour.','Keep claims about fertility separate from visible features.']
+ });
+
+
+ // A closed set makes every yes/no identification checkable.
+ const beasts=['Snail','Ant','Spider'];
+ const legCounts=[0,6,8];
+ function beast(i){
+  if(!i)return path('M-42 12Q-16 8 17 0L29 -24Q43 -31 45 -15L42 11Q37 18 -42 18Z',mint,ink,2)+
+   dot(-10,-6,23,gold)+line('M-27 4C-44 -25 9 -36 7 -6C7 14 -25 13 -21 -5Q-16 -20 -5 -9Q-1 -1 -10 0',ink,3)+
+   line('M36 -18L30 -33M40 -17L49 -30',mint,3)+dot(30,-34,3,cream)+dot(49,-30,3,cream);
+  const n=legCounts[i]/2;
+  return repeat(n,j=>[1,-1].map(sign=>{
+   const d=(j-(n-1)/2);
+   return line('M'+(d*7)+' 0L'+(d*23)+' '+19*sign+'L'+(d*27)+' '+34*sign,cream,4);
+  }).join(''))+dot(-15,0,i===1?13:18,gold)+dot(6,0,i===1?8:12,coral)+(i===1?dot(22,0,10,mint)+line('M27 0l13 -12M27 0l13 12',mint,2):'');
+ }
+ studioPacks.push({
+  id:'species-key',subject:'biology',title:'Build an identification key',goal:'Test a yes or no question against all three animals, then separate the remaining pair.',
+  controls:[ctrl('Animal',beasts),ctrl('First question',['Has legs?','Has six legs?','Has eight legs?'])],
+  model([i,k]){
+   const single=k,others=[0,1,2].filter(j=>j!==k),one=i===single;
+   const first=['Has legs?','Six legs?','Eight legs?'][k];
+   const second=k===0?'Six legs?':'Has legs?';
+   const verdict=(v)=>v?'Yes':'No';
+   const follow=k===0?i===1:i!==0;
+   const left=one?gold:sky,right=one?sky:gold;
+   const g=rect(0,0,400,211,ink)+at(65,62,beast(i))+txt(65,119,legCounts[i]+' legs',cream)+
+    rect(155,6,174,33,cream,7)+txt(242,28,first)+
+    line('M241 39V54H160V86',left,3)+line('M241 39V54H316V86',right,3)+
+    txt(185,77,verdict(k!==0),left)+txt(343,77,verdict(k===0),right)+
+    rect(127,86,69,31,left,6)+txt(161,107,beasts[single])+
+    rect(249,86,135,31,right,6)+txt(316,107,second)+
+    repeat(2,j=>{
+      const id=k===0?others[j]:others[1-j],colour=id===i?gold:sky,x=263+92*j;
+      return line('M316 117V129H'+x+'V164',colour,3)+txt(x+(j?-23:26),152,verdict(!j),colour)+
+       rect(x-38,164,76,33,colour,6)+txt(x,186,beasts[id]);
+    })+txt(70,171,'Identified',mint)+txt(70,191,beasts[i],gold,17);
+   return frame(g,'Count the legs in this drawing. '+first+' '+verdict(k?one:!one)+'. '+(one?'That answer leaves just one animal.':second+' '+verdict(follow)+'.')+' <b>'+beasts[i]+'.</b> The key only identifies the three animals shown.',211);
+  },
+  steps:[['Choose a visible feature','Try “Does it have legs?” The snail has no legs. The ant and spider both have legs.'],['Split the pair','For the two animals with legs, ask “Does it have six legs?” Yes gives the ant. No gives the eight-legged spider in this set.'],['Check all the paths','Test all three animals. Each should reach exactly one name. Change the first question. Can you still identify all three?']],
+  make(n){
+   const cases=[
+    ['Which question separates a snail from an ant and a spider?','Does it have legs?','Does it have six legs?','Does it have eight legs?','Find a feature shared by the two animals with legs.','The snail has none. Ants have six and spiders have eight.'],
+    ['Which feature separates an ant from a spider?','Six or eight legs','Has legs','Can move','Look for a feature that differs between them.','An ant has six legs and a spider has eight.'],
+    ['A key for snails, ants and spiders says “Has legs? Yes. Six legs? No.” Which animal fits?','Spider','Ant','Snail','Rule out the snail first.','Of this pair, the spider has eight legs.'],
+    ['Which question is easiest for two observers to agree on?','Does it have a shell?','Is it pretty?','Does it look odd?','Use an observable feature.','A shell can be observed. The other choices depend on opinion.'],
+    ['A beetle with six legs joins an ant, a spider and a snail. What must change?','Add a way to separate the two six-legged animals','Remove the snail','Keep the same key','Trace the path of each six-legged animal.','Leg count alone sends a beetle and an ant to the same place.'],
+    ['Two different animals reach the same name in a key. What could help?','A question about a difference between them','More colours on the page','A question about a feature both share','A good split must separate these animals.','Opposite answers lead to different labels.'],
+    ['What is a good final check for a key?','Follow each path with the correct specimen','Choose the shortest path','Test only one animal','Look for possible mistakes on every path.','Each specimen should lead to its correct label.']
+   ];
+   const [q,a,b,c,h,w]=pick(cases,n);return ask(q,[a,b,c],0,h,w);
+  },
+  apply:'Draw your own key for a bird, a horse and an ant. Start with a feature you can see. Check each branch.',
+  criteria:['Each question has two possible answers.','The decisions use visible features.','Every animal reaches its own label.']
  });
 })();

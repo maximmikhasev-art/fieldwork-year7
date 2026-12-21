@@ -18,7 +18,7 @@ with sync_playwright() as pw:
   for i in range(12):
    assert p.locator('#st-highlight .st-cover svg').count()==1
    tap('[data-preview]')
-  for word,lesson in [('like terms','algebra-terms'),('War Horse','english-focus'),('cubism','art-viewfinder'),('excel','ict-formulas'),('Marco Polo','polo-record'),('substitution','algebra-negative')]:
+  for word,lesson in [('like terms','algebra-terms'),('War Horse','english-focus'),('cubism','art-viewfinder'),('excel','ict-formulas'),('MAX','ict-functions'),('IF','ict-if'),('computing','ict-cells'),('excel multiplication','ict-formulas'),('Marco Polo','polo-record'),('substitution','algebra-negative')]:
    p.locator('#st-search').fill(word)
    assert p.locator(f'#st-matches [data-lab="{lesson}"]').count()
    fit(word)
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
   def enter(id):
    tap('[data-studios="index"]')
    tap('[data-lab="'+id+'"]')
-   tap('#st-open-kit')
+   if p.locator('#st-open-kit').count():tap('#st-open-kit')
   enter('harbour-graph')
   for i,num in enumerate([20,100,30,100,40,0]):
    p.locator('#og-book input').nth(i).fill(str(num))

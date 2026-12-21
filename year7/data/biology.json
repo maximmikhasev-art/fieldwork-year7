@@ -85,7 +85,7 @@
       "start",
       "C",
       "csci,c7",
-      "Living organisms are made of cells. Life processes include nutrition, respiration, growth, movement, response to the environment, excretion and reproduction. A single clue can mislead.",
+      "Living organisms are made of cells. Recall MRS GREN. Movement, respiration, sensitivity, growth, reproduction, excretion and nutrition are seven life processes. A single clue can mislead.",
       "A toy car moves and responds to light. Does that prove it is alive?",
       "No. Those two behaviours are not enough. The toy has no living cells and does not carry out cellular respiration."
     ],
@@ -115,7 +115,7 @@
       "start",
       "C",
       "csci,c7",
-      "Viruses are not made of cells. They depend on living cells to make copies of themselves. A bacterium is a single cell. Being very small does not make these two things identical.",
+      "A virus contains genetic material inside a protein coat. It has no cells. It needs a living cell to make copies of itself. A bacterium is a single cell. Being very small does not make these two things identical.",
       "A classmate says every microscopic object is a single cell. Give a counterexample.",
       "A virus is microscopic but has no cell structure. A tiny grain of mineral dust would also work."
     ],
@@ -522,6 +522,96 @@
       "The hooked one",
       "The winged one",
       "Consider how each shape could help the seeds travel away from the parent plant."
+    ],
+    "Diffusion": [
+      "Where are there more oxygen molecules in the same volume?",
+      "Outside the cell",
+      "Inside the cell",
+      "Compare equal volumes. Molecules move both ways, with more crossing from the more concentrated side."
+    ],
+    "Energy in food": [
+      "What fraction of the labelled 100 g does the portion represent?",
+      "30 ÷ 100",
+      "100 ÷ 30",
+      "The portion is smaller than 100 g. Multiply the label value by a fraction smaller than one."
+    ],
+    "The route through the gut": [
+      "Which part receives food directly from the stomach?",
+      "Small intestine",
+      "Large intestine",
+      "Follow the route in order. Most digested nutrients enter the body before the remaining material reaches the large intestine."
+    ],
+    "Health and gas exchange": [
+      "Where does oxygen cross from the lungs into the blood?",
+      "At the thin walls of the air sacs",
+      "Along the windpipe",
+      "Airways carry air to the sacs. The sacs provide the large surface where gases move between air and blood."
+    ],
+    "Anaerobic respiration": [
+      "Which named product is a gas at ordinary room temperature?",
+      "Carbon dioxide",
+      "Lactate",
+      "Compare the products of the two processes. Only one list contains carbon dioxide."
+    ],
+    "Photosynthesis and leaf structure": [
+      "Which input supplies atoms that can become part of the sugar?",
+      "Carbon dioxide",
+      "Sunlight",
+      "Trace the carbon atoms. Light provides energy for the reaction, while the ingredients supply the atoms."
+    ],
+    "Roots, minerals and stomata": [
+      "Which two substances normally move through open stomata during photosynthesis?",
+      "Carbon dioxide and water vapour",
+      "Mineral salts and liquid water",
+      "Leaf pores let gases pass in and out. Closing them affects both carbon dioxide entry and water loss."
+    ],
+    "Human reproduction and the menstrual cycle": [
+      "Which structure releases an egg during ovulation?",
+      "An ovary",
+      "The uterus",
+      "The egg leaves an ovary. The uterus has a lining that changes during the cycle."
+    ],
+    "Pregnancy and birth": [
+      "Which structure exchanges substances between the two blood supplies?",
+      "The placenta",
+      "The wall of the amniotic sac",
+      "The placenta is the exchange surface. Think about which substances can cross it and reach the foetus."
+    ],
+    "Substances and behaviour": [
+      "What travels quickly from a sense organ to the brain in a reaction task?",
+      "A nerve signal",
+      "A surge of oxygen-rich blood",
+      "Trace the signal from the sense organ to the brain, then from the brain to a muscle."
+    ],
+    "Interdependence and pollution": [
+      "What does the arrow from small fish to heron mean?",
+      "The heron eats the fish",
+      "The fish eats the heron",
+      "Food-chain arrows follow the transfer of food and energy. A retained pollutant can travel along the same route."
+    ],
+    "Genes, chromosomes and evidence": [
+      "How are a gene and DNA related?",
+      "A gene is a section of DNA",
+      "All the DNA in a cell is one gene",
+      "One DNA molecule can contain many genes. Use this relationship to place genes on chromosomes."
+    ],
+    "Inherited and environmental variation": [
+      "Which record could have a measured value between 12 and 13?",
+      "Height in centimetres",
+      "A white or purple category",
+      "A measured height can take intermediate values. The two colour labels are separate categories."
+    ],
+    "Natural selection and extinction": [
+      "Which beetles are less likely to be caught on dark rock?",
+      "Better-camouflaged beetles",
+      "More visible beetles",
+      "Survival affects the chance to reproduce. Consider what happens when offspring inherit the colour of their parents."
+    ],
+    "Biodiversity and conservation": [
+      "Which relationship needs a functioning habitat to continue?",
+      "Flowers being pollinated by insects",
+      "Seeds remaining in storage",
+      "A seed collection preserves plant material. A meadow also supports the organisms that interact with the plants."
     ]
   }
 }
