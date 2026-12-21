@@ -36,7 +36,7 @@ function keepData(){
 }
 
 function restore() {
-  const empty = {bay:expedition.clean(), options:{}, current:'race', work:{}, notes:{}, completed:{}, checks:{}, tests:{}, featured:null, study:{}, cardRecent:'',fair:cleanFair(null),practice:practiceState(null),previous:{},engineering:modules.engine.freshState(),journey:cleanJourney()};
+  const empty = {studios:studios.clean(),bay:expedition.clean(), options:{}, current:'race', work:{}, notes:{}, completed:{}, checks:{}, tests:{}, featured:null, study:{}, cardRecent:'',fair:cleanFair(null),practice:practiceState(null),previous:{},engineering:modules.engine.freshState(),journey:cleanJourney()};
   try {
     const raw = loadData();
     if (!raw || typeof raw !== 'object') return empty;
@@ -46,6 +46,7 @@ function restore() {
     empty.study=studyRecords(raw.study);
     empty.journey=cleanJourney(raw.journey);
     empty.bay=expedition.clean(raw.bay);
+    empty.studios=studios.clean(raw.studios);
     if(raw.engCopied===true)empty.engCopied=true;
     if(raw.engineering)empty.engineering=cleanEngineering(raw.engineering);
     empty.practice=practiceState(raw.practice);empty.fair=cleanFair(raw.fair);
@@ -331,10 +332,10 @@ function journal() {
    '<p class="fineprint">'+(id==='english'?'Self-reviewed writing · ':'')+esc(reviewStatus(id))+'</p></div>'+
    '<button class="textbtn" data-entry="'+id+'" aria-label="Open '+esc(lessons[id].souvenir)+'">Open '+icon('next')+'</button></div>').join('');
   const running=ids.filter(i=>progress(i) && !(progress(i).passed && progress(i).step===2)).map(id=>topicRow(id,'study','Resume',label(id))).join('');
-  transition('journal','<div class="narrow"><h1>My journal</h1>'+pickedSummary('journal')+expedition.journalCard()+rewardBook()+stampBook()+journeyRecord()+fairPanel()+achievements()+
+  transition('journal','<div class="narrow"><h1>My journal</h1>'+pickedSummary('journal')+studios.log()+expedition.journalCard()+rewardBook()+stampBook()+journeyRecord()+fairPanel()+achievements()+
     (cards?'<p class="lead">Revisit your work or add a new idea.</p><div class="list">'+cards+'</div>':'')+
     (running?'<div class="gridhead"><h2>In progress</h2></div>'+running:'')+
-    (cards||running||expedition.total()||journeyRecord()||ids.some(made)||Object.keys(state.fair.drafts).length||Object.keys(state.study).length?'':'<section class="panel empty"><h2>What will you make first?</h2><p>Finish a challenge to keep your model, story or music here.</p><div class="button-line"><button class="btn primary" data-study="science">Make an eclipse</button><button class="btn" data-go="today">Browse activities</button></div></section>')+
+    (cards||running||studios.log()||expedition.total()||journeyRecord()||ids.some(made)||Object.keys(state.fair.drafts).length||Object.keys(state.study).length?'':'<section class="panel empty"><h2>What will you make first?</h2><p>Finish a challenge to keep your model, story or music here.</p><div class="button-line"><button class="btn primary" data-study="science">Make an eclipse</button><button class="btn" data-go="today">Browse activities</button></div></section>')+
     localNote()+'</div>','My journal');
 }
 function historyOf(id) { return state.checks[id] || []; }
@@ -360,7 +361,7 @@ function revision(focus=true,filter=parentOf(current()).id) {
   }).join('');
   const all=group.items.map(id=>topicRow(id,'quiz',nextReviewLabel(id),reviewStatus(id))).join('');
   const options=group.items.map(id=>'<option value="'+id+'" '+(id===current()?'selected':'')+'>'+subjects[id].name+' · '+subjects[id].skill+'</option>').join('');
-  transition('revise','<div class="narrow"><h1>Test prep</h1><p class="lead">Build a test list for any topic or choose a quick check below.</p>'+pickedSummary('revise')+
+  transition('revise','<div class="narrow"><h1>Test prep</h1><p class="lead">Build a test list for any topic or choose a quick check below.</p>'+studios.prep()+pickedSummary('revise')+
     (rows?'<div class="list">'+rows+'</div>':'')+
     '<div class="review-top"><label for="prep-subject">Choose a subject</label><select id="prep-subject" class="line-input">'+menu+'</select></div>'+openCardsBar(group.id)+'<details class="panel plan"><summary><b>Test dates for interactive activities</b></summary>'+
     '<form id="plan" class="plan-fields"><label>Topic<select class="line-input" id="which">'+options+'</select></label>'+
@@ -368,6 +369,7 @@ function revision(focus=true,filter=parentOf(current()).id) {
     '<button class="btn primary" type="submit">Save date</button></form></details>'+
     '<h2>'+group.name+' quick checks</h2><div class="revise-list">'+all+'</div><p class="fineprint">Each activity has six questions. A new example tests the same idea in a different setting. Repeats count as practice.</p>'+
     localNote()+'</div>','Test prep',focus);
+  studios.attachSearch();
   byId('prep-subject').onchange=e=>{revision(false,e.target.value);byId('prep-subject').focus({preventScroll:true});};
   byId('which').onchange=()=>{byId('when').value=state.tests[byId('which').value]||'';};
   byId('which').onchange();
@@ -394,6 +396,7 @@ document.addEventListener('click',event=>{
     if(w?.step===2 && w.passed){delete state.work[current()];save();}
   }
   expedition.handle(d);
+  studios.handle(d);
   if(d.path)learningPath(d.path);
   if(d.sequence)sequenceGame(d.sequence);
   if(d.album)engGallery(d.album,Number(d.stage||0));

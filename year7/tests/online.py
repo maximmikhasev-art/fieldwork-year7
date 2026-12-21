@@ -84,6 +84,12 @@ with sync_playwright() as pw:
     a.locator('#bay-test').click()
     a.locator('#bay-next').click()
     a.locator('[data-bay-pick="0-2"]').click()
+    a.locator('.mainnav [data-go=today]').click()
+    a.locator('[data-studios=index]').first.click()
+    a.locator('.st-row[data-lab="ict-functions"]').click()
+    a.locator('#osheet-b2').fill('10')
+    a.locator('.st-tabs [data-part="3"]').first.click()
+    a.locator('#st-draft').fill('A test chart')
     profile(a);a.locator('#hc-enable').click()
     assert not requests and 'permission' in a.locator('#hc-alert').inner_text()
     a.locator('#hc-agree').check();a.locator('#hc-enable').click();ready(a)
@@ -102,6 +108,8 @@ with sync_playwright() as pw:
     assert note(b)=='Local story'
     assert b.evaluate('state.bay.runs[0].solved')==[[1,1]]
     assert b.evaluate('state.bay.runs[0].draft')==[2,0]
+    assert b.evaluate("state.studios.work['ict-functions'].draft")=='A test chart'
+    assert b.evaluate("state.studios.work['ict-functions'].tools[0]")=='10'
     setnote(b,'A fresh draft');ready(b);refresh(a)
     a.wait_for_function("state.notes.race==='A fresh draft'");ready(a);dismiss(a)
     a.reload();ready(a)

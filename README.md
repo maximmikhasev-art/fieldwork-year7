@@ -2,9 +2,55 @@
 
 [Open the learning platform](https://maximmikhasev-art.github.io/fieldwork-year7/)
 
-An independent Year 7 learning platform for Mathematics, Physics, Chemistry, Biology, English, Geography, History, ICT and Arabic. The source, assets and build live in this repository. All activities run inside one web page with one profile, one set of preferences and one progress record. No other education site needs to be open.
+An independent Year 7 learning platform for Mathematics, Physics, Chemistry, Biology, English, Geography, History, ICT, Arabic, Art & Design and Drama. The source, assets and build live in this repository. All activities run inside one web page with one profile, one set of preferences and one progress record. No other education site needs to be open.
 
-## First visit
+## Homework and learning studios
+
+On **Today**, type a familiar term into **Find a lesson** or select **All 44 studios**. A pupil can also open any subject and see its studio list. The suggested activity changes each day and **Another idea** changes it immediately. A returning pupil gets a **Continue** button. All sections are available from the start.
+
+The earlier topic cards are useful for quick revision. However, checking an answer alone gives little practice in showing working, deciding which evidence supports a claim, or redrafting a piece of writing. We used first-semester assignments and presentations to identify these gaps. The studios use fresh examples and diagrams. They do not require the original worksheets, accounts or links.
+
+| Subject | Studios | What a pupil can investigate |
+| --- | ---: | --- |
+| Mathematics | 7 | Read symbols, collect terms, cancel factors, use index laws, substitute negative numbers, group fractions and reverse a formula. |
+| Physics | 4 | Balance forces, change a turning effect, compare speeds and plot a journey that includes a stop and a return. |
+| Chemistry | 3 | Find an element, compare particle arrangements and count atoms in a formula. |
+| Biology | 3 | Check signs of life, weigh evidence about viruses and classify a specimen using clues. |
+| English | 5 | Compare viewpoints, interpret imagery, connect clauses, place apostrophes and improve a first draft. Original practice texts support class reading. |
+| Geography | 4 | Trace migration, calculate an urban share, compare access to services and design a greener city. |
+| History | 3 | Follow trade across the Silk Roads, question an account of Marco Polo and plan a short film about an invention. |
+| ICT | 6 | Organise files, format a document, select cells, build formulas, compare functions and use a lookup. |
+| Arabic | 3 | Extend practice through descriptions, times and directions. This is additional material beyond the sample assignments. |
+| Art & Design | 3 | Compare viewpoints, make a Cubist composition and explain curatorial choices. |
+| Drama | 3 | Communicate with gesture, plan a silent film and test the timing of title cards. |
+
+### How to use a studio
+
+1. **Experiment** with one variable. For example, search for “substitution”, select **Substitute negative numbers** and choose **Try your own numbers**. For a = 3, x = −4 and b = 1, compare ax² + b with (ax)² + b. Ask what the square applies to. The two results are 49 and 145. The journey graph and spreadsheet also accept a pupil's own data.
+2. Open **Worked example**. Read one step, predict the next move and reveal it. A pupil can show all steps at once or return to the model.
+3. **Practise** in untimed sets of three. A correct answer earns a star even after a correction. Completing a studio round earns a badge. The journal distinguishes answers solved first time without help. **New round** gives further examples. **Mix 3 questions** prioritises unfamiliar skills and those that needed help, and rotates older material back in. Practice banks are finite and will eventually repeat.
+4. **Create** a response, check it against the criteria, revise it and keep it in **My journal**. Writing supports first-draft comparison. Art and Drama include a drawing pad. Pupils can print their work for discussion. The pupil assesses the creative work. A teacher or parent should review the quality of reasoning, language and visual choices. A badge shows participation.
+
+These examples cover selected skills. A class test may require other topics, assigned reading, practical work or full desktop software. Keep the class revision list alongside **Test prep**. Project paths and topic cards remain available in the original nine subjects. Art & Design and Drama start with three studios each.
+
+### Maintaining studio content
+
+Edit the appropriate subject pack in `year7/studio*.js`. Each entry supplies a stable ID, a subject, named controls, a model, worked steps, a question generator, a creative brief and criteria. Keep the order of choices and existing question indices stable so that a saved activity reopens consistently. Add aliases for common homework terms to `extrasById` in `year7/studios.js`. Register any new pack in `year7/build.py` for both editions. The separate pupil tools live in `year7/ownNumbers.js`, `year7/ownGraph.js` and `year7/ownSheet.js`.
+
+The shared profile stores studio progress, instrument values, drafts and compact drawing strokes under `state.studios`. The cleaner in `year7/studios.js` also handles older profiles without this field. No extra login or service is required. Long portfolios and drawings can approach the online size limit described below. Back up work regularly.
+
+After building both editions, run the following checks in addition to the path tests. The browser checks need Python Playwright and Chromium. Set CHROME to an existing Chromium executable if needed. The online test uses simulated devices and an in-memory service.
+
+```sh
+npm run build
+npm run build:offline
+npm test
+python3 year7/tests/studios.py
+python3 year7/tests/instruments.py
+python3 year7/tests/online.py
+```
+
+## Project paths
 
 Choose **Guest** and add a nickname on a trusted device. Select a subject and a learning path. The four steps can be taken in any order. A completed step has a tick. The highlighted step suggests what to do next. A pupil can also jump straight to a project, open a short topic explanation or add topics to **Test prep**.
 

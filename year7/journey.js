@@ -60,7 +60,7 @@ function groupCard(g){
  const n=g.items.filter(id=>pathCount(id)===4).length;
  const last=g.items.includes(state.journey.id)?state.journey.id:null;
  const note=n?n+' of '+g.items.length+' paths complete':last?'Continue your path':cardsIn(g.id).length+' topics · '+g.items.length+' paths';
- return '<button class="s-card" data-subject="'+g.id+'"><img alt="" src="'+art[g.image]+'"><span class="s-content"><strong>'+groupTitle(g)+'</strong><span>'+esc(note)+'</span></span>'+icon('next')+'</button>';
+ return '<button class="s-card" data-subject="'+g.id+'"><img alt="" src="'+art[g.image]+'"><span class="s-content"><strong>'+groupTitle(g)+'</strong><span class="st-feature">'+esc(studios.skills[g.id])+'</span><span>'+esc(note)+'</span></span>'+icon('next')+'</button>';
 }
 // Keep a single prominent return action. Recommendations rotate by subject on
 // a new school day, stay stable within that day and never reset saved work.
@@ -106,9 +106,10 @@ function home(focus=true){
  const test=upcoming()[0];
  const dates=test?'<button class="textbtn" data-prep="'+parentOf(test).id+'">'+icon('calendar')+esc(subjects[test].skill)+' · '+formatDate(state.tests[test])+'</button>':'';
  const ongoing=!!(state.featured||state.journey.id);
- transition('today',(ongoing?spotlight():'')+expedition.homeCard(ongoing)+pickedSummary('today')+dates+
+ transition('today',(ongoing?spotlight():'')+studios.home(ongoing)+pickedSummary('today')+dates+
   '<div class="gridhead"><h2>My subjects</h2><div class="sc-nav">'+cardButton('all','All topics','textbtn')+'<button class="textbtn" id="mix">'+icon('shuffle')+'Surprise me</button></div></div>'+
-  '<div class="shelf">'+catalogue.map(groupCard).join('')+'</div>'+localNote(),'Today',focus);
+  '<div class="shelf">'+catalogue.map(groupCard).join('')+studios.extras()+studios.shelf()+'</div>'+localNote(),'Today',focus);
+ studios.attachSearch();
  const previous=state.featured;
  byId('mix').onclick=()=>{
   const others=ids.filter(i=>i!==previous&&i!==state.journey.id);
@@ -140,11 +141,11 @@ function subjectPage(subject,restore=null){
   return '<section class="map-group"><h3 id="area-'+i+'" tabindex="-1">'+esc(strand)+areaLine(topics.find(t=>t.strand===strand))+'</h3>'+cards+'<button class="map-back" data-jump="map-topics">↑ Topic areas</button></section>';
  }).join('');
  const jump=(target,title)=>'<button data-jump="'+target+'">'+esc(title)+'</button>';
- const pick=next?'<button class="btn primary" id="map-start">'+(underway(next)?'Continue':'Start here')+' · '+esc(subjects[next].skill)+icon('next')+'</button>':'<button class="btn primary" data-fair-group="'+subject+'">See my projects</button>';
+ const pick=next?'<button class="btn primary" id="map-start">'+(underway(next)?'Continue':'Guided path')+' · '+esc(subjects[next].skill)+icon('next')+'</button>':'<button class="btn primary" data-fair-group="'+subject+'">See my projects</button>';
  transition('subject','<div class="subject-map"><div class="actionbar"><button class="back" data-go="today">'+icon('back')+'All subjects</button><button class="textbtn" data-prep="'+subject+'">'+icon('revise')+'Test prep</button></div>'+
   '<section class="subject-heading map-head"><div><h1 id="map-title" tabindex="-1">'+groupTitle(g)+'</h1>'+pick+'</div><img src="'+art[g.image]+'" alt=""></section>'+
-  '<div class="map-links" aria-label="Jump to a section">'+jump('map-paths','Learning paths')+jump('map-topics','All '+topics.length+' topics')+'</div>'+
-  '<section id="discover" aria-label="Try an experiment"></section>'+expedition.subjectLink(subject)+'<div class="map-columns"><section class="map-paths"><h2 id="map-paths" tabindex="-1">Learning paths ('+g.items.length+')</h2><p>Learn by making a project.</p>'+rows+
+  '<div class="map-links" aria-label="Jump to a section">'+jump('st-subtitle','Learning studios')+jump('map-paths','Learning paths')+jump('map-topics','All '+topics.length+' topics')+'</div>'+
+  studios.list(g.id)+'<section id="discover" aria-label="Try an experiment"></section>'+expedition.subjectLink(subject)+'<div class="map-columns"><section class="map-paths"><h2 id="map-paths" tabindex="-1">Learning paths ('+g.items.length+')</h2><p>Learn by making a project.</p>'+rows+
   '<button class="textbtn" data-fair-group="'+subject+'">'+icon('fair')+'My exhibits</button></section>'+
   '<section class="map-topics"><h2 id="map-topics" tabindex="-1">All topics ('+topics.length+')</h2><p>Choose a short task or jump to an area.</p>'+
   '<div class="map-links">'+strands.map((s,i)=>jump('area-'+i,s)).join('')+'</div>'+blocks+

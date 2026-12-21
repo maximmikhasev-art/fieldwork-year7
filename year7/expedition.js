@@ -13,11 +13,11 @@ const expedition=(()=>{
  const nextIndex=()=>chapters.findIndex((_,i)=>activeRun(i).solved.length<3);
  // The dhow records participation in ordinary lessons as well as the expedition.
  const colours=['#fa7854','#78daf7','#ffc040','#7dde85','#ec7f9a','#32d6bf','#be9eff','#f8d944','#e5574c'];
- const flags=()=>catalogue.map((g,i)=>g.items.some(id=>pathStars(id)>0)||cardsIn(g.id).some(t=>topicState(t).status)?colours[i]:null);
+ const flags=()=>catalogue.map((g,i)=>g.items.some(id=>pathStars(id)>0)||studioPacks.some(s=>s.subject===g.id&&studios.done(s.id))||cardsIn(g.id).some(t=>topicState(t).status)?colours[i]:null);
  const landscape=(a,i)=>coastArt(a,i,flags());
  function flagShelf(){
   const f=flags(),n=f.filter(Boolean).length;
-  return '<section class="bay-flags"><h2>Flags on my dhow · '+n+' of 9</h2><p>Earn a topic star or a path star in a subject to fly its flag on the sailing boat.</p><div class="bay-actions">'+catalogue.map((g,i)=>
+  return '<section class="bay-flags"><h2>Flags on my dhow · '+n+' of 9</h2><p>Earn a studio badge, a topic star or a path star in a subject to fly its flag on the sailing boat.</p><div class="bay-actions">'+catalogue.map((g,i)=>
     '<button class="btn soft" data-subject="'+g.id+'">'+(f[i]?'<svg aria-hidden="true" width="19" height="22" viewBox="0 0 19 22"><path fill="'+f[i]+'" stroke="#173648" d="M2 21V2L17 8 2 14Z"/></svg>':'')+esc(g.name)+(f[i]?' ✓':'')+'</button>').join('')+'</div></section>';
  }
  const valid=(s,v)=>Array.isArray(v)&&v.length===s.controls.length&&s.controls.every((c,k)=>Number.isInteger(v[k])&&v[k]>=0&&v[k]<c.choices.length);

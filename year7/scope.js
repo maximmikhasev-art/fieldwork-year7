@@ -316,7 +316,7 @@ function topicCard(id,context){
    '<p class="fineprint">Compare your reasoning. Choose either answer below to earn a practice star.</p><div class="button-line">'+
    '<button class="btn soft" id="sc-retry">Practise again</button><button class="btn primary" id="sc-got">I got it</button></div></div>'+
    '<div id="sc-end" aria-live="polite"></div>'+
-   '<details class="sc-citations"><summary>About this topic</summary><p>'+esc(levelName[t.level])+' · '+esc(t.framework.map(k=>frameName[k]).join(' · '))+'</p><p>'+esc(topicData[t.subject].scope)+'</p><ul>'+sourceLinks+'</ul><p>Links open online. These original examples are for practice. Your teacher sets the exact test content.</p></details></section>'+localNote()+'</div>',t.title);
+   (batch?'':studios.locate(t))+'<details class="sc-citations"><summary>About this topic</summary><p>'+esc(levelName[t.level])+' · '+esc(t.framework.map(k=>frameName[k]).join(' · '))+'</p><p>'+esc(topicData[t.subject].scope)+'</p><ul>'+sourceLinks+'</ul><p>Links open online. These original examples are for practice. Your teacher sets the exact test content.</p></details></section>'+localNote()+'</div>',t.title);
  byId('sc-back').onclick=backToList;
  if(batch)byId('sc-pause').onclick=()=>{save();home();};
  const refreshPin=()=>{const e=topicState(t);byId('sc-pin').innerHTML=e.pin?icon('tick')+' On my test list':'+ Add to test list';byId('sc-pin').setAttribute('aria-pressed',String(!!e.pin));};

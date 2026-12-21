@@ -179,7 +179,7 @@ function fairView(){
   (review.length?'<div class="fp-recall">'+icon('tick')+' You solved a new example on another day · '+esc(review.map(id=>subjects[id].skill).join(', '))+'</div>':'')+
   '<div class="fp-tiles">'+g.items.map(projectTile).join('')+'</div></section>'+
   (n?'<div class="fp-tour"><button class="btn primary" id="showcase">Open my exhibition '+icon('next')+'</button><span class="fineprint">Choose one exhibit per subject. Print or show it on this screen.</span></div>':'')+
-  localNote()+'</div>','My fair');
+  studios.log(true)+localNote()+'</div>','My fair');
  if(n)byId('showcase').onclick=showcase;
 }
 function showcase(){
